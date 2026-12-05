@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Descubra onde ficam as seções de um site e veja como elas aparecem no computador e no celular.">
+  <title>Mapa do Site — MOSS Digital</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16m-10 0v10"/></svg></span> Mapa do Site</a>
+      <a class="top-label" href="../">Voltar à MOSS Digital</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="inicio">
+    <div class="intro">
+      <p class="eyebrow"><span></span> DEMONSTRAÇÃO DE LAYOUT</p>
+      <h1>Como seu site pode ficar<span>.</span></h1>
+      <p>Explore uma página de exemplo e descubra onde cada módulo entra e o que ele pode fazer pelo seu site.</p>
+    </div>
+
+    <div class="workspace">
+      <aside class="module-panel" aria-labelledby="module-title">
+        <div class="panel-head">
+          <h2 id="module-title">Módulos da página</h2>
+          <p>Selecione um módulo para localizá-lo.</p>
+        </div>
+        <ol class="module-list">
+          <li><button type="button" data-module="cabecalho" aria-controls="cabecalho" aria-current="true"><span>01</span>Cabeçalho</button></li>
+          <li><button type="button" data-module="destaque" aria-controls="destaque"><span>02</span>Destaque inicial</button></li>
+          <li><button type="button" data-module="sobre" aria-controls="sobre"><span>03</span>Sobre</button></li>
+          <li><button type="button" data-module="servicos" aria-controls="servicos"><span>04</span>Serviços</button></li>
+          <li><button type="button" data-module="galeria" aria-controls="galeria"><span>05</span>Galeria</button></li>
+          <li><button type="button" data-module="depoimentos" aria-controls="depoimentos"><span>06</span>Depoimentos</button></li>
+          <li><button type="button" data-module="contato" aria-controls="contato"><span>07</span>Contato</button></li>
+          <li><button type="button" data-module="rodape" aria-controls="rodape"><span>08</span>Rodapé</button></li>
+        </ol>
+        <div class="module-note" aria-live="polite">
+          <span class="note-label">PARA QUE SERVE</span>
+          <p id="module-description">Fica no topo e reúne sua marca e os links para as principais seções do site.</p>
+        </div>
+      </aside>
+
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-heading">
+          <div><h2 id="preview-title">Prévia do site</h2><p>Uma página completa, do topo ao rodapé.</p></div>
+          <div class="view-controls" role="group" aria-label="Formato da prévia">
+            <button type="button" data-view="desktop" aria-pressed="true" aria-controls="preview-page" aria-label="Computador" title="Computador"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></button>
+            <button type="button" data-view="mobile" aria-pressed="false" aria-controls="preview-page" aria-label="Celular" title="Celular"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></button>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <div class="browser" id="preview-page" data-layout="desktop">
+            <div class="browser-bar" aria-hidden="true">
+              <div class="browser-dots"><i></i><i></i><i></i></div>
+              <div class="address">seusite.com.br</div>
+            </div>
+            <div class="browser-content">
+              <div class="sample-section sample-header selected" id="cabecalho">
+                <span class="section-tag">01 · Cabeçalho</span>
+                <span class="sample-brand"><span class="sample-mark" aria-hidden="true">✦</span> Sua Marca</span>
+                <nav class="sample-nav" aria-label="Navegação do site de exemplo">
+                  <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a>
+                </nav>
+              </div>
+              <section class="sample-section sample-hero" id="destaque">
+                <span class="section-tag">02 · Destaque inicial</span>
+                <div>
+                  <p class="sample-kicker">BEM-VINDO AO SEU SITE</p>
+                  <h3>O título principal<br>do seu site</h3>
+                  <p>Apresente sua marca em poucas palavras e convide o visitante a dar o próximo passo.</p>
+                  <a class="sample-button" href="#contato">Entre em contato <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                  <svg viewBox="0 0 280 220" fill="none">
+                    <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#fff" stroke-opacity=".65"/></pattern></defs>
+                    <rect width="280" height="220" fill="url(#grid)"/>
+                    <circle cx="140" cy="110" r="74" stroke="#a8b8f7" stroke-dasharray="4 5"/>
+                    <rect x="83" y="68" width="114" height="84" rx="12" fill="#fff" stroke="#bbc8f8" stroke-width="2"/>
+                    <circle cx="158" cy="94" r="9" fill="#b2c1ff"/>
+                    <path d="m96 137 27-29 21 18 15-12 24 23H96Z" fill="#6e89ef"/>
+                  </svg>
+                </div>
+              </section>
+              <section class="sample-section sample-block" id="sobre">
+                <span class="section-tag">03 · Sobre</span>
+                <p class="sample-kicker">APRESENTAÇÃO</p>
+                <h3>Sobre a sua marca</h3>
+                <p>Um espaço para contar sua história, apresentar sua equipe e explicar o que torna sua marca especial.</p>
+              </section>
+              <section class="sample-section sample-block tinted" id="servicos">
+                <span class="section-tag">04 · Serviços</span>
+                <p class="sample-kicker">O QUE VOCÊ OFERECE</p>
+                <h3>Seus serviços ou produtos</h3>
+                <div class="example-grid">
+                  <div><strong>Primeira opção</strong><p>Uma descrição breve do que você oferece.</p></div>
+                  <div><strong>Segunda opção</strong><p>Uma descrição breve do que você oferece.</p></div>
+                  <div><strong>Terceira opção</strong><p>Uma descrição breve do que você oferece.</p></div>
+                </div>
+              </section>
+              <section class="sample-section sample-block" id="galeria">
+                <span class="section-tag">05 · Galeria</span>
+                <p class="sample-kicker">IMAGENS EM DESTAQUE</p>
+                <h3>Sua galeria</h3>
+                <div class="example-grid gallery">
+                  <div>Imagem 1</div><div>Imagem 2</div><div>Imagem 3</div>
+                </div>
+              </section>
+              <section class="sample-section sample-block tinted" id="depoimentos">
+                <span class="section-tag">06 · Depoimentos</span>
+                <p class="sample-kicker">EXPERIÊNCIAS DE CLIENTES</p>
+                <h3>O que dizem sobre você</h3>
+                <blockquote>“Aqui entra um relato de quem já comprou de você ou contratou seu serviço.”</blockquote>
+              </section>
+              <section class="sample-section sample-block" id="contato">
+                <span class="section-tag">07 · Contato</span>
+                <p class="sample-kicker">CANAIS DE ATENDIMENTO</p>
+                <h3>Vamos conversar?</h3>
+                <p>Aqui podem entrar seu WhatsApp, seu e-mail ou um formulário de contato.</p>
+              </section>
+              <footer class="sample-section sample-footer" id="rodape">
+                <span class="section-tag">08 · Rodapé</span>
+                <strong>Sua Marca</strong><span>© Sua Marca · Redes sociais · Privacidade</span>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page-footer wrap">Guia interativo da MOSS Digital <span>·</span> <a href="../#contato">Conversar sobre meu projeto</a></footer>
+</body>
+</html>
