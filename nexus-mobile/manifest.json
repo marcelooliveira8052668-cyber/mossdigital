@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "NEXUS MOBILE",
+  "short_name": "Nexus Mobile",
+  "description": "Loja demonstrativa de celulares e smartphones.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0b1732",
+  "background_color": "#f7f9ff",
+  "icons": [{"src":"assets/icons/logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},{"src":"assets/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"assets/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]
+}

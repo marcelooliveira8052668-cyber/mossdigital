@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada | NEXUS MOBILE</title>
+  <style>
+    body{font:1rem system-ui,sans-serif;display:grid;place-items:center;min-height:95vh;color:#102142;background:#edf3ff;margin:0} main{max-width:36rem;padding:2rem} h1{font-size:clamp(2rem,7vw,4rem);line-height:1.06} a{color:#1a40cd;font-weight:bold} small{letter-spacing:.14em}
+  </style>
+</head>
+<body>
+  <main>
+    <small>NEXUS MOBILE · ERRO 404</small>
+    <h1>Esta página saiu do ar?</h1>
+    <p>Não encontramos o endereço solicitado. Volte à vitrine para continuar explorando os celulares.</p>
+    <a id="inicio" href="./index.html">Voltar à loja</a>
+  </main>
+  <script>
+    // Em páginas de projeto do GitHub, o primeiro segmento é o nome do repositório.
+    const segments = location.pathname.split('/').filter(Boolean);
+    const project = location.hostname.endsWith('.github.io') && segments.length > 1 ? `/${segments[0]}` : '';
+    if (location.protocol !== 'file:') document.getElementById('inicio').href = `${project}/index.html`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual de operação e publicação da demonstração NEXUS MOBILE.">
+  <title>Manual da NEXUS MOBILE</title>
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/manual.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#manual">Ir para o manual</a>
+  <main class="wrap page" id="manual">
+    <div class="eyebrow">Guia para o proprietário e a equipe de atendimento</div>
+    <h1>Manual da NEXUS MOBILE</h1>
+    <p class="notice">AMBIENTE DEMONSTRATIVO — NENHUM VALOR SERÁ COBRADO.</p>
+    <div class="row no-print"><button class="btn primary" type="button" id="print-manual">Imprimir manual</button><a class="btn" href="../index.html">Voltar à loja</a></div>
+    <nav class="panel section no-print" aria-label="Capítulos"><ol>
+      <li><a href="#comprar">Experimentar a loja</a></li><li><a href="#painel">Operar o painel</a></li><li><a href="#banco">Configurar Supabase e autenticação</a></li>
+      <li><a href="#pagamento">Configurar pagamentos</a></li><li><a href="#entrega">Configurar entregas</a></li><li><a href="#publicar">Publicar e usar domínio próprio</a></li>
+      <li><a href="#backup">Backups e custos</a></li>
+    </ol></nav>
+    <section class="panel section" id="comprar"><h2>1. Experimentar a loja</h2><ol>
+      <li>Abra a loja pelo endereço HTTP local ou pelo endereço de publicação. Na busca, digite <strong>Galaxy A56</strong>. Use as setas para percorrer as sugestões e Enter para abrir.</li>
+      <li>Use <strong>Todos os celulares</strong> para combinar marca, preço, rede, cor e outras opções. O coração salva o favorito. A balança adiciona ao comparador, limitado a três aparelhos.</li>
+      <li>Abra o produto, escolha a variante e a quantidade. Confira a data e o link da cotação. Sem preço verificável, a variante não pode ser adicionada ao carrinho. Se não houver foto autorizada, aparece uma ilustração identificada. Clique na imagem para ampliar.</li>
+      <li>No carrinho, ajuste a quantidade, experimente <strong>NEXUS10</strong> e simule o frete com <strong>00000-000</strong> ou <strong>00000-001</strong>. O segundo CEP não habilita a entrega no mesmo dia.</li>
+      <li>Em <strong>Finalizar pedido</strong>, clique nos botões de preenchimento fictício. Para testar preenchimento manual, use CEP <strong>00000-001</strong>, Rua Exemplo, número 10, Bairro Exemplo, São Paulo/SP.</li>
+      <li>No Pix, gere o código fictício e use os botões de aprovação ou expiração. No cartão, use os botões de preenchimento oficial de teste e revise o pedido. Nenhuma transação real ocorre.</li>
+      <li>Copie o código NX e abra <strong>Rastrear pedido</strong>. Avance manualmente ou habilite a atualização automática. Use <strong>Ver pedido de exemplo</strong> para experimentar sem comprar.</li>
+      <li>Em <strong>Minha conta</strong>, crie primeiro um perfil de teste, usando <strong>cliente@example.com</strong>. O login é local e sem senha. Use a área para navegar por pedidos, abrir o comprovante, acessar favoritos e cadastrar um endereço fictício.</li>
+    </ol></section>
+    <section class="panel section" id="painel"><h2>2. Operar o painel administrativo</h2><ol>
+      <li>Abra <strong>Painel administrativo demo</strong> no rodapé. Dados e alterações são visíveis somente no mesmo navegador e endereço de acesso.</li>
+      <li>Em <strong>Produtos e marcas</strong>, cadastre a marca caso ainda não exista. Clique em <strong>Cadastrar celular</strong>. Preencha nome, modelo, marca, categoria, preço base e pelo menos uma opção de cor e capacidade.</li>
+      <li>Para alterar valores, encontre o aparelho e clique em <strong>Editar</strong>. Digite o preço em reais e centavos. Se houver promoção, o preço promocional deve ser menor que o preço base.</li>
+      <li>Na opção de cor e capacidade, altere <strong>Estoque desta opção</strong>. Cadastre uma opção diferente para cada combinação desejada; confirme com <strong>Salvar celular</strong>.</li>
+      <li>Para cadastrar fotos, use até três arquivos autorizados: frontal, traseiro e lateral. Copie o arquivo para <code>assets/images/</code> ou use uma URL HTTPS autorizada, revise a prévia e registre os créditos no arquivo de fotos.</li>
+      <li>Abra <strong>Pedidos</strong> para ver compras de teste e avançar o status. Em <strong>Dashboard</strong>, acompanhe o faturamento simulado, estoque baixo e exporte CSV. Cupons e fretes têm seções próprias.</li>
+      <li>Em <strong>Configurações</strong>, altere nome, slogan, história e horários. Informe o caminho do novo logotipo, como <code>assets/images/minha-marca.webp</code>, ou um link HTTPS. A troca do favicon publicado exige atualizar os arquivos em <code>assets/icons/</code> e o manifesto.</li>
+      <li>Para ativar o botão do WhatsApp, informe o número autorizado com país e DDD, apenas de sua empresa. Sem configuração, o botão leva à central de ajuda. Os campos comerciais são opcionais.</li>
+    </ol></section>
+    <section class="panel section" id="banco"><h2>3. Preparar o banco e o login reais</h2><ol>
+      <li>Crie uma conta em <a href="https://supabase.com/" target="_blank" rel="noopener noreferrer">supabase.com</a>. Em seu painel, crie um projeto de testes, escolha a região e guarde a senha do banco em um gerenciador.</li>
+      <li>Abra <strong>SQL Editor → New query</strong>. Cole o conteúdo inteiro de <code>database/schema.sql</code>, clique em <strong>Run</strong> e verifique no <strong>Table Editor</strong> se aparecem as 19 tabelas. Rode <code>database/crud-exemplos.sql</code> para exercitar o cadastro sem gravar os exemplos.</li>
+      <li>A equipe técnica deve conectar a versão de produção à URL do projeto com a chave publicável para leituras autorizadas e usar segredos apenas no servidor. Configurar o banco não conecta automaticamente esta demonstração.</li>
+      <li>Em <strong>Authentication</strong>, configure provedor de login, e-mail, confirmação e URLs de redirecionamento. Crie um usuário administrativo e peça à equipe técnica para autorizá-lo no banco. Ative MFA para operadores.</li>
+      <li>Teste com duas contas diferentes para confirmar que uma não enxerga os endereços ou pedidos da outra. Defina retenção, acesso, exclusão e canais de atendimento à LGPD antes de coletar informações reais.</li>
+    </ol><a href="GUIA-BANCO-DE-DADOS.md">Abrir guia de banco de dados</a></section>
+    <section class="panel section" id="pagamento"><h2>4. Preparar pagamentos comerciais</h2><ol>
+      <li>Escolha um intermediador que ofereça Pix e cartão para seu negócio e confirme taxas, documentação e situação da conta para produção.</li>
+      <li>Configure primeiro o sandbox. A equipe técnica deve integrar checkout hospedado ou SDK oficial com tokenização. Teste aprovação, recusa, expiração, cancelamento e devolução.</li>
+      <li>Cadastre no provedor a URL HTTPS do webhook do seu back-end e guarde o segredo na hospedagem. A equipe técnica deve validar assinatura, ambiente, valor e identidade do pedido e ignorar eventos duplicados.</li>
+      <li>Só após os testes, configure um ambiente separado para produção, com as credenciais de produção no servidor e os webhooks correspondentes. Confirme as taxas e reconcilie uma operação supervisionada.</li>
+    </ol><a href="GUIA-PAGAMENTOS.md">Abrir guia de pagamentos</a></section>
+    <section class="panel section" id="entrega"><h2>5. Preparar entregas comerciais</h2><ol>
+      <li>Escolha Correios, Melhor Envio ou outro prestador. Cadastre origem, contrato, serviços e dimensões/aferição das embalagens.</li>
+      <li>Peça à equipe técnica para integrar a cotação, etiquetas e eventos no servidor. Teste CEPs, indisponibilidade e devolução. Defina horário limite e área para a entrega no mesmo dia.</li>
+      <li>Para rastreamento real, use somente eventos da transportadora ou geolocalização expressamente autorizada. Só mostre um veículo em tempo real se houver fonte legítima. A rota desta demonstração é fictícia.</li>
+    </ol><a href="GUIA-ENTREGAS.md">Abrir guia de entregas</a></section>
+    <section class="panel section" id="publicar"><h2>6. Publicar e configurar o domínio</h2><ol>
+      <li>Crie um repositório independente no GitHub e coloque o conteúdo de <code>nexus-mobile</code> na raiz. Abra <strong>Settings → Pages</strong>, escolha publicação pela branch principal na raiz e aguarde a URL HTTPS. Nenhuma publicação é feita automaticamente por este projeto.</li>
+      <li>Se preferir domínio próprio, registre-o num registrador, como Registro.br. Cadastre o domínio no painel da hospedagem; no registrador, copie os registros DNS indicados pelo serviço. Aguarde a propagação, habilite HTTPS e teste ambas as versões do domínio.</li>
+      <li>Hospede o back-end futuro separadamente, por exemplo em Supabase Edge Functions. Configure apenas os segredos necessários e permita somente o domínio oficial para chamadas do navegador. Revise URLs do Auth, APIs, webhooks e metadados.</li>
+    </ol><a href="GUIA-PUBLICACAO.md">Abrir guia de publicação</a></section>
+    <section class="panel section" id="backup"><h2>7. Backups, restauração e custos</h2><ol>
+      <li>Use CSV para relatar pedidos e estoque demonstrativos. Ele não é um backup completo. A demonstração mantém o estado no navegador; limpar os dados do site apaga as mudanças locais.</li>
+      <li>Para produção, confirme no painel do Supabase quais backups seu plano inclui. Defina frequência, retenção e responsável. Faça também cópia das mídias e das configurações, sem colocar credenciais em arquivos públicos.</li>
+      <li>Restaure primeiro em um projeto separado e valide tabelas, políticas, mídia e relatórios. Só então programe a recuperação comercial, com janela acordada.</li>
+      <li>Considere domínio anual; banco, funções e armazenamento conforme uso; taxa por meio de pagamento; frete, etiquetas, seguro; SMTP, monitoramento e provedores de mapas se necessários. Consulte valores oficiais antes de contratar.</li>
+    </ol><a href="CHECKLIST-PRODUCAO.md">Abrir checklist de produção</a></section>
+  </main>
+</body>
+</html>
