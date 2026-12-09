@@ -1,0 +1,8 @@
+JB NAIL STUDIO — Agenda simplificada
+Abra index.html no Acode ou navegador. Escolha um dia, toque em Agendar cliente, preencha nome, data, início e duração em minutos. O término é automático. Edite ou cancele na lista do dia. A última duração de cada nome é sugerida em novos agendamentos.
+A versão lê os agendamentos não cancelados da versão anterior na primeira execução, se estiver no mesmo endereço e navegador. O banco antigo permanece intacto. Intervalos antigos são preservados em atendimentos importados.
+Dados locais, sem login, sincronização, criptografia ou backup automático. Não use dados reais até configurar proteção adequada. Limpar dados do navegador pode apagar a agenda. Instalação PWA requer HTTPS.
+Faturamento: informe o valor opcional em cada atendimento e marque como recebido quando pagar. O resumo mostra valores recebidos por data do atendimento, no dia selecionado e mês exibido, e valores a receber. Agendamentos antigos continuam disponíveis na mesma origem e ficam sem valor até edição. Para cancelar um atendimento recebido, desmarque o recebimento primeiro. Não é cálculo de lucro nem controle de caixa por data de pagamento.
+
+
+Versão do catálogo MOSS: armazenamento e cache com nomes exclusivos para esta demonstração; não importa registros de outras agendas. Use dados fictícios.
