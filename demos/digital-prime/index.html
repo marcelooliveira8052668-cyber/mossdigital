@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- Identificação, compatibilidade com celular e prevenção de indexação da demonstração. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Digital Prime — demonstração de plataforma de produtos digitais da MOSS Digital.">
+  <title>Digital Prime — Conhecimento que transforma.</title>
+  <style>
+    /* 01 | IDENTIDADE: altere as variáveis para trocar as cores da marca. */
+    :root {
+      --ink:#15383b; /* Texto e petróleo. */
+      --dark:#10363b; /* Fundo de destaque. */
+      --teal:#087e75; /* Botões de ação com contraste. */
+      --mint:#39d5c3; /* Destaques sobre fundo escuro. */
+      --gold:#dbb87c; /* Detalhes editoriais. */
+      --bg:#f1f6f4; /* Fundo geral. */
+      --paper:#fff; /* Cartões e janelas. */
+      --muted:#526d6b; /* Texto secundário. */
+      --line:#dce7e3; /* Bordas. */
+      --soft:#e5f4ee; /* Destaques suaves. */
+      --radius:20px; /* Arredondamento padrão. */
+      --shadow:0 10px 32px #123c420b; /* Sombra discreta. */
+    }
+    /* 02 | BASE: dimensões, tipografia e acessibilidade. */
+    * {box-sizing:border-box}
+    body {margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select,textarea {font:inherit;color:inherit}
+    button {cursor:pointer}
+    button:disabled {cursor:not-allowed;opacity:.48}
+    a {color:inherit}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {outline:3px solid #126c9a;outline-offset:3px}
+    h1,h2,h3,p {margin:0}
+    h1,h2,h3 {line-height:1.14;letter-spacing:-.035em}
+    h1 {font-size:clamp(2.5rem,4.7vw,4.9rem)}
+    h2 {font-size:clamp(1.55rem,2.6vw,2.25rem)}
+    h3 {font-size:1.06rem}
+    img,svg {max-width:100%}
+    [hidden] {display:none!important}
+    .wrap {width:min(1390px,calc(100% - 64px));margin:auto}
+    .muted {color:var(--muted)}
+    .small {font-size:.82rem}
+    .eyebrow {font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .icon {width:20px;height:20px;vertical-align:middle;flex-shrink:0}
+    .skip {position:absolute;top:-100px;left:12px;padding:12px;background:white;z-index:100}
+    .skip:focus {top:8px}
+    /* 03 | CABEÇALHO: navegação, pesquisa e perfis de demonstração. */
+    .demo {text-align:center;background:#09282c;color:#d2e9e3;font-size:12px;padding:8px 12px}
+    .demo a {color:#fff;font-weight:700}
+    .header {background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .top {display:flex;align-items:center;gap:26px;min-height:76px}
+    .brand {display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-size:1.5rem;font-weight:850;letter-spacing:-.075em;white-space:nowrap}
+    .brand b {color:var(--teal)}
+    .brand-mark {display:grid;place-items:center;background:var(--dark);color:var(--mint);width:42px;height:42px;border-radius:13px}
+    .brand-mark .icon {width:27px;height:27px}
+    .search {display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 5px 4px 14px}
+    .search input {flex:1;min-width:0;background:transparent;border:0;outline:0;padding:10px 0}
+    .search:focus-within {outline:2px solid var(--teal)}
+    .search button {border:0;background:var(--dark);color:white;border-radius:8px;padding:10px 15px;font-size:.82rem;font-weight:700}
+    .actions {display:flex;align-items:center;gap:8px;margin-left:auto}
+    .role {max-width:178px;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;font-size:.84rem}
+    .icon-btn {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 11px;background:white;border:1px solid var(--line);border-radius:10px;font-size:.82rem;font-weight:700}
+    .count {background:var(--teal);color:white;border-radius:30px;padding:1px 7px;font-size:.72rem}
+    .nav {display:flex;align-items:center;gap:23px;overflow:auto;scrollbar-width:none;border-top:1px solid var(--line);min-height:47px}
+    .nav button {flex-shrink:0;background:none;border:0;color:var(--muted);padding:12px 0;font-size:.83rem;font-weight:700}
+    .nav button:hover,.nav button.active {color:var(--teal)}
+    .nav .push {margin-left:auto}
+    /* 04 | COMPONENTES: botões, cartões, campos, avisos e grades. */
+    .main {padding:26px 0 58px;min-height:70vh}
+    .primary,.secondary,.quiet,.danger {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border-radius:10px;border:1px solid transparent;font-size:.85rem;font-weight:750;text-decoration:none}
+    .primary {background:var(--teal);color:white}
+    .primary:hover {background:#05685f}
+    .secondary {background:var(--paper);border-color:var(--line);color:var(--ink)}
+    .secondary:hover,.icon-btn:hover {background:var(--soft)}
+    .quiet {background:transparent;color:var(--teal);padding:6px 10px}
+    .danger {background:#fff2ee;color:#a23929;border-color:#f4d6cd}
+    .full {width:100%}
+    .panel,.card {background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .panel {padding:20px}
+    .section-head {display:flex;align-items:end;justify-content:space-between;gap:14px;margin:32px 0 17px}
+    .section-head .eyebrow {color:var(--teal);margin-bottom:7px}
+    .section-head p {margin-top:5px}
+    .stack {display:grid;gap:13px}
+    .row,.between {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .between {justify-content:space-between}
+    .two,.three,.four {display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .three {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .four {grid-template-columns:repeat(4,minmax(0,1fr))}
+    .badge {display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:40px;font-size:.72rem;font-weight:750;background:var(--soft);color:#14675a}
+    .notice {padding:13px 15px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:.84rem}
+    .field {display:grid;gap:6px;min-width:0}
+    .field label {font-size:.82rem;font-weight:750}
+    .field input,.field select,.field textarea,select.control {width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-width:0}
+    .field textarea {resize:vertical;min-height:84px}
+    .divider {border-top:1px solid var(--line);margin:5px 0}
+    .empty {padding:32px 20px;text-align:center;border:1px dashed #b8d0c7;border-radius:16px;background:white}
+    .empty .icon {width:34px;height:34px;color:var(--teal);margin-bottom:8px}
+    /* 05 | VITRINE: composição editorial e capas digitais originais. */
+    .hero {display:grid;grid-template-columns:1.06fr .94fr;overflow:hidden;position:relative;min-height:355px;border-radius:28px;background:var(--dark);color:white}
+    .hero-copy {padding:44px 42px;align-self:center;position:relative;z-index:1}
+    .hero .eyebrow {color:var(--mint)}
+    .hero h1 {font-weight:850;letter-spacing:-.068em;margin:13px 0 16px}
+    .hero h1 em {color:var(--mint);font-style:normal}
+    .hero p {max-width:490px;color:#c6e1d9;font-size:.96rem}
+    .hero .primary {background:var(--mint);color:#10363b}
+    .hero .secondary {color:white;background:transparent;border-color:#507674}
+    .hero .row {margin-top:22px}
+    .hero-art {min-width:0;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 60% 50%,#1d625d 0,transparent 68%)}
+    .hero-art::before {content:"";position:absolute;inset:12px;background:repeating-linear-gradient(115deg,transparent 0 31px,#9cf4e30b 31px 32px);z-index:-1}
+    .hero-art svg {width:100%;max-width:580px;display:block}
+    .proof {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 0;border:1px solid var(--line);border-radius:16px;background:white}
+    .proof div {display:flex;align-items:center;gap:12px;padding:15px 20px;border-right:1px solid var(--line)}
+    .proof div:last-child {border:0}
+    .proof .icon {color:var(--teal);width:26px;height:26px}
+    .categories {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+    .category {display:flex;align-items:center;gap:12px;padding:16px;background:white;border:1px solid var(--line);border-radius:14px;text-align:left;font-weight:750;min-width:0}
+    .category .mark {display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--teal);flex-shrink:0}
+    .category:hover,.category.active {border-color:var(--teal);background:#e9f6f1}
+    .catalog-tools {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+    .catalog-tools select {width:auto;max-width:100%}
+    .catalog-tools .push {margin-left:auto}
+    .products {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+    .product {overflow:hidden;display:flex;flex-direction:column;min-width:0}
+    .cover-button {position:relative;display:block;border:0;background:none;width:100%;padding:0;text-align:left}
+    .cover-button svg {display:block;width:100%;height:auto;aspect-ratio:1.58}
+    .cover-button .badge {position:absolute;top:11px;left:11px;background:#fffef1;color:var(--ink)}
+    .product-body {padding:15px;display:grid;gap:9px;flex:1}
+    .product-title {text-align:left;border:0;background:none;padding:0;color:var(--ink);font-size:1.04rem;font-weight:800;line-height:1.3}
+    .product-title:hover {color:var(--teal)}
+    .product-body p {font-size:.8rem;color:var(--muted)}
+    .product-body .price-row {margin-top:auto}
+    .price {font-size:1.43rem;font-weight:850;letter-spacing:-.05em}
+    .old {color:var(--muted);text-decoration:line-through;font-size:.78rem}
+    .fav {padding:8px;background:white;border:1px solid var(--line);border-radius:10px;min-height:42px}
+    .fav.on {color:#ad413c;background:#fff1ed}
+    .fav.on .icon {fill:#ad413c}
+    .producer-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .producer {display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;text-align:left}
+    .avatar {display:grid;place-items:center;flex-shrink:0;width:45px;height:45px;background:var(--dark);color:var(--mint);border-radius:14px;font-weight:850}
+    /* 06 | ÁREA PRIVADA DEMONSTRATIVA: biblioteca, pedidos e gestão. */
+    .library {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .library .card {overflow:hidden;min-width:0}
+    .library .card svg {width:100%;display:block}
+    .library .inner {padding:17px;display:grid;gap:10px}
+    .dash {display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+    .side {padding:16px;position:sticky;top:150px}
+    .side .eyebrow {margin:9px 6px 13px}
+    .side button {display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:9px;padding:12px 9px;color:var(--muted);font-weight:700;font-size:.87rem}
+    .side button.active,.side button:hover {background:var(--soft);color:var(--teal)}
+    .dash-hero {background:var(--dark);color:white;border-radius:var(--radius);padding:26px;margin-bottom:16px}
+    .dash-hero h1 {font-size:clamp(1.9rem,3vw,3.2rem);margin:9px 0}
+    .dash-hero p {color:#c6e1d9}
+    .kpi {padding:17px;min-width:0}
+    .kpi .value {font-size:clamp(1.3rem,2.1vw,2rem);font-weight:850;letter-spacing:-.05em;overflow-wrap:anywhere}
+    .dash-section {margin-top:15px}
+    .table-wrap {overflow:auto;margin-top:15px}
+    table {width:100%;border-collapse:collapse;text-align:left;font-size:.85rem;min-width:560px}
+    th {font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg)}
+    th,td {padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+    td {overflow-wrap:anywhere}
+    .bar {height:9px;border-radius:9px;background:var(--soft);overflow:hidden}
+    .bar span {display:block;height:100%;background:var(--teal);border-radius:9px}
+    /* 07 | JANELAS: carrinho, detalhes, checkout e mensagens. */
+    dialog {color:var(--ink);width:min(690px,calc(100% - 28px));max-height:88dvh;padding:0;border:1px solid var(--line);border-radius:21px;box-shadow:0 25px 90px #082a3855;background:white}
+    dialog::backdrop {background:#09282cb8}
+    .dialog-head {display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:1;gap:10px}
+    .dialog-head h2 {font-size:1.35rem}
+    .dialog-body {padding:20px}
+    .detail-grid {display:grid;grid-template-columns:1fr 1fr;gap:17px}
+    .detail-grid svg {border-radius:13px}
+    .cart-line {display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+    .cart-line .mini {width:92px;flex-shrink:0;border-radius:9px;overflow:hidden}
+    .cart-line .mini svg {display:block}
+    .cart-line .info {flex:1;min-width:0;overflow-wrap:anywhere}
+    .toast {position:fixed;bottom:20px;right:20px;max-width:min(420px,calc(100% - 40px));background:var(--dark);color:white;z-index:99;border-radius:12px;padding:14px 18px;box-shadow:0 10px 30px #123c4240}
+    .footer {background:var(--dark);color:#c4dfd8;padding:27px 0;font-size:.83rem}
+    .footer .wrap {display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .mobile-nav {display:none}
+    /* 08 | RESPONSIVIDADE: tablets, celulares e preferência de movimento reduzido. */
+    @media(max-width:1100px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.top{gap:14px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:820px){.wrap{width:calc(100% - 32px)}.top{flex-wrap:wrap;padding:12px 0;gap:10px}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr 1fr;min-height:295px}.hero-copy{padding:26px}.proof div{padding:12px}.dash{grid-template-columns:1fr}.side{position:static;display:flex;gap:7px;overflow:auto;padding:9px}.side .eyebrow{display:none}.side button{white-space:nowrap;width:auto}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.producer-strip{grid-template-columns:1fr}.nav{gap:17px}}
+    @media(max-width:570px){body{padding-bottom:65px}.wrap{width:calc(100% - 24px)}.header{position:relative}.brand{font-size:1.29rem}.brand-mark{width:34px;height:34px}.role{max-width:134px;font-size:.76rem;padding:8px}.actions .labeltxt,.actions #fav-head{display:none}.icon-btn{padding:8px;min-height:38px}.nav{min-height:41px}.nav .push{margin-left:0}.main{padding:14px 0 30px}.hero{grid-template-columns:1fr}.hero-copy{padding:25px 23px 0}.hero h1{font-size:2.62rem}.hero-art{height:177px}.hero-art svg{width:95%;max-height:190px}.hero .row{margin-top:15px}.hero .primary,.hero .secondary{font-size:.77rem;padding:8px 12px}.proof{grid-template-columns:1fr;margin-top:11px}.proof div{padding:9px 12px;border-right:0;border-bottom:1px solid var(--line)}.proof div:last-child{border:0}.proof div .icon{width:20px;height:20px}.proof .small{display:none}.section-head{margin:23px 0 12px}.section-head h2{font-size:1.52rem}.section-head .quiet{font-size:.75rem;padding:5px}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.category{padding:10px 8px;gap:8px;font-size:.78rem}.category .mark{width:31px;height:31px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-body{padding:10px;gap:7px}.product-title{font-size:.88rem}.product-body p{font-size:.73rem}.price{font-size:1.19rem}.product-body .primary{padding:8px;font-size:.74rem}.cover-button .badge{font-size:.63rem;left:6px;top:6px}.fav{min-height:38px;padding:6px}.catalog-tools{gap:7px}.catalog-tools select{font-size:.79rem;max-width:49%;padding:8px}.catalog-tools .push{margin-left:0}.library{grid-template-columns:1fr}.two,.three{grid-template-columns:1fr}.four{gap:8px}.kpi{padding:12px}.panel{padding:14px}.detail-grid{grid-template-columns:1fr}.detail-grid svg{max-height:190px;width:100%}.dialog-body{padding:14px}.cart-line .mini{width:60px}.cart-line{gap:8px}.mobile-nav{display:flex;position:fixed;z-index:12;bottom:0;left:0;right:0;justify-content:space-around;background:white;border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom))}.mobile-nav button{background:none;border:0;display:grid;justify-items:center;gap:3px;min-width:52px;padding:5px;color:var(--muted);font-size:.65rem;font-weight:700}.mobile-nav button.active{color:var(--teal)}.toast{bottom:78px;right:12px;max-width:calc(100% - 24px)}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <!-- Aviso obrigatório: não é uma loja real nem processa pagamentos. -->
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="demo">DEMONSTRAÇÃO INTERATIVA · Produtos, perfis e pagamentos fictícios · <a href="https://mossdigital.com.br/">MOSS Digital</a></div>
+  <!-- Cabeçalho: IDs e data-act conectam controles ao JavaScript. -->
+  <header class="header">
+    <div class="wrap top">
+      <button class="brand" data-act="home" aria-label="Digital Prime, início"><span class="brand-mark" id="brand-icon"></span><span>digital<b>prime.</b></span></button>
+      <form class="search" id="search-form"><span id="search-icon" aria-hidden="true"></span><input id="search" aria-label="Pesquisar produtos digitais" placeholder="O que você quer aprender ou criar?" maxlength="120"><button type="submit">Buscar</button></form>
+      <div class="actions">
+        <button class="icon-btn" id="fav-head" data-act="favorites" aria-label="Favoritos"></button>
+        <button class="icon-btn" id="cart-head" data-act="cart" aria-label="Carrinho"></button>
+        <select class="role" id="role" aria-label="Perfil demonstrativo"><option value="buyer">Comprador</option><option value="producer">Produtor</option><option value="admin">Administrador</option></select>
+      </div>
+    </div>
+    <nav class="wrap nav" id="nav" aria-label="Navegação principal"></nav>
+  </header>
+  <!-- O conteúdo é construído a partir do estado da aplicação. -->
+  <main class="wrap main" id="main"></main>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel"></nav>
+  <footer class="footer"><div class="wrap"><strong>digitalprime. · MOSS Digital</strong><span>Conhecimento, criatividade e negócios digitais. Ambiente de teste.</span><a href="https://mossdigital.com.br/">Conheça a MOSS ↗</a></div></footer>
+  <!-- Janela nativa reutilizável e aviso acessível de operações. -->
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-btn" data-act="close" aria-label="Fechar janela">✕</button></div><div class="dialog-body" id="dialog-body"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>
+    'use strict';
+    // 01 | UTILITÁRIOS. Dados inseridos pelo usuário são escapados antes de virar HTML.
+    const $ = id => document.getElementById(id); // Procura um elemento pelo ID.
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const norm = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); // Busca sem acentos.
+    const money = cents => (cents / 100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); // Valores internos em centavos.
+    const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const date = () => new Date().toLocaleDateString('pt-BR');
+    const symbols = {spark:'<path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2z"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',cart:'<path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>',heart:'<path d="M20.8 8.4c0 4.2-8.8 10.1-8.8 10.1S3.2 12.6 3.2 8.4a4.7 4.7 0 0 1 8.8-2 4.7 4.7 0 0 1 8.8 2z"/>',home:'<path d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"/>',book:'<path d="M3 4h7a2 2 0 0 1 2 2v15a3 3 0 0 0-3-3H3zM21 4h-7a2 2 0 0 0-2 2v15a3 3 0 0 1 3-3h6z"/>',play:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/>',sheet:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M10 9v12M15 9v12"/>',code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',layout:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M10 9v12"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',chart:'<path d="M3 3v18h18M7 17l5-6 4 3 5-8"/>',box:'<path d="M3 7l9-4 9 4v11l-9 4-9-4zM3 7l9 5 9-5M12 12v10"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>',arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>'};
+    const ico = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${symbols[name] || symbols.spark}</svg>`;
+    // 02 | CADASTROS INICIAIS. Categorias e produtores fictícios; IDs estáveis.
+    const categories = [
+      {id:'ebooks',name:'E-books',icon:'book',format:'TXT',bg:'#e7dfc9',ink:'#594633'},
+      {id:'courses',name:'Cursos',icon:'play',format:'TXT',bg:'#cee9dc',ink:'#14534d'},
+      {id:'sheets',name:'Planilhas',icon:'sheet',format:'CSV',bg:'#d7e8ef',ink:'#294d68'},
+      {id:'templates',name:'Templates',icon:'layout',format:'HTML',bg:'#e8dfed',ink:'#554064'},
+      {id:'code',name:'Código-fonte',icon:'code',format:'HTML',bg:'#f2dfc8',ink:'#794e29'}
+    ];
+    const producers = [
+      {id:'studio',name:'Studio Horizonte',initial:'SH',desc:'Design e desenvolvimento digital.'},
+      {id:'academy',name:'Núcleo Aprender',initial:'NA',desc:'Educação prática e conhecimento.'},
+      {id:'organiza',name:'Organiza Lab',initial:'OL',desc:'Produtividade e planejamento.'}
+    ];
+    // Campos: título, categoria, produtor, preço em centavos, preço anterior, descrição e conteúdo entregue na demo.
+    const item = (id,title,cat,producer,price,old,desc,content) => ({id,title,cat,producer,price,old,desc,content,active:true});
+    const seed = [
+      item('p1','Seu primeiro negócio digital','ebooks','academy',3990,5990,'Um roteiro para transformar uma ideia em um produto digital.','GUIA DE AMOSTRA — NEGÓCIO DIGITAL\n1. Identifique uma necessidade real.\n2. Converse com cinco potenciais clientes.\n3. Crie uma versão simples e teste.'),
+      item('p2','Front-end do zero','courses','studio',14990,19990,'Trilha introdutória de HTML, CSS e JavaScript.','AMOSTRA DE AULA — FRONT-END\nHTML define a estrutura; CSS define o visual; JavaScript define o comportamento.\nExercício: crie uma página com título, texto e botão.'),
+      item('p3','Controle financeiro pessoal','sheets','organiza',2990,3990,'Organize entradas, despesas e saldo mensal.','Categoria;Tipo;Valor\nSalário;Entrada;3000\nAluguel;Saída;900\nMercado;Saída;450'),
+      item('p4','Landing page Essencial','templates','studio',7990,10990,'Modelo editável de página comercial responsiva.','<!doctype html>\n<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amostra de landing page</title><body style="font:18px system-ui;padding:40px;background:#e5f4ee"><h1>Seu negócio merece destaque</h1><p>Personalize este modelo demonstrativo.</p></body></html>'),
+      item('p5','Aprenda a estudar melhor','ebooks','academy',2490,3490,'Técnicas simples de revisão e planejamento.','AMOSTRA — ESTUDO ATIVO\nFaça perguntas antes de ler.\nRevise sem consultar o texto.\nDistribua revisões ao longo da semana.'),
+      item('p6','Agenda de produtividade','sheets','organiza',3490,4990,'Planilha para prioridades e tarefas semanais.','Dia;Prioridade;Tarefa;Situação\nSegunda;Alta;Planejar semana;Pendente\nTerça;Média;Revisar metas;Pendente'),
+      item('p7','Portfólio profissional','templates','studio',8990,12990,'Estrutura de portfólio para profissionais criativos.','<!doctype html>\n<html lang="pt-BR"><meta charset="utf-8"><title>Portfólio de exemplo</title><body><h1>Meu portfólio</h1><p>Apresente seus projetos aqui.</p></body></html>'),
+      item('p8','Introdução ao marketing digital','courses','academy',11990,15990,'Aprenda a pensar em público, mensagem e canais.','AMOSTRA DE AULA — MARKETING\nDefina o público, o problema e a proposta de valor.\nExercício: descreva seu cliente ideal.'),
+      item('p9','Calculadora de orçamento web','code','studio',5990,7990,'Exemplo funcional de cálculo de orçamento em HTML e JavaScript.','<!doctype html>\n<html lang="pt-BR"><meta charset="utf-8"><title>Calculadora de amostra</title><label>Horas <input id="h" type="number" value="10" min="0"></label><label>Valor/hora <input id="v" type="number" value="50" min="0"></label><button onclick="document.getElementById(\'r\').textContent=Number(h.value)*Number(v.value)">Calcular</button><p id="r"></p></html>'),
+      item('p10','Planejamento de conteúdo','sheets','organiza',3990,5990,'Calendário editorial para organizar publicações.','Data;Canal;Tema;Status\n01/01;Instagram;Apresentação;Planejado\n08/01;Blog;Tutorial;Planejado'),
+      item('p11','História em mapas mentais','ebooks','academy',4990,6990,'Uma proposta de revisão de História com organização visual.','AMOSTRA — REVOLUÇÃO INDUSTRIAL\nCausas: capital, tecnologia, trabalho.\nTransformações: fábricas, urbanização, produção em escala.\nConsequências: novas relações de trabalho.'),
+      item('p12','Quiz interativo em JavaScript','code','studio',6990,9990,'Modelo de uma questão interativa para projetos educacionais.','<!doctype html>\n<html lang="pt-BR"><meta charset="utf-8"><title>Quiz de amostra</title><h1>Qual linguagem estiliza uma página?</h1><button onclick="r.textContent=\'Correto!\'">CSS</button><button onclick="r.textContent=\'Tente novamente.\'">HTML</button><p id="r" role="status"></p></html>')
+    ];
+    // 03 | ESTADO LOCAL. O conteúdo comprado fica congelado no registro da compra.
+    const KEY = 'moss-digital-prime-v1'; // Chave exclusiva da demo no localStorage.
+    const initial = () => ({products:structuredClone(seed),producers:structuredClone(producers),cart:[],favorites:[],orders:[],commission:12,coupons:[{code:'PRIME10',percent:10,active:true}],coupon:'',producer:'studio'});
+    let state = initial(); // Estado de trabalho.
+    let storageOK = true; // Indica se o navegador aceita persistência.
+    try {
+      const raw = localStorage.getItem(KEY); // Recupera o estado anterior.
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (Array.isArray(saved.products) && Array.isArray(saved.producers) && Array.isArray(saved.orders) && Array.isArray(saved.cart) && Array.isArray(saved.favorites) && Array.isArray(saved.coupons) && Number.isInteger(saved.commission)) state = saved;
+      }
+    } catch { storageOK = false; }
+    let role = 'buyer', view = 'home', dashView = 'overview'; // Navegação da sessão, não autenticação.
+    let query = '', category = '', producerFilter = '', sort = 'featured'; // Filtros da vitrine.
+    let toastTimer; // Controla o tempo do aviso de operações.
+    const product = id => state.products.find(p => p.id === id);
+    const producer = id => state.producers.find(p => p.id === id);
+    const cat = id => categories.find(c => c.id === id) || categories[0];
+    const producerName = id => producer(id)?.name || 'Produtor';
+    const owned = id => state.orders.some(o => o.items.some(i => i.id === id)); // Direitos fictícios adquiridos.
+    const currentProducer = () => producer(state.producer)?.id || state.producers[0]?.id;
+    const canEdit = p => p && (role === 'admin' || (role === 'producer' && p.producer === currentProducer()));
+    // Salva a alteração inteira antes de atualizar a interface. Em caso de erro, preserva estado anterior.
+    function commit(change) {
+      const next = structuredClone(state);
+      change(next);
+      if (storageOK) {
+        try { localStorage.setItem(KEY,JSON.stringify(next)); }
+        catch { toast('Não foi possível salvar. Verifique o espaço de armazenamento.'); return false; }
+      }
+      state = next;
+      return true;
+    }
+    function toast(message) {
+      $('toast').textContent = message;
+      $('toast').hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toast').hidden = true,3600);
+    }
+    function openDialog(title,html) {
+      $('dialog-title').textContent = title;
+      $('dialog-body').innerHTML = html;
+      if (!$('dialog').open) $('dialog').showModal();
+      $('dialog').scrollTop = 0;
+    }
+    function close() { if ($('dialog').open) $('dialog').close(); }
+    // 04 | CAPAS ORIGINAIS. Texto e cores vêm de dados controlados; nenhuma foto externa.
+    function cover(p) {
+      const c = cat(p.cat);
+      const words = String(p.title).split(/\s+/);
+      let title1 = '', title2 = '';
+      for (const word of words) {
+        if ((title1 + ' ' + word).trim().length <= 19 && !title2) title1 = (title1 + ' ' + word).trim();
+        else title2 = (title2 + ' ' + word).trim();
+      }
+      if (!title1) title1 = title2.slice(0,19);
+      const glyph = symbols[c.icon] || symbols.book;
+      return `<svg viewBox="0 0 320 202" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="202" fill="${c.bg}"/><circle cx="283" cy="29" r="78" fill="${c.ink}" opacity=".10"/><path d="M0 175Q155 110 320 178V202H0Z" fill="${c.ink}" opacity=".09"/><g transform="translate(187 38) rotate(8 48 60)"><rect x="3" y="4" width="91" height="129" rx="8" fill="${c.ink}" opacity=".2"/><rect width="91" height="129" rx="7" fill="${c.ink}"/><rect x="7" y="7" width="77" height="115" rx="4" fill="none" stroke="#fff" opacity=".3"/><g transform="translate(24 23) scale(1.8)" fill="none" stroke="${c.bg}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${glyph}</g><rect x="17" y="83" width="57" height="4" rx="2" fill="${c.bg}"/><rect x="17" y="94" width="42" height="3" rx="1.5" fill="${c.bg}" opacity=".6"/><rect x="17" y="103" width="50" height="3" rx="1.5" fill="${c.bg}" opacity=".6"/></g><text x="18" y="63" fill="${c.ink}" font-family="Arial,sans-serif" font-size="10" font-weight="bold" letter-spacing="1.6">${esc(c.name.toUpperCase())}</text><text x="18" y="95" fill="${c.ink}" font-family="Arial,sans-serif" font-size="17" font-weight="bold">${esc(title1.slice(0,19))}</text><text x="18" y="118" fill="${c.ink}" font-family="Arial,sans-serif" font-size="15" font-weight="bold">${esc(title2.slice(0,20))}</text><text x="18" y="165" fill="${c.ink}" font-family="Arial,sans-serif" font-size="10" font-weight="bold">DIGITAL PRIME / AMOSTRA</text></svg>`;
+    }
+    // 05 | NAVEGAÇÃO E VITRINE.
+    function resetFilters() { query=''; category=''; producerFilter=''; sort='featured'; }
+    function go(page) { view=page; close(); render(); window.scrollTo(0,0); }
+    function browse() { view='catalog'; render(); $('catalog-start')?.scrollIntoView({block:'start'}); }
+    function switchRole(next) {
+      if (!['buyer','producer','admin'].includes(next)) return;
+      role=next; dashView='overview'; resetFilters(); go('home');
+    }
+    function nav() {
+      const buyer = role === 'buyer';
+      $('role').value=role;
+      $('search-form').style.display=buyer?'':'none';
+      $('search').value=query;
+      $('cart-head').hidden=!buyer;
+      $('fav-head').hidden=!buyer;
+      $('cart-head').innerHTML=ico('cart')+`<span class="labeltxt">Carrinho</span><span class="count">${state.cart.length}</span>`;
+      $('fav-head').innerHTML=ico('heart');
+      $('nav').innerHTML=buyer?`<button data-act="home" class="${view==='home'?'active':''}">Início</button><button data-act="catalog" class="${view==='catalog'?'active':''}">Explorar produtos</button>${categories.map(c=>`<button data-act="category" data-id="${c.id}">${c.name}</button>`).join('')}<button class="push" data-act="library">${ico('book')} Minha biblioteca</button><button data-act="producer-role">Seja produtor ${ico('arrow')}</button>`:`<button data-act="buyer-role">${ico('arrow')} Voltar à loja</button><button class="push" data-act="dash" data-id="overview">Painel de demonstração</button>`;
+      $('mobile-nav').innerHTML=(buyer?[['home','home','Início'],['catalog','grid','Explorar'],['favorites','heart','Favoritos'],['library','book','Biblioteca'],['cart','cart','Carrinho']]:[['buyer-role','home','Loja'],['dash','chart','Painel']]).map(([act,i,label])=>`<button data-act="${act}" ${act==='dash'?'data-id="overview"':''} class="${view===act?'active':''}">${ico(i)}${label}</button>`).join('');
+    }
+    function hero() {
+      return `<section class="hero"><div class="hero-copy"><div class="eyebrow">${ico('spark')} Conhecimento que multiplica possibilidades</div><h1>Crie mais.<br>Aprenda <em>sempre.</em></h1><p>Descubra materiais, modelos e ferramentas digitais de criadores independentes. Escolha um produto e experimente sua biblioteca de downloads.</p><div class="row"><button class="primary" data-act="catalog">Explorar produtos ${ico('arrow')}</button><button class="secondary" data-act="producer-role">Quero ser produtor</button></div></div><div class="hero-art"><svg viewBox="0 0 520 340" aria-hidden="true"><circle cx="278" cy="170" r="142" fill="none" stroke="#78e2d0" opacity=".23"/><circle cx="278" cy="170" r="112" fill="none" stroke="#78e2d0" opacity=".23"/><g transform="translate(66 88) rotate(-11 80 90)"><rect width="160" height="185" rx="13" fill="#dbb87c"/><rect x="13" y="13" width="134" height="159" rx="7" fill="none" stroke="#664b2a" opacity=".4"/><text x="20" y="45" fill="#503b26" font-size="13" font-family="Arial" font-weight="bold">GUIA DIGITAL</text><text x="20" y="83" fill="#503b26" font-size="24" font-family="Arial" font-weight="bold">IDEIAS</text><text x="20" y="110" fill="#503b26" font-size="24" font-family="Arial" font-weight="bold">EM AÇÃO.</text><path d="M20 139h97M20 151h65" stroke="#664b2a" stroke-width="3"/></g><g transform="translate(215 43) rotate(10 114 111)"><rect x="5" y="9" width="222" height="222" rx="16" fill="#09282c" opacity=".55"/><rect width="222" height="222" rx="16" fill="#e7f5ee"/><rect x="0" y="0" width="222" height="40" rx="16" fill="#39d5c3"/><circle cx="19" cy="20" r="4" fill="#10363b"/><circle cx="32" cy="20" r="4" fill="#10363b"/><text x="14" y="67" fill="#10363b" font-size="12" font-family="Arial" font-weight="bold">STUDIO / KIT CRIATIVO</text><rect x="14" y="82" width="194" height="81" rx="8" fill="#10363b"/><path d="M43 136l29-31 28 18 35-26 45 31" fill="none" stroke="#39d5c3" stroke-width="5" stroke-linecap="round"/><rect x="14" y="176" width="89" height="27" rx="5" fill="#dbb87c"/><rect x="111" y="176" width="97" height="27" rx="5" fill="#c6e4d6"/></g><g transform="translate(328 237) rotate(-6)"><rect width="151" height="63" rx="12" fill="#39d5c3"/><path d="M18 28l9 9 16-18" stroke="#10363b" stroke-width="4" fill="none" stroke-linecap="round"/><text x="51" y="27" font-family="Arial" font-size="12" fill="#10363b" font-weight="bold">ACESSO DIGITAL</text><text x="51" y="44" font-family="Arial" font-size="11" fill="#10363b">Sua biblioteca</text></g></svg></div></section>`;
+    }
+    function categoryBand() {
+      return `<div class="section-head"><div><div class="eyebrow">Explore por formato</div><h2>O que você procura?</h2></div><button class="quiet" data-act="catalog">Ver tudo ${ico('arrow')}</button></div><div class="categories">${categories.map(c=>`<button class="category ${category===c.id?'active':''}" data-act="category" data-id="${c.id}"><span class="mark">${ico(c.icon)}</span>${esc(c.name)}</button>`).join('')}</div>`;
+    }
+    function producerBand() {
+      return `<div class="section-head"><div><div class="eyebrow">Criadores independentes</div><h2>Conheça os produtores</h2></div></div><div class="producer-strip">${state.producers.map(p=>`<button class="producer" data-act="producer-filter" data-id="${esc(p.id)}"><span class="avatar">${esc(p.initial)}</span><span><strong>${esc(p.name)}</strong><br><span class="small muted">${esc(p.desc)}</span></span></button>`).join('')}</div>`;
+    }
+    // Filtros não alteram o catálogo salvo: retornam uma lista derivada.
+    function filtered() {
+      let list=state.products.filter(p=>p.active && (view!=='favorites'||state.favorites.includes(p.id)) && (!category||p.cat===category) && (!producerFilter||p.producer===producerFilter) && (!query||norm(`${p.title} ${p.desc} ${cat(p.cat).name} ${producerName(p.producer)}`).includes(norm(query))));
+      if(sort==='low') list.sort((a,b)=>a.price-b.price);
+      if(sort==='high') list.sort((a,b)=>b.price-a.price);
+      if(sort==='new') list=list.slice().reverse();
+      return list;
+    }
+    // Cartão da vitrine: título, produtor, preço e estado de aquisição.
+    function productCard(p) {
+      const acquired=owned(p.id);
+      return `<article class="card product"><button class="cover-button" data-act="detail" data-id="${esc(p.id)}" aria-label="Detalhes de ${esc(p.title)}">${cover(p)}<span class="badge">${cat(p.cat).format} · amostra</span></button><div class="product-body"><div class="small muted">${esc(producerName(p.producer))}</div><button class="product-title" data-act="detail" data-id="${esc(p.id)}">${esc(p.title)}</button><p>${esc(p.desc)}</p><div class="price-row"><div class="old">${p.old>p.price?money(p.old):' '}</div><div class="price">${money(p.price)}</div></div><div class="row" style="flex-wrap:nowrap"><button style="flex:1;min-width:0" class="primary" data-act="${acquired?'library':'add'}" data-id="${esc(p.id)}">${acquired?'Na biblioteca':state.cart.includes(p.id)?'No carrinho':'Adicionar'}</button><button class="fav ${state.favorites.includes(p.id)?'on':''}" data-act="favorite" data-id="${esc(p.id)}" aria-label="${state.favorites.includes(p.id)?'Remover dos':'Adicionar aos'} favoritos">${ico('heart')}</button></div></div></article>`;
+    }
+    function empty(message) { return `<div class="empty">${ico('box')}<p>${esc(message)}</p><button class="quiet" data-act="catalog">Explorar catálogo ${ico('arrow')}</button></div>`; }
+    // Monta a grade e os filtros com a lista selecionada; mensagens são escapadas.
+    function catalog() {
+      const list=filtered();
+      const heading=view==='favorites'?'Seus favoritos':category?cat(category).name:producerFilter?producerName(producerFilter):'Produtos em destaque';
+      return `<section id="catalog-start" style="scroll-margin-top:155px"><div class="section-head"><div><div class="eyebrow">Mercado digital</div><h2>${esc(heading)}</h2><p class="small muted">${list.length} produto(s) ${query?'para “'+esc(query)+'”':'disponíveis'}</p></div></div><div class="catalog-tools"><select class="control" id="cat-filter" aria-label="Categoria"><option value="">Todas as categorias</option>${categories.map(c=>`<option value="${c.id}" ${category===c.id?'selected':''}>${c.name}</option>`).join('')}</select><select class="control" id="producer-filter" aria-label="Produtor"><option value="">Todos os produtores</option>${state.producers.map(p=>`<option value="${esc(p.id)}" ${producerFilter===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select><button class="quiet" data-act="clear">Limpar filtros</button><select class="control push" id="sort" aria-label="Ordenar"><option value="featured" ${sort==='featured'?'selected':''}>Destaques</option><option value="low" ${sort==='low'?'selected':''}>Menor preço</option><option value="high" ${sort==='high'?'selected':''}>Maior preço</option><option value="new" ${sort==='new'?'selected':''}>Ordem inversa</option></select></div>${list.length?`<div class="products">${list.map(productCard).join('')}</div>`:empty('Nenhum produto com estes filtros.')}</section>`;
+    }
+    // Abre detalhes e indica explicitamente o formato de arquivo entregue.
+    function detail(id) {
+      const p=product(id);
+      if(!p?.active) return;
+      openDialog(p.title,`<div class="detail-grid"><div>${cover(p)}</div><div class="stack"><span class="badge">${cat(p.cat).name} · arquivo ${cat(p.cat).format}</span><p>${esc(p.desc)}</p><p class="small muted">Produtor: ${esc(producerName(p.producer))}</p><div class="price">${money(p.price)}</div><p class="notice">A compra é fictícia e libera somente uma amostra de arquivo, não um curso ou produto comercial completo.</p><button class="primary full" data-act="${owned(id)?'library':'add'}" data-id="${esc(id)}">${owned(id)?'Abrir biblioteca':'Adicionar ao carrinho'}</button></div></div>`);
+    }
+    // 06 | CARRINHO E CHECKOUT. Um produto digital só pode ser adquirido uma vez.
+    const cartProducts = () => state.cart.map(product).filter(p=>p?.active&&!owned(p.id));
+    // Soma itens e aplica somente um cupom ativo. Todos os cálculos usam centavos.
+    function totals() {
+      const items=cartProducts();
+      const subtotal=items.reduce((s,p)=>s+p.price,0);
+      const coupon=state.coupons.find(c=>c.active&&c.code===state.coupon);
+      const discount=Math.round(subtotal*(coupon?.percent||0)/100);
+      return {items,subtotal,discount,total:subtotal-discount,coupon};
+    }
+    // Impede adquirir novamente o mesmo item ou incluir produto inativo.
+    function add(id) {
+      const p=product(id);
+      if(!p?.active||owned(id)) return toast('Produto indisponível ou já adquirido.');
+      if(state.cart.includes(id)) return showCart();
+      if(commit(s=>s.cart.push(id))) {render();toast('Produto adicionado ao carrinho.');if($('dialog').open)showCart();}
+    }
+    function summary(t) {
+      return `<div class="stack"><div class="between"><span>Subtotal</span><strong>${money(t.subtotal)}</strong></div><div class="between"><span>Desconto${t.coupon?' ('+esc(t.coupon.code)+')':''}</span><strong>− ${money(t.discount)}</strong></div><div class="divider"></div><div class="between"><strong>Total simulado</strong><strong class="price">${money(t.total)}</strong></div></div>`;
+    }
+    function showCart() {
+      const t=totals();
+      openDialog('Seu carrinho',t.items.length?`<div class="stack">${t.items.map(p=>`<div class="cart-line"><span class="mini">${cover(p)}</span><div class="info"><strong>${esc(p.title)}</strong><div class="small muted">${esc(producerName(p.producer))}</div></div><strong>${money(p.price)}</strong><button class="quiet" data-act="remove" data-id="${esc(p.id)}" aria-label="Remover ${esc(p.title)}">✕</button></div>`).join('')}<form id="coupon-form" class="row"><div class="field" style="flex:1"><label for="coupon">Cupom de desconto</label><input id="coupon" name="coupon" maxlength="24" placeholder="PRIME10" value="${esc(state.coupon)}"></div><button class="secondary" style="align-self:end">Aplicar</button></form>${summary(t)}<button class="primary full" data-act="checkout">Finalizar compra de teste ${ico('arrow')}</button><p class="small muted">Nenhuma cobrança real será feita.</p></div>`:empty('Seu carrinho está vazio.'));
+    }
+    // Solicita apenas o método fictício e a confirmação; não coleta dados de pagamento.
+    function checkout() {
+      const t=totals();
+      if(!t.items.length)return showCart();
+      openDialog('Finalizar compra simulada',`<form id="checkout-form" class="stack"><p class="notice">Não informe CPF, cartão, senha ou dados reais. Não há gateway de pagamento. A operação libera amostras locais.</p><div class="field"><label for="method">Forma de pagamento fictícia</label><select id="method" name="method"><option value="Pix simulado">Pix simulado</option><option value="Cartão simulado">Cartão simulado</option></select></div>${summary(t)}<label class="row small"><input type="checkbox" required> Entendo que é uma demonstração sem pagamento real.</label><button class="primary full" type="submit">Confirmar compra de teste</button></form>`);
+    }
+    function placeOrder(form) {
+      const t=totals(); // Recalcula para impedir compra de itens inativos ou duplicados.
+      if(!t.items.length)return toast('Revise seu carrinho.');
+      const method=String(new FormData(form).get('method'));
+      if(!['Pix simulado','Cartão simulado'].includes(method))return;
+      // Distribui centavos pelo subtotal acumulado para que a soma seja exata.
+      // Evita desconto maior que o preço de um item, inclusive nos valores muito pequenos.
+      let accumulated=0, allocated=0;
+      const items=t.items.map(p=>{
+        accumulated+=p.price;
+        const target=Math.round(t.discount*accumulated/t.subtotal);
+        const discount=target-allocated;
+        allocated=target;
+        const paid=p.price-discount;
+        const fee=Math.round(paid*state.commission/100);
+        return {...p,producerLabel:producerName(p.producer),discount,paid,fee,net:paid-fee,commission:state.commission};
+      });
+      const order={id:uid(),date:date(),method,total:t.total,discount:t.discount,items};
+      if(commit(s=>{s.orders.unshift(order);s.cart=[];s.coupon='';})) {go('library');toast('Compra de teste concluída. Amostras liberadas!');}
+    }
+    // 07 | BIBLIOTECA. Apenas arquivos de amostra são liberados após a compra simulada.
+    // Recupera os registros congelados da compra, não o catálogo editável.
+    function library() {
+      const items=state.orders.flatMap(o=>o.items.map(i=>({...i,orderDate:o.date})));
+      return `<div class="section-head"><div><div class="eyebrow">Seu acervo digital</div><h2>Minha biblioteca</h2><p class="muted small">${items.length} arquivo(s) de amostra adquiridos nesta sessão ou navegador.</p></div><button class="secondary" data-act="orders">Histórico de compras</button></div><p class="notice" style="margin-bottom:16px">Downloads demonstrativos: não correspondem aos produtos comerciais completos. Os registros ficam somente neste navegador.</p>${items.length?`<div class="library">${items.map(p=>`<article class="card">${cover(p)}<div class="inner"><span class="badge">${ico('check')} Acesso de teste liberado</span><h3>${esc(p.title)}</h3><p class="small muted">${esc(p.producerLabel)} · ${esc(p.orderDate)}</p><button class="primary" data-act="download" data-id="${esc(p.id)}">${ico('download')} Baixar amostra ${cat(p.cat).format}</button></div></article>`).join('')}</div>`:empty('Sua biblioteca está vazia. Faça uma compra de teste para liberar uma amostra.')}`;
+    }
+    // Mostra o histórico local com os totais registrados na hora da compra.
+    function orders() {
+      return `<div class="section-head"><div><div class="eyebrow">Sua conta de teste</div><h2>Histórico de compras</h2></div><button class="secondary" data-act="library">Minha biblioteca</button></div>${state.orders.length?state.orders.map(o=>`<article class="panel stack" style="margin-bottom:12px"><div class="between"><strong>Pedido ${esc(o.id.slice(0,8))} · ${esc(o.date)}</strong><span class="badge">Confirmado (simulado)</span></div>${o.items.map(i=>`<div class="between"><span>${esc(i.title)}</span><strong>${money(i.paid)}</strong></div>`).join('')}<div class="divider"></div><div class="between"><span>${esc(o.method)}</span><strong>${money(o.total)}</strong></div></article>`).join(''):empty('Nenhuma compra registrada.')}`;
+    }
+    function saveFile(filename,text,type) {
+      const url=URL.createObjectURL(new Blob([text],{type})); // Gera arquivo no navegador.
+      const a=document.createElement('a');
+      a.href=url; a.download=filename;
+      document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000); // Libera memória após iniciar download.
+    }
+    function downloadSample(id) {
+      const p=state.orders.flatMap(o=>o.items).find(i=>i.id===id);
+      if(!p)return toast('Arquivo ainda não adquirido.');
+      const format=cat(p.cat).format.toLowerCase();
+      const filename=norm(p.title).replace(/[^a-z0-9]+/g,'-').slice(0,70)+'-amostra.'+format;
+      // HTML próprio é baixado, nunca inserido como código na plataforma. Arquivos de terceiros exigem validação real.
+      saveFile(filename,p.content,format==='csv'?'text/csv;charset=utf-8':format==='html'?'text/html;charset=utf-8':'text/plain;charset=utf-8');
+      toast('Download da amostra iniciado.');
+    }
+    // 08 | GESTÃO. O produtor vê seus próprios registros; administrador vê todos.
+    const scopedProducts=()=>state.products.filter(p=>role==='admin'||p.producer===currentProducer());
+    const scopedSales=()=>state.orders.flatMap(o=>o.items.map(i=>({...i,orderId:o.id,date:o.date}))).filter(i=>role==='admin'||i.producer===currentProducer());
+    // Calcula receita pós-desconto, comissão e repasse a partir das vendas do perfil.
+    function metrics() {
+      const sales=scopedSales(), products=scopedProducts();
+      return {sales,products,gross:sales.reduce((s,i)=>s+i.paid,0),fees:sales.reduce((s,i)=>s+i.fee,0),net:sales.reduce((s,i)=>s+i.net,0)};
+    }
+    function kpi(label,value,sub) {return `<article class="panel kpi"><p class="small muted">${esc(label)}</p><div class="value">${esc(value)}</div><p class="small muted">${esc(sub)}</p></article>`;}
+    function overview(m) {
+      const admin=role==='admin';
+      const grouped=state.producers.filter(p=>admin||p.id===currentProducer()).map(p=>({name:p.name,total:m.sales.filter(i=>i.producer===p.id).reduce((s,i)=>s+i.paid,0)}));
+      const max=Math.max(1,...grouped.map(p=>p.total));
+      return `<div class="four">${kpi('Vendas líquidas de desconto',money(m.gross),'Sem movimentação real')}${kpi(admin?'Comissões da plataforma':'Repasse estimado',money(admin?m.fees:m.net),'Sobre compras simuladas')}${kpi('Produtos adquiridos',String(m.sales.length),'Unidades digitais')}${kpi('Catálogo ativo',String(m.products.filter(p=>p.active).length),'Produtos disponíveis')}</div><div class="two dash-section"><section class="panel stack"><h3>Vendas por produtor</h3><p class="small muted">Dados registrados nesta demonstração.</p>${grouped.map(p=>`<div><div class="between small"><strong>${esc(p.name)}</strong><span>${money(p.total)}</span></div><div class="bar"><span style="width:${p.total/max*100}%"></span></div></div>`).join('')}</section><section class="panel stack"><h3>Operação digital</h3><p class="muted">Publique produtos de amostra, experimente compras e acompanhe os repasses estimados.</p><button class="primary" data-act="new-product">+ Novo produto</button><button class="secondary" data-act="dash" data-id="sales">Consultar vendas</button></section></div>${salesTable(m.sales.slice(0,6),true)}`;
+    }
+    // Lista produtos do perfil e disponibiliza edição e pausa.
+    function productTable(m) {
+      return `<section class="panel dash-section"><div class="between"><div><h2>Meus produtos</h2><p class="small muted">${m.products.length} registros</p></div><button class="primary" data-act="new-product">+ Novo produto</button></div><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Produtor</th><th>Preço</th><th>Situação</th><th>Ações</th></tr></thead><tbody>${m.products.map(p=>`<tr><td><strong>${esc(p.title)}</strong><br><span class="small muted">${cat(p.cat).name}</span></td><td>${esc(producerName(p.producer))}</td><td>${money(p.price)}</td><td><span class="badge">${p.active?'Ativo':'Pausado'}</span></td><td><div class="row"><button class="secondary" data-act="edit-product" data-id="${esc(p.id)}">Editar</button><button class="quiet" data-act="toggle-product" data-id="${esc(p.id)}">${p.active?'Pausar':'Ativar'}</button></div></td></tr>`).join('')||'<tr><td colspan="5">Nenhum produto cadastrado.</td></tr>'}</tbody></table></div></section>`;
+    }
+    function salesTable(sales,preview=false) {
+      return `<section class="panel dash-section"><div class="between"><div><h2>${preview?'Vendas recentes':'Histórico de vendas'}</h2><p class="small muted">Valores de teste calculados por item e preservados no pedido.</p></div><button class="secondary" data-act="export-sales">${ico('download')} Exportar CSV</button></div><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Data</th><th>Receita</th><th>Comissão</th><th>Repasse</th></tr></thead><tbody>${sales.map(i=>`<tr><td><strong>${esc(i.title)}</strong><br><span class="small muted">${esc(i.producerLabel)}</span></td><td>${esc(i.date)}</td><td>${money(i.paid)}</td><td>${money(i.fee)}</td><td>${money(i.net)}</td></tr>`).join('')||'<tr><td colspan="5">Nenhuma venda simulada registrada. Experimente uma compra na vitrine.</td></tr>'}</tbody></table></div></section>`;
+    }
+    // Lista produtores fictícios e suas quantidades de produtos.
+    function producerTable() {
+      return `<section class="panel dash-section"><div class="between"><div><h2>Produtores cadastrados</h2><p class="muted small">Cadastros fictícios locais.</p></div><button class="primary" data-act="new-producer">+ Novo produtor</button></div><div class="table-wrap"><table><thead><tr><th>Produtor</th><th>Descrição</th><th>Produtos</th><th>Ação</th></tr></thead><tbody>${state.producers.map(p=>`<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.desc)}</td><td>${state.products.filter(x=>x.producer===p.id).length}</td><td><button class="secondary" data-act="edit-producer" data-id="${esc(p.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></section>`;
+    }
+    // Ajusta somente futuras comissões e gerencia cupons ativos.
+    function settings() {
+      return `<div class="two dash-section"><section class="panel stack"><h2>Comissão da plataforma</h2><p class="muted small">Percentual aplicado ao valor pago por produto após desconto. Só afeta compras futuras.</p><form id="commission-form" class="stack"><div class="field"><label for="commission">Comissão (%)</label><input id="commission" name="commission" type="number" min="0" max="100" step="1" value="${state.commission}" required></div><button class="primary">Salvar percentual</button></form></section><section class="panel stack"><div class="between"><h2>Cupons</h2><button class="primary" data-act="new-coupon">+ Cupom</button></div>${state.coupons.map(c=>`<div class="between"><div><strong>${esc(c.code)}</strong><p class="small muted">${c.percent}% · ${c.active?'Ativo':'Inativo'}</p></div><button class="secondary" data-act="toggle-coupon" data-id="${esc(c.code)}">${c.active?'Pausar':'Ativar'}</button></div>`).join('')}</section></div>`;
+    }
+    // Centraliza exportação dos dados e restauração da demonstração.
+    function reports(m) {
+      return `<section class="panel stack dash-section"><h2>Exportação e relatórios</h2><p class="muted">Baixe os dados disponíveis no perfil atual para análise. Os dados são de demonstração.</p><div class="row"><button class="primary" data-act="export-sales">Vendas CSV</button><button class="secondary" data-act="export-products">Produtos CSV</button>${role==='admin'?'<button class="secondary" data-act="backup">Backup JSON</button>':''}</div>${role==='admin'?'<div class="divider"></div><p class="small muted">A restauração apaga alterações e compras deste navegador. Exporte antes de continuar.</p><button class="danger" data-act="reset">Restaurar demonstração</button>':''}</section>`;
+    }
+    // Seleciona telas autorizadas pelo perfil demonstrativo; não é proteção de servidor.
+    function dashboard() {
+      const admin=role==='admin',m=metrics();
+      const tabs=[['overview','chart','Visão geral'],['products','grid','Produtos'],['sales','box','Vendas'],...(admin?[['producers','user','Produtores'],['settings','settings','Comissões e cupons']]:[]),['reports','download','Relatórios']];
+      const pages={overview:()=>overview(m),products:()=>productTable(m),sales:()=>salesTable(m.sales),producers:producerTable,settings,reports:()=>reports(m)};
+      if(!tabs.some(t=>t[0]===dashView))dashView='overview';
+      return `<div class="dash"><aside class="panel side"><div class="eyebrow muted">Espaço ${admin?'administrativo':'do produtor'}</div>${tabs.map(([id,icon,label])=>`<button class="${dashView===id?'active':''}" data-act="dash" data-id="${id}">${ico(icon)}${label}</button>`).join('')}<button data-act="buyer-role">${ico('home')} Voltar à loja</button></aside><div><section class="dash-hero"><div class="between"><div><div class="eyebrow" style="color:var(--mint)">${admin?'Administração da plataforma':'Seu negócio digital'}</div><h1>${admin?'Visão da plataforma.':esc(producerName(currentProducer()))+'.'}</h1><p>Gestão local de produtos digitais, vendas e repasses simulados.</p></div>${admin?'':`<select class="role" id="producer-select" aria-label="Selecionar produtor de teste">${state.producers.map(p=>`<option value="${esc(p.id)}" ${p.id===currentProducer()?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`}</div></section>${pages[dashView]()}</div></div>`;
+    }
+    // 09 | FORMULÁRIOS. Conteúdo é texto de amostra; nunca executar HTML inserido pelo produtor na interface.
+    // Cria ou edita os dados e o conteúdo textual do arquivo de amostra.
+    function productForm(id='') {
+      const p=id?product(id):null;
+      if(role==='buyer'||(id&&!canEdit(p)))return;
+      openDialog(p?'Editar produto':'Cadastrar produto digital',`<form id="product-form" data-id="${esc(id)}" class="stack"><div class="field"><label for="p-title">Nome do produto</label><input id="p-title" name="title" maxlength="80" value="${esc(p?.title||'')}" required></div><div class="two"><div class="field"><label for="p-cat">Categoria</label><select id="p-cat" name="cat">${categories.map(c=>`<option value="${c.id}" ${p?.cat===c.id?'selected':''}>${c.name} (${c.format})</option>`).join('')}</select></div>${role==='admin'&&!p?`<div class="field"><label for="p-producer">Produtor</label><select id="p-producer" name="producer">${state.producers.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></div>`:''}</div><div class="two"><div class="field"><label for="p-price">Preço (R$)</label><input id="p-price" name="price" type="number" step="0.01" min="0.01" max="100000" value="${p?p.price/100:''}" required></div><div class="field"><label for="p-old">Preço anterior (R$)</label><input id="p-old" name="old" type="number" step="0.01" min="0" max="100000" value="${p?p.old/100:0}"></div></div><div class="field"><label for="p-desc">Descrição</label><textarea id="p-desc" name="desc" maxlength="240" required>${esc(p?.desc||'')}</textarea></div><div class="field"><label for="p-content">Conteúdo da amostra para download</label><textarea id="p-content" name="content" maxlength="20000" required placeholder="Digite o conteúdo de exemplo do arquivo...">${esc(p?.content||'')}</textarea></div><p class="notice">Somente amostras fictícias. Não cole materiais privados, senhas ou dados de clientes. A capa é gerada automaticamente.</p><button class="primary full">Salvar produto</button></form>`);
+    }
+    // Permite cadastrar e alterar produtores na interface administrativa.
+    function producerForm(id='') {
+      if(role!=='admin')return;
+      const p=id?producer(id):null;
+      if(id&&!p)return;
+      openDialog(p?'Editar produtor':'Cadastrar produtor',`<form id="producer-form" data-id="${esc(id)}" class="stack"><div class="field"><label for="pr-name">Nome</label><input id="pr-name" name="name" maxlength="65" value="${esc(p?.name||'')}" required></div><div class="field"><label for="pr-desc">Descrição</label><textarea id="pr-desc" name="desc" maxlength="180" required>${esc(p?.desc||'')}</textarea></div><button class="primary">Salvar produtor</button></form>`);
+    }
+    function csv(filename,rows) {
+      // Protege campos exportados contra interpretação de fórmulas por planilhas.
+      const cell=value=>{let s=String(value??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+      saveFile(filename,'\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+    }
+    function render() {
+      nav(); // Atualiza a navegação antes da área principal.
+      if(role!=='buyer'){$('main').innerHTML=dashboard();return;}
+      if(view==='library'){$('main').innerHTML=library();return;}
+      if(view==='orders'){$('main').innerHTML=orders();return;}
+      const home=view==='home';
+      $('main').innerHTML=(home?hero()+`<div class="proof"><div>${ico('download')}<span><strong>Arquivos de amostra</strong><br><span class="small muted">Downloads após compra de teste</span></span></div><div>${ico('book')}<span><strong>Biblioteca digital</strong><br><span class="small muted">Seu conteúdo em um só lugar</span></span></div><div>${ico('check')}<span><strong>Ambiente demonstrativo</strong><br><span class="small muted">Nenhuma cobrança real</span></span></div></div>`+categoryBand():'')+catalog()+(home?producerBand():'');
+    }
+    // 10 | EVENTOS. Atributos data-act dos botões apontam para estas operações.
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-act]');
+      if(!b||b.disabled)return;
+      const a=b.dataset.act,id=b.dataset.id;
+      if(a==='close')return close();
+      if(a==='buyer-role')return switchRole('buyer');
+      if(a==='producer-role')return switchRole('producer');
+      if(a==='home'){resetFilters();return go('home');}
+      if(role==='buyer'){
+        if(a==='catalog'){resetFilters();close();return browse();}
+        if(a==='category'){resetFilters();category=id;return browse();}
+        if(a==='producer-filter'){resetFilters();producerFilter=id;return browse();}
+        if(a==='clear'){resetFilters();return render();}
+        if(a==='favorites'){resetFilters();return go('favorites');}
+        if(a==='library'||a==='orders')return go(a);
+        if(a==='detail')return detail(id);
+        if(a==='add')return add(id);
+        if(a==='cart')return showCart();
+        if(a==='checkout')return checkout();
+        if(a==='download')return downloadSample(id);
+        if(a==='remove'&&commit(s=>s.cart=s.cart.filter(x=>x!==id))){render();return showCart();}
+        if(a==='favorite'&&product(id)&&commit(s=>s.favorites=s.favorites.includes(id)?s.favorites.filter(x=>x!==id):[...s.favorites,id]))return render();
+        return;
+      }
+      if(a==='dash'){dashView=id;render();window.scrollTo(0,0);return;}
+      if(a==='new-product')return productForm();
+      if(a==='edit-product')return productForm(id);
+      if(a==='toggle-product'&&canEdit(product(id))&&commit(s=>{const p=s.products.find(x=>x.id===id);p.active=!p.active;if(!p.active)s.cart=s.cart.filter(x=>x!==id);})){render();return toast('Situação do produto alterada.');}
+      if(a==='export-sales')return csv('digital-prime-vendas.csv',[['Pedido','Data','Produto','Produtor','Venda (R$)','Comissão (R$)','Repasse (R$)'],...scopedSales().map(i=>[i.orderId,i.date,i.title,i.producerLabel,(i.paid/100).toFixed(2),(i.fee/100).toFixed(2),(i.net/100).toFixed(2)])]);
+      if(a==='export-products')return csv('digital-prime-produtos.csv',[['Produto','Produtor','Preço (R$)','Ativo'],...scopedProducts().map(p=>[p.title,producerName(p.producer),(p.price/100).toFixed(2),p.active?'Sim':'Não'])]);
+      if(role!=='admin')return;
+      if(a==='new-producer')return producerForm();
+      if(a==='edit-producer')return producerForm(id);
+      if(a==='new-coupon')return openDialog('Cadastrar cupom',`<form id="new-coupon-form" class="stack"><div class="field"><label for="code">Código</label><input id="code" name="code" pattern="[A-Za-z0-9-]+" maxlength="24" required placeholder="PRIME20"></div><div class="field"><label for="percent">Desconto (%)</label><input id="percent" name="percent" type="number" min="1" max="90" step="1" required></div><button class="primary">Salvar cupom</button></form>`);
+      if(a==='toggle-coupon'&&state.coupons.some(c=>c.code===id)&&commit(s=>{const c=s.coupons.find(x=>x.code===id);c.active=!c.active;if(!c.active&&s.coupon===id)s.coupon='';}))return render();
+      if(a==='backup')return saveFile('digital-prime-backup.json',JSON.stringify(state,null,2),'application/json');
+      if(a==='reset'&&confirm('Apagar os dados locais e restaurar a demonstração?')&&commit(s=>Object.assign(s,initial()))){render();toast('Demonstração restaurada.');}
+    });
+    // 11 | ENVIO DOS FORMULÁRIOS. Valida dados antes de alterar o armazenamento.
+    document.addEventListener('submit',e=>{
+      const f=e.target;
+      if(!f.id)return;
+      e.preventDefault();
+      const d=new FormData(f),v=n=>String(d.get(n)||'').trim();
+      if(role==='buyer'){
+        if(f.id==='search-form'){resetFilters();query=$('search').value.trim();return browse();}
+        if(f.id==='coupon-form'){
+          const code=v('coupon').toUpperCase();
+          if(code&&!state.coupons.some(c=>c.active&&c.code===code))return toast('Cupom inválido ou inativo.');
+          if(commit(s=>s.coupon=code)){showCart();toast(code?'Cupom aplicado.':'Cupom removido.');}
+          return;
+        }
+        if(f.id==='checkout-form')return placeOrder(f);
+        return;
+      }
+      if(f.id==='product-form'){
+        const old=product(f.dataset.id),title=v('title'),desc=v('desc'),content=v('content'),categoryId=v('cat');
+        const price=Math.round(Number(v('price'))*100),previous=Math.round(Number(v('old'))*100);
+        const producerId=old?.producer||(role==='admin'?v('producer'):currentProducer());
+        if((f.dataset.id&&!canEdit(old))||!title||!desc||!content||!categories.some(c=>c.id===categoryId)||!producer(producerId)||!Number.isSafeInteger(price)||price<1||price>10000000||!Number.isSafeInteger(previous)||previous<0||previous>10000000)return toast('Revise os campos do produto.');
+        const p={id:old?.id||uid(),title,desc,content,cat:categoryId,producer:producerId,price,old:previous>price?previous:0,active:old?.active??true};
+        if(commit(s=>s.products=old?s.products.map(x=>x.id===p.id?p:x):[p,...s.products])){close();render();toast('Produto salvo neste navegador.');}
+        return;
+      }
+      if(role!=='admin')return;
+      if(f.id==='producer-form'){
+        const old=producer(f.dataset.id),name=v('name'),desc=v('desc');
+        if(!name||!desc||(f.dataset.id&&!old))return toast('Revise os dados.');
+        const p={id:old?.id||uid(),name,desc,initial:name.split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join('')};
+        if(commit(s=>s.producers=old?s.producers.map(x=>x.id===p.id?p:x):[...s.producers,p])){close();render();toast('Produtor salvo.');}
+      }
+      if(f.id==='commission-form'){
+        const n=Number(v('commission'));
+        if(!Number.isInteger(n)||n<0||n>100)return toast('Percentual inválido.');
+        if(commit(s=>s.commission=n)){render();toast('Comissão atualizada para próximas compras.');}
+      }
+      if(f.id==='new-coupon-form'){
+        const code=v('code').toUpperCase(),percent=Number(v('percent'));
+        if(!/^[A-Z0-9-]{1,24}$/.test(code)||!Number.isInteger(percent)||percent<1||percent>90||state.coupons.some(c=>c.code===code))return toast('Cupom inválido ou duplicado.');
+        if(commit(s=>s.coupons.push({code,percent,active:true}))){close();render();toast('Cupom cadastrado.');}
+      }
+    });
+    // 12 | ALTERAÇÃO DE CAMPOS. Reaplica filtros ou troca de perfil demonstrativo.
+    document.addEventListener('change',e=>{
+      const t=e.target;
+      if(t.id==='role')return switchRole(t.value);
+      if(t.id==='cat-filter'){category=t.value;return render();}
+      if(t.id==='producer-filter'){producerFilter=t.value;return render();}
+      if(t.id==='sort'){sort=t.value;return render();}
+      if(t.id==='producer-select'&&role==='producer'&&producer(t.value)&&commit(s=>s.producer=t.value))return render();
+    });
+    // 13 | INICIALIZAÇÃO. Desenha a primeira tela e avisa se o armazenamento for restrito.
+    $('brand-icon').innerHTML=ico('spark');
+    $('search-icon').innerHTML=ico('search');
+    render();
+    if(!storageOK)toast('Armazenamento indisponível: alterações apenas nesta sessão.');
+  </script>
+</body>
+</html>
