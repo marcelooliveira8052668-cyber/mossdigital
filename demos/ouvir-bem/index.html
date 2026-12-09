@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- 01 | Identificação e ampliação nativa: nunca bloquear o zoom do navegador. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Ouvir Bem, demonstração de centro auditivo acessível da MOSS Digital.">
+  <title>Ouvir Bem — Cuidado que aproxima</title>
+  <style>
+    /* 02 | Paleta. Textos escuros em superfícies claras; botões com contraste. */
+    :root {
+      --ink: #30253c; /* Texto principal. */
+      --muted: #51465b; /* Texto complementar. */
+      --purple: #49375e; /* Marca e botões. */
+      --lavender: #e8dff3; /* Superfícies de destaque. */
+      --mint: #cce6dc; /* Superfícies de serviços. */
+      --paper: #f7f2eb; /* Fundo geral. */
+      --panel: #fff; /* Cartões. */
+      --line: #81728b; /* Bordas visíveis de controles. */
+      --focus: #005f50; /* Contorno do foco. */
+      --error: #922b32; /* Erros, sempre acompanhados de texto. */
+      --scale: 1; /* Escala escolhida pelo visitante. */
+      font-size: calc(100% * var(--scale));
+      color-scheme: light;
+    }
+    /* 03 | Alto contraste e preferências de leitura. */
+    :root[data-contrast="on"] {
+      --ink:#fff; --muted:#fff; --purple:#ffeb3b; --lavender:#191919;
+      --mint:#222; --paper:#000; --panel:#101010; --line:#fff;
+      --focus:#ffeb3b; --error:#ffaaaa; color-scheme: dark;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; overflow-wrap:anywhere; }
+    :root[data-spaced="on"] body { line-height:1.85; letter-spacing:.12em; word-spacing:.16em; }
+    :root[data-spaced="on"] p { margin-block-end:2em; }
+    h1,h2,h3,p,figure { margin:0; }
+    h1,h2,h3 { line-height:1.17; font-weight:750; letter-spacing:-.025em; }
+    h1 { font-size:clamp(2.15rem,calc(4.6vw * var(--scale)),3.8rem); }
+    h2 { font-size:clamp(1.65rem,calc(3vw * var(--scale)),2.5rem); }
+    h3 { font-size:1.2rem; }
+    p + p { margin-top:.7rem; }
+    a { color:var(--purple); text-decoration:underline; text-underline-offset:.18em; }
+    button,input,select { font:inherit; color:inherit; }
+    button,a,input,select,summary { -webkit-tap-highlight-color:transparent; }
+    button,select,input { min-height:48px; border:1px solid var(--line); border-radius:.65rem; background:var(--panel); }
+    button { cursor:pointer; padding:.55rem .9rem; font-weight:650; }
+    button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px var(--purple); text-decoration:underline; }
+    button:disabled { cursor:not-allowed; opacity:.65; }
+    :focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+    [tabindex="-1"]:focus { outline:3px solid var(--focus); outline-offset:4px; }
+    [hidden] { display:none !important; }
+    img { max-width:100%; height:auto; }
+    svg { max-width:100%; }
+    .wrap { width:min(100% - 2.4rem, 72rem); margin-inline:auto; }
+    .small { font-size:.88rem; }
+    .muted { color:var(--muted); }
+    .eyebrow { font-size:.8rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    .skip { position:absolute; top:.5rem; left:.5rem; padding:.7rem 1rem; background:var(--panel); z-index:5; transform:translateY(-200%); }
+    .skip:focus { transform:none; }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+    /* 04 | Cabeçalho e controles de acessibilidade: sem sobreposição fixa. */
+    .access { background:var(--purple); color:var(--panel); padding:.65rem 0; }
+    :root[data-contrast="on"] .access { color:#000; }
+    .access-row { display:flex; gap:.5rem 1rem; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .access-actions { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .access button { font-size:.87rem; border:1px solid currentColor; background:var(--panel); color:var(--ink); }
+    .access button:focus-visible { outline-color:#ffdc73; }
+    :root[data-contrast="on"] .access button:focus-visible { outline-color:#000; outline-offset:3px; }
+    .top { background:var(--panel); border-bottom:1px solid var(--line); }
+    .navrow { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 0; }
+    .brand { display:flex; align-items:center; gap:.7rem; color:var(--ink); text-decoration:none; font-size:1.5rem; font-weight:800; letter-spacing:-.06em; }
+    .mark { width:2.8rem; height:2.8rem; display:grid; place-items:center; background:var(--lavender); border:1px solid var(--line); border-radius:50%; flex-shrink:0; }
+    .mark svg { width:1.6rem; height:1.6rem; }
+    nav ul { display:flex; flex-wrap:wrap; gap:.25rem 1rem; list-style:none; margin:0; padding:0; }
+    nav a { display:inline-flex; align-items:center; min-height:48px; font-weight:650; text-decoration:none; color:var(--ink); }
+    nav a:hover { text-decoration:underline; }
+    .btn { display:inline-flex; min-height:50px; align-items:center; justify-content:center; gap:.6rem; padding:.65rem 1.15rem; border-radius:.7rem; text-decoration:none; font-weight:750; border:1px solid var(--purple); background:var(--purple); color:var(--panel); text-align:center; }
+    :root[data-contrast="on"] .btn { color:#000; }
+    .btn.secondary { color:var(--ink); background:var(--panel); border:1px solid var(--line); }
+    .buttons { display:flex; flex-wrap:wrap; gap:.7rem; }
+    .buttons > * { max-width:100%; }
+    /* 05 | Hero editorial: formas de ondas estáticas, sem flashes ou autoplay. */
+    .notice { border-bottom:1px solid var(--line); padding:.5rem 0; font-size:.84rem; background:var(--mint); }
+    .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:2.8rem; align-items:center; padding:3.7rem 0 2.5rem; }
+    .hero-copy { display:grid; gap:1.15rem; }
+    .hero-copy .eyebrow { color:var(--purple); }
+    .hero-copy h1 span { color:var(--purple); }
+    .hero-copy p { max-width:34rem; }
+    .hero-visual { background:var(--lavender); border:1px solid var(--line); border-radius:48% 48% 1.4rem 1.4rem; padding:1.2rem; position:relative; }
+    .photo { display:grid; place-items:center; min-height:10rem; position:relative; border:1px solid var(--line); border-radius:1rem; overflow:hidden; background:var(--lavender); }
+    .photo img { width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--lavender); }
+    .photo .fallback { padding:1rem; text-align:center; color:var(--ink); }
+    .photo .fallback svg { display:block; width:min(100%,15rem); height:auto; margin:auto; }
+    .hero-visual .photo { border-radius:45% 45% .8rem .8rem; min-height:15rem; }
+    .hero-visual figcaption { margin-top:.8rem; color:var(--muted); font-size:.85rem; }
+    .tagline { display:flex; align-items:center; gap:.7rem; padding:1rem; background:var(--panel); border-radius:1rem; border:1px solid var(--line); margin-top:1rem; font-weight:650; }
+    .tagline svg { flex-shrink:0; width:1.7rem; height:1.7rem; }
+    /* 06 | Caminhos principais, organizados como índice de serviços. */
+    .pathways { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:3.4rem; }
+    .path { display:grid; gap:.6rem; align-content:start; padding:1.25rem; border:1px solid var(--line); border-radius:1rem; background:var(--panel); text-decoration:none; color:var(--ink); }
+    .path:nth-child(2) { background:var(--mint); }
+    .path:nth-child(3) { background:var(--lavender); }
+    .path:hover strong { text-decoration:underline; }
+    .path .num { color:var(--purple); font-weight:800; }
+    .path strong { font-size:1.22rem; }
+    .section { padding:2.8rem 0; }
+    .section-head { display:grid; gap:.65rem; margin-bottom:1.7rem; max-width:43rem; }
+    .band { background:var(--panel); border-block:1px solid var(--line); }
+    .services { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:2rem; align-items:start; }
+    .service-list { display:grid; gap:.8rem; }
+    .service-item { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.9rem; align-items:start; border-bottom:1px solid var(--line); padding:.9rem 0; }
+    .service-item .num { border-radius:50%; width:2.5rem; height:2.5rem; background:var(--mint); border:1px solid var(--line); display:grid; place-items:center; font-weight:750; }
+    .service-item p { margin:.3rem 0; }
+    .service-item a { display:inline-flex; min-height:48px; align-items:center; }
+    /* 07 | Catálogo: não recomenda aparelhos com base em sintomas. */
+    .catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .device { display:grid; gap:.75rem; align-content:start; background:var(--panel); border:1px solid var(--line); border-radius:1.2rem; padding:1rem; }
+    .device-art { display:grid; place-items:center; min-height:8rem; border-radius:.7rem; background:var(--lavender); }
+    .device-art svg { width:8rem; height:8rem; color:var(--purple); }
+    .device .desc { font-size:.91rem; }
+    .device dl,.comparison dl { margin:0; }
+    dt { color:var(--muted); font-size:.85rem; font-weight:650; }
+    dd { margin:0 0 .6rem; font-weight:650; }
+    .device button { margin-top:.2rem; }
+    .comparison { margin-top:1.4rem; background:var(--mint); border:1px solid var(--line); border-radius:1.2rem; padding:1.3rem; }
+    .comparison h3 { margin-bottom:.6rem; }
+    .compare-controls,.compare-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .compare-results { margin-top:1rem; }
+    .compare-result { border:1px solid var(--line); background:var(--panel); padding:1rem; border-radius:.75rem; }
+    .compare-result h4 { margin:0 0 .8rem; font-size:1.13rem; }
+    /* 08 | Formulário: rótulos persistentes, mensagens textuais, sem dados pessoais. */
+    .booking { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:2rem; align-items:start; }
+    .booking-aside { display:grid; gap:1rem; }
+    .booking-aside .note { padding:1rem; border:1px solid var(--line); background:var(--lavender); border-radius:.8rem; }
+    form { display:grid; gap:1rem; border:1px solid var(--line); background:var(--panel); padding:1.5rem; border-radius:1.1rem; }
+    .field { min-width:0; display:grid; gap:.35rem; }
+    .field label,.field legend { font-weight:750; }
+    .field select,.field input:not([type="radio"]) { width:100%; max-width:100%; padding:.6rem .75rem; min-width:0; }
+    .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    fieldset { border:1px solid var(--line); border-radius:.7rem; padding:.75rem; margin:0; min-width:0; }
+    .radio { display:flex; align-items:center; gap:.7rem; min-height:48px; cursor:pointer; }
+    .radio input { width:1.35rem; height:1.35rem; min-height:0; flex-shrink:0; accent-color:var(--purple); }
+    .error { color:var(--error); font-weight:700; }
+    .result { border:1px solid var(--line); background:var(--mint); padding:1rem; border-radius:.8rem; }
+    .result p { margin:.5rem 0; }
+    .result .buttons { margin-top:.8rem; }
+    /* 09 | Informação escrita e perguntas frequentes sem necessidade de áudio. */
+    .faq { display:grid; gap:.65rem; }
+    details { background:var(--panel); border:1px solid var(--line); border-radius:.7rem; padding:0 1rem; }
+    summary { cursor:pointer; min-height:48px; padding:.8rem 0; font-weight:700; }
+    details p { padding:0 0 1rem; }
+    details ul { padding-left:1.25rem; }
+    .footer { background:var(--purple); color:var(--panel); padding:2.3rem 0; }
+    .footer a { color:inherit; }
+    .footer a:focus-visible { outline-color:#ffdc73; }
+    :root[data-contrast="on"] .footer { color:#000; }
+    :root[data-contrast="on"] .footer a:focus-visible { outline-color:#000; }
+    .footer-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .footer h2 { font-size:1.5rem; margin-bottom:.5rem; }
+    .footer p { font-size:.9rem; }
+    /* 10 | Refluxo responsivo. Breakpoints em em acompanham a ampliação nativa. */
+    @media(max-width:62em) { .hero { gap:1.5rem; } .services,.booking { gap:1.3rem; } }
+    @media(max-width:48em) { .hero,.services,.booking,.footer-row { grid-template-columns:1fr; } .hero { padding:2rem 0; } .pathways,.catalog { grid-template-columns:1fr; } .hero-visual { max-width:28rem; } }
+    @media(max-width:34em) { .wrap { width:calc(100% - 1.5rem); } .fields,.compare-controls,.compare-results { grid-template-columns:1fr; } form,.comparison { padding:1rem; } .section { padding:2rem 0; } .access-actions { width:100%; } .access-actions button { flex:1 1 auto; } }
+    /* Em modo de letras grandes, antecipamos a reorganização das colunas. */
+    :root[data-large="on"] .hero,:root[data-large="on"] .services,:root[data-large="on"] .booking,:root[data-large="on"] .footer-row,:root[data-large="on"] .pathways,:root[data-large="on"] .catalog,:root[data-large="on"] .fields,:root[data-large="on"] .compare-controls,:root[data-large="on"] .compare-results { grid-template-columns:1fr; }
+    :root[data-large="on"] .wrap { width:calc(100% - 1.25rem); }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+    @media(forced-colors:active) { .btn,.path,.mark,.device,.result { border:2px solid ButtonText; } :focus-visible { outline-color:Highlight; } }
+  </style>
+</head>
+<body>
+  <!-- 11 | Atalho de teclado para saltar a navegação repetida. -->
+  <a class="skip" href="#conteudo">Pular para o conteúdo principal</a>
+  <header>
+    <section class="access" aria-label="Preferências de acessibilidade">
+      <div class="wrap access-row">
+        <strong>Acessibilidade</strong>
+        <div class="access-actions">
+          <button id="smaller" type="button" aria-label="Diminuir tamanho do texto">A−</button>
+          <button id="larger" type="button" aria-label="Aumentar tamanho do texto">A+</button>
+          <button id="contrast" type="button" aria-pressed="false">Alto contraste</button>
+          <button id="spaced" type="button" aria-pressed="false">Espaçar texto</button>
+          <button id="restore" type="button">Restaurar</button>
+        </div>
+        <span id="scale-label" class="small">Texto: 100%</span>
+        <span id="access-status" class="sr-only" role="status"></span>
+      </div>
+    </section>
+    <div class="top"><div class="wrap navrow">
+      <a class="brand" href="#conteudo"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 14C7 5 20 3 24 12c4 10-6 9-6 15-1 3-6 3-7 0"/><path d="M12 14c0-6 8-6 8 0 0 3-5 4-5 7"/></svg></span>ouvir bem.</a>
+      <nav aria-label="Navegação principal"><ul><li><a href="#servicos">Serviços</a></li><li><a href="#aparelhos">Aparelhos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></nav>
+      <a class="btn" href="#agendamento">Solicitar atendimento</a>
+    </div></div>
+    <div class="notice"><p class="wrap">Modelo demonstrativo da MOSS Digital. Não é uma clínica real. Não informe dados pessoais ou de saúde.</p></div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <!-- 12 | Apresentação, fotografia real de referência e alternativa vetorial. -->
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow">Centro auditivo · cuidado acessível</p><h1 id="hero-title">Mais conexão.<br><span>Mais autonomia.</span></h1><p>Conheça os serviços de um centro auditivo, explore tipos de aparelhos e simule uma solicitação de atendimento. Tudo em texto, com opções para facilitar sua leitura.</p><div class="buttons"><a class="btn" href="#agendamento">Solicitar por escrito</a><a class="btn secondary" href="#aparelhos">Conhecer aparelhos</a></div><p class="small muted">Você não precisa telefonar nem escutar áudios para usar esta página.</p></div>
+      <figure class="hero-visual"><div class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Oticon_hearing_aids_and_recharger.jpg/960px-Oticon_hearing_aids_and_recharger.jpg" alt="Estojo carregador aberto com aparelhos auditivos retroauriculares" referrerpolicy="no-referrer" fetchpriority="high"><div class="fallback" hidden><svg viewBox="0 0 240 180" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="25" y="80" width="190" height="74" rx="30"/><path d="M26 96V52Q26 16 67 16H173Q215 16 215 52V96"/><path d="M86 60c-22-16-36 10-25 28l23 20q17 10 22-6V79q0-16-20-19ZM156 55q-30-12-28 20l9 29q12 20 23 0l10-26q5-19-14-23Z"/><path d="M42 132h156" stroke-dasharray="4 5"/></svg><p class="small">Ilustração de aparelhos e estojo. Foto indisponível.</p></div></div><figcaption>Foto de referência: Bastique, CC BY 4.0. Não representa produto comercializado pela marca fictícia.</figcaption><div class="tagline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 8h10M7 12h7"/></svg>Comunicação no seu ritmo.</div></figure>
+    </section>
+    <section class="wrap pathways" aria-label="Encontre o que procura">
+      <a class="path" href="#servicos"><span class="num">01 / CUIDADO</span><strong>Conhecer os serviços →</strong><span>Saiba como funciona uma avaliação profissional.</span></a>
+      <a class="path" href="#aparelhos"><span class="num">02 / TECNOLOGIA</span><strong>Comparar aparelhos →</strong><span>Entenda diferentes formatos e recursos.</span></a>
+      <a class="path" href="#agendamento"><span class="num">03 / CONTATO</span><strong>Solicitar atendimento →</strong><span>Escolha um horário e uma forma de comunicação.</span></a>
+    </section>
+    <!-- 13 | Serviços em linguagem simples, sem promessas clínicas. -->
+    <section class="band section" id="servicos" aria-labelledby="services-title"><div class="wrap services">
+      <div><div class="section-head"><p class="eyebrow">01 / Cuidado especializado</p><h2 id="services-title">Cada pessoa tem sua história.</h2><p class="muted">O atendimento profissional deve considerar as necessidades e as preferências de comunicação de cada pessoa.</p></div><figure><div class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Audiometro.jpg" alt="Cabine de audiometria com janela e equipamento de teste à frente" loading="lazy" referrerpolicy="no-referrer"><div class="fallback" hidden><svg viewBox="0 0 240 180" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="38" y="12" width="155" height="150" rx="4"/><rect x="65" y="31" width="100" height="65"/><path d="M105 96v48M30 110h170M54 110v52M179 110v52"/><rect x="69" y="99" width="64" height="10"/><path d="M145 73q12-23 26 0M144 77v12m28-12v12"/></svg><p class="small">Ilustração de cabine acústica. Foto indisponível.</p></div></div><figcaption class="small muted">Cabine de avaliação auditiva — HMatos (FOB), CC BY-SA 4.0. Imagem ilustrativa.</figcaption></figure></div>
+      <div class="service-list">
+        <article class="service-item"><span class="num" aria-hidden="true">1</span><div><h3>Avaliação auditiva</h3><p>Conversa inicial e avaliação por profissional habilitado. Os exames dependem de indicação individual.</p><a class="service-link" data-service="avaliacao" href="#agendamento">Simular solicitação de avaliação</a></div></article>
+        <article class="service-item"><span class="num" aria-hidden="true">2</span><div><h3>Orientação sobre aparelhos</h3><p>Conheça formatos, recursos e cuidados. A escolha e adaptação devem ser orientadas por profissional.</p><a class="service-link" data-service="orientacao" href="#agendamento">Simular orientação</a></div></article>
+        <article class="service-item"><span class="num" aria-hidden="true">3</span><div><h3>Acompanhamento e manutenção</h3><p>Orientações de uso, limpeza, conservação e acompanhamento de aparelhos conforme o fabricante e o profissional.</p><a class="service-link" data-service="manutencao" href="#agendamento">Simular acompanhamento</a></div></article>
+      </div>
+    </div></section>
+    <!-- 14 | Catálogo educativo e comparador textual. -->
+    <section class="wrap section" id="aparelhos" aria-labelledby="devices-title"><div class="section-head"><p class="eyebrow">02 / Tecnologia</p><h2 id="devices-title">Conheça diferentes formatos.</h2><p class="muted">Informações educativas gerais, sem indicação de compra ou diagnóstico. Recursos variam conforme cada modelo.</p></div>
+      <div class="catalog" id="device-list">
+        <noscript><p>Retroauricular: fica atrás da orelha. Receptor no canal: corpo atrás da orelha com receptor no canal. Intra-auricular: corpo na orelha ou canal. Requer avaliação profissional. Ative JavaScript para usar a comparação interativa.</p></noscript>
+      </div>
+      <figure style="margin-top:1rem"><div class="photo" style="max-width:22rem"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Oticon_hearing_aids.jpg/960px-Oticon_hearing_aids.jpg" alt="Dois aparelhos auditivos com corpo curvo e conexão fina para a orelha" loading="lazy" referrerpolicy="no-referrer"><div class="fallback" hidden><p>Foto de referência indisponível. Os formatos estão descritos acima.</p></div></div><figcaption class="small muted">Aparelhos reais de referência — Bastique, CC BY 4.0. Sem oferta de marca ou modelo.</figcaption></figure>
+      <div class="comparison" id="comparar"><h3>Comparar dois formatos</h3><p>Escolha dois tipos para ler suas características lado a lado ou em sequência no celular.</p><div class="compare-controls"><div class="field"><label for="compare-a">Primeiro formato</label><select id="compare-a"><option value="bte">Retroauricular (BTE)</option><option value="ric">Receptor no canal (RIC)</option><option value="ite">Intra-auricular (ITE)</option></select></div><div class="field"><label for="compare-b">Segundo formato</label><select id="compare-b"><option value="bte">Retroauricular (BTE)</option><option value="ric" selected>Receptor no canal (RIC)</option><option value="ite">Intra-auricular (ITE)</option></select></div></div><p class="small" id="compare-status" role="status"></p><div class="compare-results" id="compare-results"></div></div>
+    </section>
+    <!-- 15 | Agendamento fictício: nenhum nome, telefone ou informação médica. -->
+    <section class="band section" id="agendamento" aria-labelledby="booking-title"><div class="wrap booking">
+      <div class="booking-aside"><p class="eyebrow">03 / Atendimento por escrito</p><h2 id="booking-title">Escolha como conversar.</h2><p>Simule seu atendimento sem precisar ligar. Você poderá gerar um resumo em texto para conferir suas escolhas.</p><div class="note"><strong>Importante</strong><p>Não há consulta marcada de verdade. Nenhuma informação clínica é solicitada. Para atendimento real, entre em contato com um centro auditivo de sua confiança.</p></div><div class="note"><strong>Preferência por Libras?</strong><p>Selecione a solicitação de intérprete no formulário. É apenas um exemplo de como registrar uma preferência: não existe intérprete disponível nesta demo.</p></div></div>
+      <form id="booking-form" novalidate aria-describedby="booking-help"><h3>Simular solicitação</h3><p id="booking-help" class="small muted">Todos os campos de seleção são obrigatórios. Use somente as opções fictícias disponíveis.</p>
+        <div class="field"><label for="service">Serviço</label><select id="service" required><option value="">Selecione um serviço</option><option value="avaliacao">Avaliação auditiva</option><option value="orientacao">Orientação sobre aparelhos</option><option value="manutencao">Acompanhamento e manutenção</option></select><span class="error small" id="service-error" hidden>Escolha um serviço.</span></div>
+        <div class="fields"><div class="field"><label for="date">Data de exemplo</label><select id="date" required><option value="">Selecione uma data</option></select><span class="error small" id="date-error" hidden>Escolha uma data.</span></div><div class="field"><label for="time">Horário de exemplo</label><select id="time" required><option value="">Selecione um horário</option><option>09:00</option><option>10:30</option><option>14:00</option><option>15:30</option></select><span class="error small" id="time-error" hidden>Escolha um horário.</span></div></div>
+        <fieldset class="field"><legend>Preferência de comunicação</legend><label class="radio"><input type="radio" name="communication" value="Mensagem escrita" checked>Mensagem escrita</label><label class="radio"><input type="radio" name="communication" value="Comunicação oral presencial">Comunicação oral presencial</label><label class="radio"><input type="radio" name="communication" value="Solicitar intérprete de Libras">Solicitar intérprete de Libras</label><label class="radio"><input type="radio" name="communication" value="Combinar com o profissional">Combinar com o profissional</label></fieldset>
+        <div class="buttons"><button type="submit" class="btn">Gerar resumo</button><button type="reset" class="btn secondary">Limpar formulário</button></div>
+        <p role="alert" id="form-error" class="error" hidden></p><div class="result" id="result" hidden><h3 id="result-heading" tabindex="-1">Resumo demonstrativo</h3><p id="result-text"></p><p><strong>Nenhum atendimento foi agendado.</strong></p><div class="buttons"><button id="download" type="button" class="btn secondary">Baixar resumo em texto</button></div></div><p class="sr-only" id="booking-status" role="status"></p>
+        <noscript><p>Ative o JavaScript para gerar a simulação. As informações e os serviços continuam acessíveis sem ele.</p></noscript>
+      </form>
+    </div></section>
+    <!-- 16 | Leitura assistida opcional: não é leitor de tela nem tradução em Libras. -->
+    <section class="wrap section" aria-labelledby="reading-title"><div class="section-head"><h2 id="reading-title">Prefere ouvir o texto?</h2><p>Se seu navegador oferece voz em português, você pode ouvir uma breve apresentação. A mesma informação está escrita aqui. Não há áudio automático.</p></div><p id="read-text">O Ouvir Bem é uma demonstração de centro auditivo. Você pode conhecer os serviços, comparar formatos de aparelhos e simular uma solicitação por escrito. Nenhuma consulta será agendada.</p><div class="buttons" style="margin-top:1rem"><button id="speak" type="button" class="btn secondary">Ler apresentação em voz alta</button><button id="stop" type="button" class="btn secondary" disabled>Parar leitura</button></div><p id="speech-status" role="status" class="small muted"></p></section>
+    <!-- 17 | Perguntas e créditos: conteúdo textual sem componentes inacessíveis. -->
+    <section class="wrap section" id="duvidas" aria-labelledby="faq-title"><div class="section-head"><p class="eyebrow">04 / Informação</p><h2 id="faq-title">Perguntas frequentes</h2></div><div class="faq">
+      <details><summary>Preciso ouvir um áudio para usar o site?</summary><p>Não. A navegação, os serviços e a simulação estão disponíveis por escrito. A leitura em voz alta é opcional.</p></details>
+      <details><summary>Posso usar apenas o teclado?</summary><p>Sim, a interface usa controles nativos. Pressione Tab para avançar, Shift + Tab para voltar e Enter ou Espaço nos controles conforme o navegador. O primeiro atalho pula para o conteúdo principal.</p></details>
+      <details><summary>Como aumento as letras?</summary><p>Use A+ e A− no início da página. Você também pode usar a ampliação do próprio navegador. As preferências podem ser restauradas a qualquer momento.</p></details>
+      <details><summary>O site indica o aparelho ideal para mim?</summary><p>Não. O comparador explica formatos gerais. A indicação e a adaptação dependem da avaliação de um profissional habilitado.</p></details>
+      <details><summary>O site oferece Libras?</summary><p>Não há tradução automática em Libras nem intérprete conectado. A simulação oferece uma opção de preferência por intérprete. Em um centro real, a disponibilidade deve ser confirmada.</p></details>
+      <details><summary>As consultas são reais?</summary><p>Não. Nenhuma consulta é agendada ou enviada. As datas, os horários e o fluxo são exemplos locais.</p></details>
+      <details><summary>Créditos das imagens e acessibilidade</summary><p>Fotos de referência de terceiros, sem endosso. Não representam uma clínica ou estoque real. Enquadramento e dimensionamento via CSS.</p><ul><li>Bastique — <a href="https://commons.wikimedia.org/wiki/File:Oticon_hearing_aids.jpg">Aparelhos auditivos</a> e <a href="https://commons.wikimedia.org/wiki/File:Oticon_hearing_aids_and_recharger.jpg">estojo carregador</a> — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li><li>HMatos (FOB) — <a href="https://commons.wikimedia.org/wiki/File:Audiometro.jpg">Cabine com audiômetro</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li></ul><p>Projeto orientado por critérios de acessibilidade das <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>. Ainda não possui auditoria completa de conformidade.</p></details>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-row"><div><h2>ouvir bem.</h2><p>Demonstração de centro auditivo desenvolvida pela MOSS Digital. Não é um serviço de saúde.</p></div><div><p><a href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Gostei%20do%20modelo%20Ouvir%20Bem%20e%20quero%20um%20site%20assim.">Solicitar um site semelhante por WhatsApp à MOSS Digital</a></p><p><a href="https://mossdigital.com.br/">Voltar ao site da MOSS Digital</a></p><p><a href="#conteudo">Voltar ao início do conteúdo</a></p></div></div></footer>
+  <script>
+    'use strict';
+    // 18 | Atalhos e preferências: somente configurações visuais são persistidas.
+    const $ = id => document.getElementById(id);
+    const root = document.documentElement;
+    const prefKey = 'moss-ouvir-bem-access-v1';
+    let prefs = {scale:100,contrast:false,spaced:false};
+    try {
+      const saved = JSON.parse(localStorage.getItem(prefKey) || '{}');
+      if ([100,125,150,175,200].includes(saved?.scale)) prefs.scale = saved.scale;
+      prefs.contrast = saved?.contrast === true;
+      prefs.spaced = saved?.spaced === true;
+    } catch (_) { /* O site continua funcionando sem armazenamento. */ }
+    // 19 | Aplica as preferências e informa mudanças ao leitor de tela.
+    function applyPrefs(message = '') {
+      root.style.setProperty('--scale', String(prefs.scale / 100));
+      root.dataset.contrast = prefs.contrast ? 'on' : 'off';
+      root.dataset.spaced = prefs.spaced ? 'on' : 'off';
+      root.dataset.large = prefs.scale >= 150 ? 'on' : 'off';
+      $('scale-label').textContent = `Texto: ${prefs.scale}%`;
+      $('contrast').setAttribute('aria-pressed', String(prefs.contrast));
+      $('spaced').setAttribute('aria-pressed', String(prefs.spaced));
+      // aria-disabled preserva o foco no controle que atingiu o limite.
+      $('smaller').setAttribute('aria-disabled', String(prefs.scale === 100));
+      $('larger').setAttribute('aria-disabled', String(prefs.scale === 200));
+      if (message) $('access-status').textContent = message;
+      try { localStorage.setItem(prefKey,JSON.stringify(prefs)); } catch (_) {}
+    }
+    $('larger').addEventListener('click', () => { prefs.scale = Math.min(200,prefs.scale + 25); applyPrefs(`Tamanho do texto: ${prefs.scale}%.`); });
+    $('smaller').addEventListener('click', () => { prefs.scale = Math.max(100,prefs.scale - 25); applyPrefs(`Tamanho do texto: ${prefs.scale}%.`); });
+    $('contrast').addEventListener('click', () => { prefs.contrast = !prefs.contrast; applyPrefs(prefs.contrast ? 'Alto contraste ativado.' : 'Alto contraste desativado.'); });
+    $('spaced').addEventListener('click', () => { prefs.spaced = !prefs.spaced; applyPrefs(prefs.spaced ? 'Espaçamento ampliado ativado.' : 'Espaçamento ampliado desativado.'); });
+    $('restore').addEventListener('click', () => { prefs = {scale:100,contrast:false,spaced:false}; applyPrefs('Preferências restauradas.'); });
+    applyPrefs();
+    // 20 | Dados educativos. Não há marca, preço, indicação ou estoque real.
+    const devices = {
+      bte:{name:'Retroauricular (BTE)',desc:'O corpo fica atrás da orelha, conectado a uma peça auricular.',location:'Atrás da orelha',power:'Pilha ou recarga, conforme modelo',fit:'Molde ou conexão auricular',care:'Cuidados conforme o fabricante e o profissional'},
+      ric:{name:'Receptor no canal (RIC)',desc:'O corpo fica atrás da orelha e o receptor é conectado por um fio fino.',location:'Atrás da orelha e receptor no canal',power:'Pilha ou recarga, conforme modelo',fit:'Receptor e ponta auricular',care:'Cuidados conforme o fabricante e o profissional'},
+      ite:{name:'Intra-auricular (ITE)',desc:'O corpo ocupa parte da orelha externa ou do canal, conforme o formato.',location:'Na orelha externa ou no canal',power:'Depende do modelo',fit:'Formato individual ou específico do modelo',care:'Cuidados conforme o fabricante e o profissional'}
+    };
+    // 21 | Ilustrações próprias, decorativas; os dados estão sempre em texto.
+    const shapes = {
+      bte:'<path d="M38 15c-19-4-28 15-20 35l13 30q9 15 23 1l4-16-14-30q-4-10-6-20Z"/><path d="M37 17c15-13 44-4 44 16v20q-1 13-13 14"/><rect x="61" y="60" width="17" height="12" rx="6"/>',
+      ric:'<path d="M34 15c-14-4-25 8-22 23l12 39q8 17 20 3l5-17-11-35Z"/><path d="M34 15c13-16 40-4 40 16v26" stroke-width="2"/><rect x="64" y="55" width="20" height="13" rx="5"/><path d="M68 55v-7h12v7"/>',
+      ite:'<path d="M23 26q16-19 37-10l23 21-4 28-23 21q-25 3-38-19Z"/><circle cx="52" cy="45" r="13"/><path d="M48 42h8M52 38v8M32 65l14 4"/>'
+    };
+    const art = id => `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[id]}</svg>`;
+    // 22 | Renderização segura: apenas dados fixos escritos no código.
+    $('device-list').innerHTML = Object.entries(devices).map(([id,d]) => `<article class="device"><div class="device-art">${art(id)}</div><h3>${d.name}</h3><p class="desc">${d.desc}</p><dl><dt>Posição</dt><dd>${d.location}</dd><dt>Alimentação</dt><dd>${d.power}</dd></dl><button type="button" data-compare="${id}">Comparar ${d.name}</button></article>`).join('');
+    function renderComparison() {
+      const a = $('compare-a').value;
+      const b = $('compare-b').value;
+      const card = (id,slot) => { const d = devices[id]; return `<article class="compare-result"><h4>${slot}: ${d.name}</h4><dl><dt>Posição</dt><dd>${d.location}</dd><dt>Alimentação</dt><dd>${d.power}</dd><dt>Encaixe</dt><dd>${d.fit}</dd><dt>Cuidados</dt><dd>${d.care}</dd></dl></article>`; };
+      $('compare-results').innerHTML = card(a,'Primeiro') + card(b,'Segundo');
+      $('compare-status').textContent = a === b ? 'Você selecionou o mesmo formato nos dois campos.' : `Comparação atualizada: ${devices[a].name} e ${devices[b].name}.`;
+    }
+    $('compare-a').addEventListener('change',renderComparison);
+    $('compare-b').addEventListener('change',renderComparison);
+    document.querySelectorAll('[data-compare]').forEach(btn => btn.addEventListener('click', () => { $('compare-a').value = btn.dataset.compare; renderComparison(); $('compare-a').focus(); }));
+    renderComparison();
+    // 23 | Dias de exemplo futuros, construídos com o calendário local.
+    const dateFormat = new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    const dateSelect = $('date');
+    let dayOffset = 1;
+    while (dateSelect.options.length < 6) {
+      const day = new Date();
+      day.setDate(day.getDate() + dayOffset++);
+      if (day.getDay() === 0 || day.getDay() === 6) continue;
+      const iso = `${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,'0')}-${String(day.getDate()).padStart(2,'0')}`;
+      const option = new Option(dateFormat.format(day),iso);
+      dateSelect.add(option);
+    }
+    // 24 | Validação acessível: mensagem junto ao campo e foco no primeiro erro.
+    const form = $('booking-form');
+    const fields = ['service','date','time'];
+    let latest = '';
+    function clearField(id) {
+      $(id).removeAttribute('aria-invalid');
+      $(id).removeAttribute('aria-describedby');
+      $(`${id}-error`).hidden = true;
+    }
+    function clearResult() {
+      latest = '';
+      $('result').hidden = true;
+      $('booking-status').textContent = '';
+    }
+    form.addEventListener('change', e => { if (fields.includes(e.target.id)) clearField(e.target.id); clearResult(); $('form-error').hidden = true; });
+    document.querySelectorAll('.service-link').forEach(a => a.addEventListener('click', () => { $('service').value = a.dataset.service; clearField('service'); clearResult(); $('form-error').hidden = true; }));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      clearResult();
+      let first = null;
+      fields.forEach(id => {
+        clearField(id);
+        if (!$(id).value) {
+          $(id).setAttribute('aria-invalid','true');
+          $(id).setAttribute('aria-describedby',`${id}-error`);
+          $(`${id}-error`).hidden = false;
+          if (!first) first = $(id);
+        }
+      });
+      if (first) { $('form-error').textContent = 'Confira os campos indicados e tente novamente.'; $('form-error').hidden = false; first.focus(); return; }
+      $('form-error').hidden = true;
+      const service = $('service').selectedOptions[0].text;
+      const date = $('date').selectedOptions[0].text;
+      const time = $('time').value;
+      const communication = form.querySelector('[name="communication"]:checked').value;
+      latest = `Serviço: ${service}\nData de exemplo: ${date}\nHorário de exemplo: ${time}\nPreferência: ${communication}`;
+      $('result-text').textContent = latest.replaceAll('\n',' · ');
+      $('result').hidden = false;
+      $('booking-status').textContent = 'Resumo gerado. Nenhum atendimento foi agendado.';
+      $('result-heading').focus();
+    });
+    form.addEventListener('reset', () => { fields.forEach(clearField); clearResult(); $('form-error').hidden = true; $('booking-status').textContent = 'Formulário limpo.'; });
+    // 25 | Download local, sem envio de dados e sem solicitação real.
+    $('download').addEventListener('click', () => {
+      if (!latest) return;
+      const blob = new Blob([`OUVIR BEM — DEMONSTRAÇÃO MOSS DIGITAL\n\n${latest}\n\nNenhum atendimento foi agendado. Nenhum dado foi enviado.`],{type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ouvir-bem-resumo.txt';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url),1000);
+    });
+    // 26 | Voz opcional do navegador, com parada explícita e estado anunciado.
+    const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    if (!canSpeak) { $('speak').disabled = true; $('speech-status').textContent = 'Leitura em voz alta indisponível neste navegador. O texto permanece disponível.'; }
+    const speechState = (active,message) => { $('speak').disabled = active || !canSpeak; $('stop').disabled = !active; $('speech-status').textContent = message; };
+    let speechRun = 0;
+    $('speak').addEventListener('click', () => {
+      if (!canSpeak) return;
+      const run = ++speechRun;
+      const utterance = new SpeechSynthesisUtterance($('read-text').textContent);
+      utterance.lang = 'pt-BR';
+      const voice = speechSynthesis.getVoices().find(v => v.lang.toLowerCase() === 'pt-br');
+      if (voice) utterance.voice = voice;
+      utterance.rate = .9;
+      utterance.onend = () => { if (run === speechRun) speechState(false,'Leitura concluída.'); };
+      utterance.onerror = () => { if (run === speechRun) speechState(false,'Não foi possível reproduzir a voz. Leia o texto acima.'); };
+      speechState(true,'Leitura solicitada ao navegador.');
+      try { speechSynthesis.speak(utterance); } catch (_) { speechState(false,'Voz indisponível. Leia o texto acima.'); }
+    });
+    $('stop').addEventListener('click', () => { if (!canSpeak) return; speechRun++; speechSynthesis.cancel(); speechState(false,'Leitura interrompida.'); $('speak').focus(); });
+    window.addEventListener('pagehide', () => { if (canSpeak) { speechRun++; speechSynthesis.cancel(); } });
+    // 27 | Fotos externas: alternativa visual e textual quando a rede falha.
+    document.querySelectorAll('.photo img').forEach(img => {
+      const fallback = () => { img.hidden = true; img.parentElement.querySelector('.fallback').hidden = false; };
+      img.addEventListener('error', fallback);
+      if (img.complete && !img.naturalWidth) fallback();
+    });
+  </script>
+</body>
+</html>
