@@ -1,76 +1,2324 @@
 <!doctype html>
+<!-- MOSS: Metadados, título da aba e responsividade. Edite o nome e a descrição aqui. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Vitrine Pro — marketplace demonstrativo de múltiplos vendedores da MOSS Digital."><title>Vitrine Pro — Descubra. Compre. Conecte.</title>
 <style>
 /* Identidade visual original: carvão, laranja queimado e tons de creme. */
-:root{--bg:#faf7f1;--paper:#fffefa;--ink:#272621;--muted:#6d6a60;--line:#e9e3d8;--orange:#bf471d;--bright:#f27339;--soft:#fce7d8;--gold:#f3d9a7;--green:#30664b;--radius:18px;--shadow:0 12px 35px #3228190b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0867b2;outline-offset:3px}a{color:inherit}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(2.6rem,5vw,5rem)}h2{font-size:clamp(1.55rem,2.6vw,2.2rem)}h3{font-size:1.08rem}.muted{color:var(--muted)}.small{font-size:.79rem}.eyebrow{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem}.wrap{width:min(1360px,calc(100% - 64px));margin:auto}.skip{position:absolute;top:-90px;left:12px;background:white;padding:12px;z-index:100}.skip:focus{top:10px}.demo{background:#282621;color:#f3e8d8;text-align:center;padding:7px 12px;font-size:12px}.demo a{color:#fff;font-weight:bold}.head{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15}.top{min-height:77px;display:flex;align-items:center;gap:26px}.logo{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);padding:0;font-weight:900;font-size:1.6rem;letter-spacing:-.09em;white-space:nowrap}.logo span:last-child{color:var(--orange)}.logo-mark{background:#262620;color:#f8d19f;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}.ico{width:21px;height:21px;vertical-align:middle;flex-shrink:0}.search{display:flex;flex:1;min-width:0;align-items:center;border:1px solid var(--line);background:#f6f3ed;border-radius:12px;padding:3px 5px 3px 13px;gap:10px}.search input{flex:1;min-width:0;background:transparent;border:0;padding:11px 0;color:var(--ink);outline:none}.search:focus-within{outline:2px solid #bf471d}.search button{border:0;background:#282621;color:white;padding:9px 15px;border-radius:8px;font-size:.85rem;font-weight:700}.head-actions{display:flex;align-items:center;gap:10px}.iconbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;min-width:42px;min-height:42px;padding:9px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.85rem;font-weight:700}.iconbtn:hover,.secondary:hover{background:var(--soft)}.count{font-size:.68rem;background:#bf471d;color:white;border-radius:99px;padding:2px 6px;min-width:19px;text-align:center}.role{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px;max-width:165px;color:var(--ink);font-size:.84rem}.nav{border-top:1px solid var(--line);display:flex;align-items:center;gap:25px;min-height:48px;overflow:auto;scrollbar-width:none}.nav button{white-space:nowrap;color:var(--muted);background:none;border:0;padding:12px 0;font-weight:650;font-size:.84rem}.nav button:hover,.nav button.active{color:var(--orange)}.nav .push{margin-left:auto}.main{padding:24px 0 60px}.hero{display:grid;grid-template-columns:1.1fr .9fr;background:#282621;color:#fff4df;border-radius:25px;overflow:hidden;min-height:342px;position:relative;box-shadow:var(--shadow)}.hero-copy{padding:44px 48px;align-self:center;z-index:1}.hero .eyebrow{color:#f6c18b;display:flex;align-items:center;gap:7px}.hero h1{font-weight:850;letter-spacing:-.065em;margin:15px 0;max-width:600px}.hero h1 em{font-style:normal;color:#f8be89}.hero p{color:#e5dacc;max-width:460px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.primary,.secondary,.quiet,.danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:10px;font-weight:750;border:1px solid transparent;text-decoration:none;min-height:42px;font-size:.88rem}.primary{background:var(--orange);color:white}.primary:hover{background:#9e3613}.hero .primary{background:#f8c08e;color:#282621}.hero .primary:hover{background:#ffddad}.secondary{border-color:var(--line);background:var(--paper);color:var(--ink)}.hero .secondary{background:transparent;color:#fff4df;border-color:#746e60}.hero .secondary:hover{background:#433e36}.quiet{background:transparent;color:var(--orange);padding:7px 10px}.danger{background:#fff0ed;color:#9a3020;border-color:#f0d1cb}.full{width:100%}.hero-art{position:relative;display:grid;place-items:center;min-width:0;background:radial-gradient(ellipse at 60% 45%,#6c4b34 0%,#332d25 53%,#282621 80%)}.hero-art svg{width:100%;max-height:360px}.hero-tag{position:absolute;bottom:22px;right:24px;background:#f8c08e;color:#282621;padding:9px 13px;border-radius:12px;font-size:.76rem;font-weight:750;transform:rotate(-4deg)}.benefits{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:16px 0 32px;padding:17px 6px}.benefit{display:flex;gap:11px;align-items:center;padding:5px 17px;border-right:1px solid var(--line)}.benefit:last-child{border:0}.benefit .ico{color:var(--orange);width:25px;height:25px}.benefit strong{display:block;font-size:.85rem}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:28px 0 15px}.section-head p{margin-top:5px}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:16px 8px;text-align:center;color:var(--ink);font-weight:700;display:grid;justify-items:center;gap:9px}.cat:hover,.cat.active{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}.cat-art{width:64px;height:64px;border-radius:19px;display:grid;place-items:center;background:var(--soft)}.cat-art svg{width:58px;height:58px}.cat small{font-size:.72rem;color:var(--muted);font-weight:500}.shop-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.shop-tile{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:13px;display:flex;align-items:center;gap:11px;text-align:left;color:var(--ink)}.shop-tile:hover{border-color:var(--orange)}.shop-logo{width:45px;height:45px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;font-size:1.2rem;font-weight:850;color:#252525}.shop-tile strong{display:block;font-size:.86rem}.stars{color:#a84c18;font-size:.8rem}.catalog{display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;align-items:start}.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.filters{padding:18px;position:sticky;top:145px}.filter-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:17px}.field{display:grid;gap:6px;margin-bottom:13px}.field label,.field span.label{font-weight:700;font-size:.79rem}.field input,.field select,.field textarea,select.control{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:10px 11px;width:100%;min-width:0}.field textarea{resize:vertical;min-height:90px}.field small{color:var(--muted)}.inline-check{display:flex;align-items:center;gap:8px;font-size:.85rem}.inline-check input{accent-color:var(--orange)}.catalog-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.catalog-top select{width:auto;max-width:55%;font-size:.82rem}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.product{overflow:hidden;position:relative;display:flex;flex-direction:column;min-width:0}.product-image{width:100%;aspect-ratio:1.16;display:grid;place-items:center;border:0;padding:0;cursor:pointer;overflow:hidden;position:relative}.product-image svg,.product-image img{width:100%;height:100%;object-fit:contain;transition:transform .22s}.product-image:hover svg,.product-image:hover img{transform:scale(1.035)}.product-badge{position:absolute;top:10px;left:10px;background:#fffdf7;border-radius:6px;padding:3px 7px;font-size:.68rem;font-weight:800;color:#80391c}.fav{position:absolute;top:9px;right:9px;background:#fffefa;border:1px solid #ffffff90;box-shadow:0 2px 10px #30261a14;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:#282621}.fav .ico{width:17px;height:17px}.fav.on{color:#bf471d;background:#ffe9db}.fav.on .ico{fill:#bf471d}.product-body{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.sellerline{font-size:.72rem;color:var(--muted)}.product-title{display:block;text-align:left;background:none;border:0;padding:0;font-weight:700;color:var(--ink);line-height:1.3;min-height:2.6em;font-size:.87rem}.product-title:hover{color:var(--orange)}.price{font-size:1.25rem;letter-spacing:-.055em;font-weight:850;line-height:1.15}.old{font-size:.72rem;text-decoration:line-through;color:var(--muted)}.product-body .primary{margin-top:auto;padding:8px 6px;font-size:.78rem;min-height:37px}.stock{color:var(--green);font-size:.71rem}.empty{grid-column:1/-1;padding:38px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.footer{border-top:1px solid var(--line);padding:28px 0;background:var(--paper);color:var(--muted);font-size:.8rem}.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.mobile-nav{display:none}.badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:750;background:var(--soft);color:#8b3b19;padding:4px 8px;border-radius:99px;white-space:nowrap}.badge.green{color:#286344;background:#e3f1e6}.notice{background:#fff1d9;border:1px solid #ecd5ac;color:#684c24;padding:12px 14px;border-radius:11px;font-size:.82rem}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.divider{border-top:1px solid var(--line);margin:15px 0}.stack{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}dialog{width:min(840px,calc(100% - 28px));max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:0;box-shadow:0 20px 90px #28262145}dialog::backdrop{background:#201c18a8;backdrop-filter:blur(3px)}.dialog-head{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 22px}.dialog-body{padding:22px}.cart-row{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.thumb{width:64px;height:64px;border-radius:10px;overflow:hidden;display:grid;place-items:center}.thumb svg,.thumb img{width:100%;height:100%;object-fit:contain}.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;gap:8px}.qty button{border:0;background:transparent;color:var(--ink);width:32px;height:32px;font-weight:bold}.qty span{min-width:17px;text-align:center}.total{font-size:1.45rem;font-weight:850}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.detail-photo{aspect-ratio:1;border-radius:15px;overflow:hidden;display:grid;place-items:center}.detail-photo svg,.detail-photo img{width:100%;height:100%;object-fit:contain}.review{border-top:1px solid var(--line);padding:12px 0}.dash{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px}.dash-side{background:#282621;color:#f8f0e2;border-radius:19px;padding:20px;align-self:start;position:sticky;top:104px}.dash-side .eyebrow{color:#e6c18c;margin-bottom:17px}.dash-side button{border:0;background:transparent;color:#e9dfd0;width:100%;text-align:left;display:flex;gap:10px;align-items:center;padding:12px 10px;border-radius:10px;font-weight:650;font-size:.85rem}.dash-side button.active,.dash-side button:hover{background:#f7c695;color:#282621}.dash-side .secondary{color:#282621;background:#fffefa;margin-top:14px;justify-content:center}.dash-hero{background:#282621;color:#fff4df;padding:25px 29px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.dash-hero h1{font-size:clamp(1.8rem,3vw,2.9rem);margin:7px 0}.dash-hero p{color:#e5dacc}.kpi{padding:18px;min-width:0}.kpi .value{font-size:clamp(1.3rem,2.5vw,2.05rem);font-weight:850;letter-spacing:-.06em;overflow-wrap:anywhere;margin:8px 0}.dash-section{padding:20px}.table-scroll{overflow:auto}.table-scroll table{width:100%;border-collapse:collapse;text-align:left;font-size:.83rem;white-space:nowrap}.table-scroll th{font-size:.73rem;text-transform:uppercase;color:var(--muted);letter-spacing:.055em;background:#f6f3ed}.table-scroll td,.table-scroll th{padding:13px 10px;border-bottom:1px solid var(--line)}.table-scroll tr:last-child td{border-bottom:0}.table-scroll button{font-size:.76rem;min-height:34px;padding:6px 9px}.bar{height:9px;border-radius:20px;background:#eee8dc;overflow:hidden}.bar div{height:100%;background:var(--orange);border-radius:20px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#282621;color:#fff4df;padding:13px 20px;border-radius:12px;z-index:1000;max-width:calc(100% - 28px);box-shadow:0 8px 30px #2225;font-size:.86rem}.toast[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.filters-toggle{display:none}.shop-select{max-width:260px}.hero-mark{font-size:.8rem;letter-spacing:.05em}.mobile-only{display:none}
-@media(max-width:1180px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.head-actions{gap:6px}.top{gap:15px}.nav{gap:19px}.benefit{padding:4px 10px}.four{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.wrap{width:calc(100% - 32px)}.top{flex-wrap:wrap;gap:10px;padding:12px 0}.search{order:3;flex-basis:100%}.head-actions{margin-left:auto}.nav{min-height:43px}.hero-copy{padding:30px}.hero{min-height:270px}.hero-art svg{max-height:280px}.benefits{grid-template-columns:repeat(2,1fr);gap:12px}.benefit:nth-child(2){border:0}.categories{grid-template-columns:repeat(3,1fr)}.shop-band{grid-template-columns:repeat(2,1fr)}.catalog{grid-template-columns:190px minmax(0,1fr);gap:13px}.filters{top:193px;padding:12px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.dash{grid-template-columns:1fr}.dash-side{position:static;display:flex;align-items:center;gap:5px;overflow:auto;white-space:nowrap;border-radius:13px;padding:9px}.dash-side .eyebrow{display:none}.dash-side button{width:auto;flex-shrink:0}.dash-side .secondary{margin-top:0}.dash-hero{padding:19px}.role{max-width:140px}}
-@media(max-width:580px){body{padding-bottom:65px}.wrap{width:calc(100% - 24px)}.demo{font-size:10px;padding:5px 8px}.head{position:relative}.top{padding:10px 0;min-height:0}.logo{font-size:1.35rem;gap:7px}.logo-mark{width:34px;height:34px}.head-actions .labeltxt,.head-actions #fav-head{display:none}.iconbtn{min-width:37px;min-height:37px;padding:7px}.role{font-size:.72rem;max-width:118px;padding:8px 5px}.search button{padding:8px 10px}.nav{gap:18px}.nav .push{margin-left:0}.main{padding-top:12px;padding-bottom:24px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:26px 22px 8px}.hero h1{font-size:2.85rem;margin:11px 0;line-height:1.04}.hero p{font-size:.85rem}.hero-art{height:174px;background:radial-gradient(ellipse,#624432,#282621 75%)}.hero-art svg{height:205px;max-width:100%;position:absolute;top:-12px}.hero-tag{font-size:.65rem;bottom:10px;right:12px}.hero-actions{margin-top:15px}.hero-actions button{font-size:.8rem;min-height:38px;padding:9px 11px}.benefits{margin:12px 0 22px;padding:10px 3px;gap:7px}.benefit{gap:7px;padding:3px 6px}.benefit .ico{width:19px;height:19px}.benefit strong{font-size:.73rem}.benefit .small{font-size:.64rem}.section-head{margin:22px 0 12px;align-items:flex-start}.section-head h2{font-size:1.5rem}.section-head p{font-size:.8rem}.categories{gap:8px}.cat{padding:11px 4px;font-size:.8rem;gap:5px}.cat-art{width:48px;height:48px;border-radius:13px}.cat-art svg{width:46px;height:46px}.cat small{font-size:.65rem}.shop-band{gap:8px}.shop-tile{padding:9px;gap:7px}.shop-logo{width:36px;height:36px;font-size:1rem}.shop-tile strong{font-size:.75rem}.shop-tile .small{font-size:.66rem}.catalog{display:block}.filters{display:none;position:static;margin-bottom:12px}.filters.open{display:block}.filters-toggle{display:inline-flex}.catalog-top{font-size:.78rem}.catalog-top select{font-size:.73rem;padding:8px 4px}.products{gap:9px}.product-body{padding:9px;gap:5px}.product-title{font-size:.79rem}.price{font-size:1.15rem}.product-badge{font-size:.6rem;padding:3px 5px;left:6px;top:6px}.fav{right:6px;top:6px;width:29px;height:29px}.fav .ico{width:15px;height:15px}.product-body .primary{font-size:.71rem;min-height:35px}.product-body .primary .ico{width:16px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:14;background:var(--paper);border-top:1px solid var(--line);padding:6px 2px max(6px,env(safe-area-inset-bottom));justify-content:space-around}.mobile-nav button{background:none;border:0;color:var(--ink);display:grid;justify-items:center;gap:3px;font-size:.65rem;padding:5px;min-width:55px}.mobile-nav button .ico{width:21px;height:21px}.mobile-nav button:hover{color:var(--orange)}.dialog-head{padding:14px}.dialog-head h2{font-size:1.25rem}.dialog-body{padding:14px}.detail-grid{grid-template-columns:1fr;gap:13px}.detail-photo{aspect-ratio:1.45}.two,.three{grid-template-columns:1fr}.four{gap:8px}.kpi{padding:12px}.dash-section{padding:12px}.cart-row{grid-template-columns:52px minmax(0,1fr) auto;gap:7px}.thumb{width:52px;height:52px}.cart-row .price{font-size:1rem}.cart-row .small{font-size:.68rem}.qty{gap:3px}.qty button{width:28px}.toast{bottom:76px}.shop-select{max-width:100%}.footer .wrap{display:block}.footer .wrap>*{margin-bottom:6px}.mobile-only{display:block}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{
+  /* Cor de fundo geral. */
+  --bg:#faf7f1;
+  /* Superfície dos cartões e painéis. */
+  --paper:#fffefa;
+  /* Cor principal dos textos. */
+  --ink:#272621;
+  /* Cor de textos secundários. */
+  --muted:#6d6a60;
+  /* Cor de bordas e divisórias. */
+  --line:#e9e3d8;
+  /* Cor principal de ação e identidade. */
+  --orange:#bf471d;
+  /* Laranja de destaque. */
+  --bright:#f27339;
+  /* Fundo suave de destaque. */
+  --soft:#fce7d8;
+  /* Tom dourado de apoio. */
+  --gold:#f3d9a7;
+  /* Cor de estados positivos. */
+  --green:#30664b;
+  /* Arredondamento padrão. */
+  --radius:18px;
+  /* Sombra dos cartões. */
+  --shadow:0 12px 35px #3228190b
+}
+*{
+  /* Cálculo das dimensões. */
+  box-sizing:border-box
+}
+body{
+  /* Espaçamento externo. */
+  margin:0;
+  /* Fundo do elemento. */
+  background:var(--bg);
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Configuração de fonte e linha. */
+  font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif
+}
+button,input,select,textarea{
+  /* Configuração de fonte e linha. */
+  font:inherit
+}
+button,a,input,select,textarea{
+  -webkit-tap-highlight-color:transparent
+}
+button{
+  /* Indicador do ponteiro. */
+  cursor:pointer
+}
+button:disabled{
+  /* Opacidade. */
+  opacity:.5;
+  /* Indicador do ponteiro. */
+  cursor:not-allowed
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  /* Contorno de foco. */
+  outline:3px solid #0867b2;
+  /* Distância do contorno. */
+  outline-offset:3px
+}
+a{
+  /* Cor do texto ou ícone. */
+  color:inherit
+}
+h1,h2,h3,p{
+  /* Espaçamento externo. */
+  margin:0
+}
+h1,h2,h3{
+  /* Altura da linha. */
+  line-height:1.16;
+  /* Espaçamento das letras. */
+  letter-spacing:-.035em
+}
+h1{
+  /* Tamanho do texto. */
+  font-size:clamp(2.6rem,5vw,5rem)
+}
+h2{
+  /* Tamanho do texto. */
+  font-size:clamp(1.55rem,2.6vw,2.2rem)
+}
+h3{
+  /* Tamanho do texto. */
+  font-size:1.08rem
+}
+.muted{
+  /* Cor do texto ou ícone. */
+  color:var(--muted)
+}
+.small{
+  /* Tamanho do texto. */
+  font-size:.79rem
+}
+.eyebrow{
+  /* Peso da fonte. */
+  font-weight:800;
+  /* Espaçamento das letras. */
+  letter-spacing:.12em;
+  /* Capitalização do texto. */
+  text-transform:uppercase;
+  /* Tamanho do texto. */
+  font-size:.7rem
+}
+.wrap{
+  /* Largura. */
+  width:min(1360px,calc(100% - 64px));
+  /* Espaçamento externo. */
+  margin:auto
+}
+.skip{
+  /* Tipo de posicionamento. */
+  position:absolute;
+  /* Distância do topo. */
+  top:-90px;
+  /* Distância da esquerda. */
+  left:12px;
+  /* Fundo do elemento. */
+  background:white;
+  /* Espaçamento interno. */
+  padding:12px;
+  /* Ordem de sobreposição. */
+  z-index:100
+}
+.skip:focus{
+  /* Distância do topo. */
+  top:10px
+}
+.demo{
+  /* Fundo do elemento. */
+  background:#282621;
+  /* Cor do texto ou ícone. */
+  color:#f3e8d8;
+  /* Alinhamento do texto. */
+  text-align:center;
+  /* Espaçamento interno. */
+  padding:7px 12px;
+  /* Tamanho do texto. */
+  font-size:12px
+}
+.demo a{
+  /* Cor do texto ou ícone. */
+  color:#fff;
+  /* Peso da fonte. */
+  font-weight:bold
+}
+.head{
+  /* Fundo do elemento. */
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  /* Tipo de posicionamento. */
+  position:sticky;
+  /* Distância do topo. */
+  top:0;
+  /* Ordem de sobreposição. */
+  z-index:15
+}
+.top{
+  /* Altura mínima. */
+  min-height:77px;
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:26px
+}
+.logo{
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:10px;
+  /* Borda. */
+  border:0;
+  /* Fundo do elemento. */
+  background:none;
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Espaçamento interno. */
+  padding:0;
+  /* Peso da fonte. */
+  font-weight:900;
+  /* Tamanho do texto. */
+  font-size:1.6rem;
+  /* Espaçamento das letras. */
+  letter-spacing:-.09em;
+  /* Quebra e preservação de espaços. */
+  white-space:nowrap
+}
+.logo span:last-child{
+  /* Cor do texto ou ícone. */
+  color:var(--orange)
+}
+.logo-mark{
+  /* Fundo do elemento. */
+  background:#262620;
+  /* Cor do texto ou ícone. */
+  color:#f8d19f;
+  /* Largura. */
+  width:42px;
+  /* Altura. */
+  height:42px;
+  /* Arredondamento dos cantos. */
+  border-radius:12px;
+  /* Modelo de layout. */
+  display:grid;
+  place-items:center
+}
+.ico{
+  /* Largura. */
+  width:21px;
+  /* Altura. */
+  height:21px;
+  vertical-align:middle;
+  flex-shrink:0
+}
+.search{
+  /* Modelo de layout. */
+  display:flex;
+  /* Dimensionamento flexível. */
+  flex:1;
+  /* Largura mínima. */
+  min-width:0;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Fundo do elemento. */
+  background:#f6f3ed;
+  /* Arredondamento dos cantos. */
+  border-radius:12px;
+  /* Espaçamento interno. */
+  padding:3px 5px 3px 13px;
+  /* Espaço entre elementos. */
+  gap:10px
+}
+.search input{
+  /* Dimensionamento flexível. */
+  flex:1;
+  /* Largura mínima. */
+  min-width:0;
+  /* Fundo do elemento. */
+  background:transparent;
+  /* Borda. */
+  border:0;
+  /* Espaçamento interno. */
+  padding:11px 0;
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Contorno de foco. */
+  outline:none
+}
+.search:focus-within{
+  /* Contorno de foco. */
+  outline:2px solid #bf471d
+}
+.search button{
+  /* Borda. */
+  border:0;
+  /* Fundo do elemento. */
+  background:#282621;
+  /* Cor do texto ou ícone. */
+  color:white;
+  /* Espaçamento interno. */
+  padding:9px 15px;
+  /* Arredondamento dos cantos. */
+  border-radius:8px;
+  /* Tamanho do texto. */
+  font-size:.85rem;
+  /* Peso da fonte. */
+  font-weight:700
+}
+.head-actions{
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:10px
+}
+.iconbtn{
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Arredondamento dos cantos. */
+  border-radius:11px;
+  /* Largura mínima. */
+  min-width:42px;
+  /* Altura mínima. */
+  min-height:42px;
+  /* Espaçamento interno. */
+  padding:9px;
+  /* Modelo de layout. */
+  display:inline-flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Distribuição no eixo principal. */
+  justify-content:center;
+  /* Espaço entre elementos. */
+  gap:6px;
+  /* Tamanho do texto. */
+  font-size:.85rem;
+  /* Peso da fonte. */
+  font-weight:700
+}
+.iconbtn:hover,.secondary:hover{
+  /* Fundo do elemento. */
+  background:var(--soft)
+}
+.count{
+  /* Tamanho do texto. */
+  font-size:.68rem;
+  /* Fundo do elemento. */
+  background:#bf471d;
+  /* Cor do texto ou ícone. */
+  color:white;
+  /* Arredondamento dos cantos. */
+  border-radius:99px;
+  /* Espaçamento interno. */
+  padding:2px 6px;
+  /* Largura mínima. */
+  min-width:19px;
+  /* Alinhamento do texto. */
+  text-align:center
+}
+.role{
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Arredondamento dos cantos. */
+  border-radius:10px;
+  /* Espaçamento interno. */
+  padding:10px;
+  /* Limita a largura. */
+  max-width:165px;
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Tamanho do texto. */
+  font-size:.84rem
+}
+.nav{
+  border-top:1px solid var(--line);
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:25px;
+  /* Altura mínima. */
+  min-height:48px;
+  /* Tratamento do conteúdo excedente. */
+  overflow:auto;
+  scrollbar-width:none
+}
+.nav button{
+  /* Quebra e preservação de espaços. */
+  white-space:nowrap;
+  /* Cor do texto ou ícone. */
+  color:var(--muted);
+  /* Fundo do elemento. */
+  background:none;
+  /* Borda. */
+  border:0;
+  /* Espaçamento interno. */
+  padding:12px 0;
+  /* Peso da fonte. */
+  font-weight:650;
+  /* Tamanho do texto. */
+  font-size:.84rem
+}
+.nav button:hover,.nav button.active{
+  /* Cor do texto ou ícone. */
+  color:var(--orange)
+}
+.nav .push{
+  margin-left:auto
+}
+.main{
+  /* Espaçamento interno. */
+  padding:24px 0 60px
+}
+.hero{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:1.1fr .9fr;
+  /* Fundo do elemento. */
+  background:#282621;
+  /* Cor do texto ou ícone. */
+  color:#fff4df;
+  /* Arredondamento dos cantos. */
+  border-radius:25px;
+  /* Tratamento do conteúdo excedente. */
+  overflow:hidden;
+  /* Altura mínima. */
+  min-height:342px;
+  /* Tipo de posicionamento. */
+  position:relative;
+  /* Sombra. */
+  box-shadow:var(--shadow)
+}
+.hero-copy{
+  /* Espaçamento interno. */
+  padding:44px 48px;
+  align-self:center;
+  /* Ordem de sobreposição. */
+  z-index:1
+}
+.hero .eyebrow{
+  /* Cor do texto ou ícone. */
+  color:#f6c18b;
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:7px
+}
+.hero h1{
+  /* Peso da fonte. */
+  font-weight:850;
+  /* Espaçamento das letras. */
+  letter-spacing:-.065em;
+  /* Espaçamento externo. */
+  margin:15px 0;
+  /* Limita a largura. */
+  max-width:600px
+}
+.hero h1 em{
+  font-style:normal;
+  /* Cor do texto ou ícone. */
+  color:#f8be89
+}
+.hero p{
+  /* Cor do texto ou ícone. */
+  color:#e5dacc;
+  /* Limita a largura. */
+  max-width:460px
+}
+.hero-actions{
+  /* Modelo de layout. */
+  display:flex;
+  /* Quebra dos itens flexíveis. */
+  flex-wrap:wrap;
+  /* Espaço entre elementos. */
+  gap:10px;
+  margin-top:23px
+}
+.primary,.secondary,.quiet,.danger{
+  /* Modelo de layout. */
+  display:inline-flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Distribuição no eixo principal. */
+  justify-content:center;
+  /* Espaço entre elementos. */
+  gap:8px;
+  /* Espaçamento interno. */
+  padding:11px 17px;
+  /* Arredondamento dos cantos. */
+  border-radius:10px;
+  /* Peso da fonte. */
+  font-weight:750;
+  /* Borda. */
+  border:1px solid transparent;
+  /* Decoração do texto. */
+  text-decoration:none;
+  /* Altura mínima. */
+  min-height:42px;
+  /* Tamanho do texto. */
+  font-size:.88rem
+}
+.primary{
+  /* Fundo do elemento. */
+  background:var(--orange);
+  /* Cor do texto ou ícone. */
+  color:white
+}
+.primary:hover{
+  /* Fundo do elemento. */
+  background:#9e3613
+}
+.hero .primary{
+  /* Fundo do elemento. */
+  background:#f8c08e;
+  /* Cor do texto ou ícone. */
+  color:#282621
+}
+.hero .primary:hover{
+  /* Fundo do elemento. */
+  background:#ffddad
+}
+.secondary{
+  /* Cor da borda. */
+  border-color:var(--line);
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Cor do texto ou ícone. */
+  color:var(--ink)
+}
+.hero .secondary{
+  /* Fundo do elemento. */
+  background:transparent;
+  /* Cor do texto ou ícone. */
+  color:#fff4df;
+  /* Cor da borda. */
+  border-color:#746e60
+}
+.hero .secondary:hover{
+  /* Fundo do elemento. */
+  background:#433e36
+}
+.quiet{
+  /* Fundo do elemento. */
+  background:transparent;
+  /* Cor do texto ou ícone. */
+  color:var(--orange);
+  /* Espaçamento interno. */
+  padding:7px 10px
+}
+.danger{
+  /* Fundo do elemento. */
+  background:#fff0ed;
+  /* Cor do texto ou ícone. */
+  color:#9a3020;
+  /* Cor da borda. */
+  border-color:#f0d1cb
+}
+.full{
+  /* Largura. */
+  width:100%
+}
+.hero-art{
+  /* Tipo de posicionamento. */
+  position:relative;
+  /* Modelo de layout. */
+  display:grid;
+  place-items:center;
+  /* Largura mínima. */
+  min-width:0;
+  /* Fundo do elemento. */
+  background:radial-gradient(ellipse at 60% 45%,#6c4b34 0%,#332d25 53%,#282621 80%)
+}
+.hero-art svg{
+  /* Largura. */
+  width:100%;
+  /* Altura máxima. */
+  max-height:360px
+}
+.hero-tag{
+  /* Tipo de posicionamento. */
+  position:absolute;
+  /* Distância da base. */
+  bottom:22px;
+  /* Distância da direita. */
+  right:24px;
+  /* Fundo do elemento. */
+  background:#f8c08e;
+  /* Cor do texto ou ícone. */
+  color:#282621;
+  /* Espaçamento interno. */
+  padding:9px 13px;
+  /* Arredondamento dos cantos. */
+  border-radius:12px;
+  /* Tamanho do texto. */
+  font-size:.76rem;
+  /* Peso da fonte. */
+  font-weight:750;
+  /* Transformação visual. */
+  transform:rotate(-4deg)
+}
+.benefits{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:repeat(4,1fr);
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Arredondamento dos cantos. */
+  border-radius:16px;
+  /* Espaçamento externo. */
+  margin:16px 0 32px;
+  /* Espaçamento interno. */
+  padding:17px 6px
+}
+.benefit{
+  /* Modelo de layout. */
+  display:flex;
+  /* Espaço entre elementos. */
+  gap:11px;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaçamento interno. */
+  padding:5px 17px;
+  border-right:1px solid var(--line)
+}
+.benefit:last-child{
+  /* Borda. */
+  border:0
+}
+.benefit .ico{
+  /* Cor do texto ou ícone. */
+  color:var(--orange);
+  /* Largura. */
+  width:25px;
+  /* Altura. */
+  height:25px
+}
+.benefit strong{
+  /* Modelo de layout. */
+  display:block;
+  /* Tamanho do texto. */
+  font-size:.85rem
+}
+.section-head{
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:flex-end;
+  /* Distribuição no eixo principal. */
+  justify-content:space-between;
+  /* Espaço entre elementos. */
+  gap:12px;
+  /* Espaçamento externo. */
+  margin:28px 0 15px
+}
+.section-head p{
+  margin-top:5px
+}
+.categories{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:repeat(6,1fr);
+  /* Espaço entre elementos. */
+  gap:12px
+}
+.cat{
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Arredondamento dos cantos. */
+  border-radius:16px;
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Espaçamento interno. */
+  padding:16px 8px;
+  /* Alinhamento do texto. */
+  text-align:center;
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Peso da fonte. */
+  font-weight:700;
+  /* Modelo de layout. */
+  display:grid;
+  justify-items:center;
+  /* Espaço entre elementos. */
+  gap:9px
+}
+.cat:hover,.cat.active{
+  /* Cor da borda. */
+  border-color:var(--orange);
+  /* Sombra. */
+  box-shadow:0 0 0 1px var(--orange)
+}
+.cat-art{
+  /* Largura. */
+  width:64px;
+  /* Altura. */
+  height:64px;
+  /* Arredondamento dos cantos. */
+  border-radius:19px;
+  /* Modelo de layout. */
+  display:grid;
+  place-items:center;
+  /* Fundo do elemento. */
+  background:var(--soft)
+}
+.cat-art svg{
+  /* Largura. */
+  width:58px;
+  /* Altura. */
+  height:58px
+}
+.cat small{
+  /* Tamanho do texto. */
+  font-size:.72rem;
+  /* Cor do texto ou ícone. */
+  color:var(--muted);
+  /* Peso da fonte. */
+  font-weight:500
+}
+.shop-band{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  /* Espaço entre elementos. */
+  gap:12px
+}
+.shop-tile{
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Arredondamento dos cantos. */
+  border-radius:14px;
+  /* Espaçamento interno. */
+  padding:13px;
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:11px;
+  /* Alinhamento do texto. */
+  text-align:left;
+  /* Cor do texto ou ícone. */
+  color:var(--ink)
+}
+.shop-tile:hover{
+  /* Cor da borda. */
+  border-color:var(--orange)
+}
+.shop-logo{
+  /* Largura. */
+  width:45px;
+  /* Altura. */
+  height:45px;
+  /* Arredondamento dos cantos. */
+  border-radius:12px;
+  /* Modelo de layout. */
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  /* Tamanho do texto. */
+  font-size:1.2rem;
+  /* Peso da fonte. */
+  font-weight:850;
+  /* Cor do texto ou ícone. */
+  color:#252525
+}
+.shop-tile strong{
+  /* Modelo de layout. */
+  display:block;
+  /* Tamanho do texto. */
+  font-size:.86rem
+}
+.stars{
+  /* Cor do texto ou ícone. */
+  color:#a84c18;
+  /* Tamanho do texto. */
+  font-size:.8rem
+}
+.catalog{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:232px minmax(0,1fr);
+  /* Espaço entre elementos. */
+  gap:20px;
+  /* Alinhamento no eixo transversal. */
+  align-items:start
+}
+.panel,.card{
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Arredondamento dos cantos. */
+  border-radius:var(--radius);
+  /* Sombra. */
+  box-shadow:var(--shadow)
+}
+.filters{
+  /* Espaçamento interno. */
+  padding:18px;
+  /* Tipo de posicionamento. */
+  position:sticky;
+  /* Distância do topo. */
+  top:145px
+}
+.filter-title{
+  /* Modelo de layout. */
+  display:flex;
+  /* Distribuição no eixo principal. */
+  justify-content:space-between;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:8px;
+  margin-bottom:17px
+}
+.field{
+  /* Modelo de layout. */
+  display:grid;
+  /* Espaço entre elementos. */
+  gap:6px;
+  margin-bottom:13px
+}
+.field label,.field span.label{
+  /* Peso da fonte. */
+  font-weight:700;
+  /* Tamanho do texto. */
+  font-size:.79rem
+}
+.field input,.field select,.field textarea,select.control{
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Arredondamento dos cantos. */
+  border-radius:9px;
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Espaçamento interno. */
+  padding:10px 11px;
+  /* Largura. */
+  width:100%;
+  /* Largura mínima. */
+  min-width:0
+}
+.field textarea{
+  resize:vertical;
+  /* Altura mínima. */
+  min-height:90px
+}
+.field small{
+  /* Cor do texto ou ícone. */
+  color:var(--muted)
+}
+.inline-check{
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:8px;
+  /* Tamanho do texto. */
+  font-size:.85rem
+}
+.inline-check input{
+  accent-color:var(--orange)
+}
+.catalog-top{
+  /* Modelo de layout. */
+  display:flex;
+  /* Distribuição no eixo principal. */
+  justify-content:space-between;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:10px;
+  margin-bottom:12px
+}
+.catalog-top select{
+  /* Largura. */
+  width:auto;
+  /* Limita a largura. */
+  max-width:55%;
+  /* Tamanho do texto. */
+  font-size:.82rem
+}
+.products{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  /* Espaço entre elementos. */
+  gap:13px
+}
+.product{
+  /* Tratamento do conteúdo excedente. */
+  overflow:hidden;
+  /* Tipo de posicionamento. */
+  position:relative;
+  /* Modelo de layout. */
+  display:flex;
+  /* Direção dos itens flexíveis. */
+  flex-direction:column;
+  /* Largura mínima. */
+  min-width:0
+}
+.product-image{
+  /* Largura. */
+  width:100%;
+  /* Proporção entre largura e altura. */
+  aspect-ratio:1.16;
+  /* Modelo de layout. */
+  display:grid;
+  place-items:center;
+  /* Borda. */
+  border:0;
+  /* Espaçamento interno. */
+  padding:0;
+  /* Indicador do ponteiro. */
+  cursor:pointer;
+  /* Tratamento do conteúdo excedente. */
+  overflow:hidden;
+  /* Tipo de posicionamento. */
+  position:relative
+}
+.product-image svg,.product-image img{
+  /* Largura. */
+  width:100%;
+  /* Altura. */
+  height:100%;
+  /* Encaixe de imagem. */
+  object-fit:contain;
+  /* Transição visual. */
+  transition:transform .22s
+}
+.product-image:hover svg,.product-image:hover img{
+  /* Transformação visual. */
+  transform:scale(1.035)
+}
+.product-badge{
+  /* Tipo de posicionamento. */
+  position:absolute;
+  /* Distância do topo. */
+  top:10px;
+  /* Distância da esquerda. */
+  left:10px;
+  /* Fundo do elemento. */
+  background:#fffdf7;
+  /* Arredondamento dos cantos. */
+  border-radius:6px;
+  /* Espaçamento interno. */
+  padding:3px 7px;
+  /* Tamanho do texto. */
+  font-size:.68rem;
+  /* Peso da fonte. */
+  font-weight:800;
+  /* Cor do texto ou ícone. */
+  color:#80391c
+}
+.fav{
+  /* Tipo de posicionamento. */
+  position:absolute;
+  /* Distância do topo. */
+  top:9px;
+  /* Distância da direita. */
+  right:9px;
+  /* Fundo do elemento. */
+  background:#fffefa;
+  /* Borda. */
+  border:1px solid #ffffff90;
+  /* Sombra. */
+  box-shadow:0 2px 10px #30261a14;
+  /* Arredondamento dos cantos. */
+  border-radius:50%;
+  /* Largura. */
+  width:34px;
+  /* Altura. */
+  height:34px;
+  /* Modelo de layout. */
+  display:grid;
+  place-items:center;
+  /* Cor do texto ou ícone. */
+  color:#282621
+}
+.fav .ico{
+  /* Largura. */
+  width:17px;
+  /* Altura. */
+  height:17px
+}
+.fav.on{
+  /* Cor do texto ou ícone. */
+  color:#bf471d;
+  /* Fundo do elemento. */
+  background:#ffe9db
+}
+.fav.on .ico{
+  fill:#bf471d
+}
+.product-body{
+  /* Espaçamento interno. */
+  padding:13px;
+  /* Modelo de layout. */
+  display:flex;
+  /* Direção dos itens flexíveis. */
+  flex-direction:column;
+  /* Espaço entre elementos. */
+  gap:7px;
+  /* Dimensionamento flexível. */
+  flex:1
+}
+.sellerline{
+  /* Tamanho do texto. */
+  font-size:.72rem;
+  /* Cor do texto ou ícone. */
+  color:var(--muted)
+}
+.product-title{
+  /* Modelo de layout. */
+  display:block;
+  /* Alinhamento do texto. */
+  text-align:left;
+  /* Fundo do elemento. */
+  background:none;
+  /* Borda. */
+  border:0;
+  /* Espaçamento interno. */
+  padding:0;
+  /* Peso da fonte. */
+  font-weight:700;
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Altura da linha. */
+  line-height:1.3;
+  /* Altura mínima. */
+  min-height:2.6em;
+  /* Tamanho do texto. */
+  font-size:.87rem
+}
+.product-title:hover{
+  /* Cor do texto ou ícone. */
+  color:var(--orange)
+}
+.price{
+  /* Tamanho do texto. */
+  font-size:1.25rem;
+  /* Espaçamento das letras. */
+  letter-spacing:-.055em;
+  /* Peso da fonte. */
+  font-weight:850;
+  /* Altura da linha. */
+  line-height:1.15
+}
+.old{
+  /* Tamanho do texto. */
+  font-size:.72rem;
+  /* Decoração do texto. */
+  text-decoration:line-through;
+  /* Cor do texto ou ícone. */
+  color:var(--muted)
+}
+.product-body .primary{
+  margin-top:auto;
+  /* Espaçamento interno. */
+  padding:8px 6px;
+  /* Tamanho do texto. */
+  font-size:.78rem;
+  /* Altura mínima. */
+  min-height:37px
+}
+.stock{
+  /* Cor do texto ou ícone. */
+  color:var(--green);
+  /* Tamanho do texto. */
+  font-size:.71rem
+}
+.empty{
+  /* Posição ou abrangência na grade. */
+  grid-column:1/-1;
+  /* Espaçamento interno. */
+  padding:38px 18px;
+  /* Alinhamento do texto. */
+  text-align:center;
+  /* Cor do texto ou ícone. */
+  color:var(--muted);
+  /* Borda. */
+  border:1px dashed var(--line);
+  /* Arredondamento dos cantos. */
+  border-radius:15px
+}
+.footer{
+  border-top:1px solid var(--line);
+  /* Espaçamento interno. */
+  padding:28px 0;
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Cor do texto ou ícone. */
+  color:var(--muted);
+  /* Tamanho do texto. */
+  font-size:.8rem
+}
+.footer .wrap{
+  /* Modelo de layout. */
+  display:flex;
+  /* Distribuição no eixo principal. */
+  justify-content:space-between;
+  /* Espaço entre elementos. */
+  gap:16px;
+  /* Quebra dos itens flexíveis. */
+  flex-wrap:wrap
+}
+.mobile-nav{
+  /* Modelo de layout. */
+  display:none
+}
+.badge{
+  /* Modelo de layout. */
+  display:inline-flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:5px;
+  /* Tamanho do texto. */
+  font-size:.72rem;
+  /* Peso da fonte. */
+  font-weight:750;
+  /* Fundo do elemento. */
+  background:var(--soft);
+  /* Cor do texto ou ícone. */
+  color:#8b3b19;
+  /* Espaçamento interno. */
+  padding:4px 8px;
+  /* Arredondamento dos cantos. */
+  border-radius:99px;
+  /* Quebra e preservação de espaços. */
+  white-space:nowrap
+}
+.badge.green{
+  /* Cor do texto ou ícone. */
+  color:#286344;
+  /* Fundo do elemento. */
+  background:#e3f1e6
+}
+.notice{
+  /* Fundo do elemento. */
+  background:#fff1d9;
+  /* Borda. */
+  border:1px solid #ecd5ac;
+  /* Cor do texto ou ícone. */
+  color:#684c24;
+  /* Espaçamento interno. */
+  padding:12px 14px;
+  /* Arredondamento dos cantos. */
+  border-radius:11px;
+  /* Tamanho do texto. */
+  font-size:.82rem
+}
+.row{
+  /* Modelo de layout. */
+  display:flex;
+  /* Espaço entre elementos. */
+  gap:10px;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Quebra dos itens flexíveis. */
+  flex-wrap:wrap
+}
+.between{
+  /* Modelo de layout. */
+  display:flex;
+  /* Distribuição no eixo principal. */
+  justify-content:space-between;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaço entre elementos. */
+  gap:12px;
+  /* Quebra dos itens flexíveis. */
+  flex-wrap:wrap
+}
+.divider{
+  border-top:1px solid var(--line);
+  /* Espaçamento externo. */
+  margin:15px 0
+}
+.stack{
+  /* Modelo de layout. */
+  display:grid;
+  /* Espaço entre elementos. */
+  gap:12px
+}
+.two{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:1fr 1fr;
+  /* Espaço entre elementos. */
+  gap:13px
+}
+.three{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:repeat(3,1fr);
+  /* Espaço entre elementos. */
+  gap:13px
+}
+.four{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:repeat(4,1fr);
+  /* Espaço entre elementos. */
+  gap:13px
+}
+dialog{
+  /* Largura. */
+  width:min(840px,calc(100% - 28px));
+  /* Altura máxima. */
+  max-height:90dvh;
+  /* Tratamento do conteúdo excedente. */
+  overflow:auto;
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Arredondamento dos cantos. */
+  border-radius:20px;
+  /* Fundo do elemento. */
+  background:var(--paper);
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Espaçamento interno. */
+  padding:0;
+  /* Sombra. */
+  box-shadow:0 20px 90px #28262145
+}
+dialog::backdrop{
+  /* Fundo do elemento. */
+  background:#201c18a8;
+  backdrop-filter:blur(3px)
+}
+.dialog-head{
+  /* Tipo de posicionamento. */
+  position:sticky;
+  /* Distância do topo. */
+  top:0;
+  /* Fundo do elemento. */
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  /* Ordem de sobreposição. */
+  z-index:2;
+  /* Modelo de layout. */
+  display:flex;
+  /* Distribuição no eixo principal. */
+  justify-content:space-between;
+  /* Espaço entre elementos. */
+  gap:12px;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaçamento interno. */
+  padding:18px 22px
+}
+.dialog-body{
+  /* Espaçamento interno. */
+  padding:22px
+}
+.cart-row{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:65px minmax(0,1fr) auto;
+  /* Espaço entre elementos. */
+  gap:12px;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaçamento interno. */
+  padding:12px 0;
+  border-bottom:1px solid var(--line)
+}
+.thumb{
+  /* Largura. */
+  width:64px;
+  /* Altura. */
+  height:64px;
+  /* Arredondamento dos cantos. */
+  border-radius:10px;
+  /* Tratamento do conteúdo excedente. */
+  overflow:hidden;
+  /* Modelo de layout. */
+  display:grid;
+  place-items:center
+}
+.thumb svg,.thumb img{
+  /* Largura. */
+  width:100%;
+  /* Altura. */
+  height:100%;
+  /* Encaixe de imagem. */
+  object-fit:contain
+}
+.qty{
+  /* Modelo de layout. */
+  display:inline-flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Borda. */
+  border:1px solid var(--line);
+  /* Arredondamento dos cantos. */
+  border-radius:8px;
+  /* Espaço entre elementos. */
+  gap:8px
+}
+.qty button{
+  /* Borda. */
+  border:0;
+  /* Fundo do elemento. */
+  background:transparent;
+  /* Cor do texto ou ícone. */
+  color:var(--ink);
+  /* Largura. */
+  width:32px;
+  /* Altura. */
+  height:32px;
+  /* Peso da fonte. */
+  font-weight:bold
+}
+.qty span{
+  /* Largura mínima. */
+  min-width:17px;
+  /* Alinhamento do texto. */
+  text-align:center
+}
+.total{
+  /* Tamanho do texto. */
+  font-size:1.45rem;
+  /* Peso da fonte. */
+  font-weight:850
+}
+.detail-grid{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:1fr 1fr;
+  /* Espaço entre elementos. */
+  gap:22px
+}
+.detail-photo{
+  /* Proporção entre largura e altura. */
+  aspect-ratio:1;
+  /* Arredondamento dos cantos. */
+  border-radius:15px;
+  /* Tratamento do conteúdo excedente. */
+  overflow:hidden;
+  /* Modelo de layout. */
+  display:grid;
+  place-items:center
+}
+.detail-photo svg,.detail-photo img{
+  /* Largura. */
+  width:100%;
+  /* Altura. */
+  height:100%;
+  /* Encaixe de imagem. */
+  object-fit:contain
+}
+.review{
+  border-top:1px solid var(--line);
+  /* Espaçamento interno. */
+  padding:12px 0
+}
+.dash{
+  /* Modelo de layout. */
+  display:grid;
+  /* Distribuição das colunas da grade. */
+  grid-template-columns:230px minmax(0,1fr);
+  /* Espaço entre elementos. */
+  gap:22px
+}
+.dash-side{
+  /* Fundo do elemento. */
+  background:#282621;
+  /* Cor do texto ou ícone. */
+  color:#f8f0e2;
+  /* Arredondamento dos cantos. */
+  border-radius:19px;
+  /* Espaçamento interno. */
+  padding:20px;
+  align-self:start;
+  /* Tipo de posicionamento. */
+  position:sticky;
+  /* Distância do topo. */
+  top:104px
+}
+.dash-side .eyebrow{
+  /* Cor do texto ou ícone. */
+  color:#e6c18c;
+  margin-bottom:17px
+}
+.dash-side button{
+  /* Borda. */
+  border:0;
+  /* Fundo do elemento. */
+  background:transparent;
+  /* Cor do texto ou ícone. */
+  color:#e9dfd0;
+  /* Largura. */
+  width:100%;
+  /* Alinhamento do texto. */
+  text-align:left;
+  /* Modelo de layout. */
+  display:flex;
+  /* Espaço entre elementos. */
+  gap:10px;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Espaçamento interno. */
+  padding:12px 10px;
+  /* Arredondamento dos cantos. */
+  border-radius:10px;
+  /* Peso da fonte. */
+  font-weight:650;
+  /* Tamanho do texto. */
+  font-size:.85rem
+}
+.dash-side button.active,.dash-side button:hover{
+  /* Fundo do elemento. */
+  background:#f7c695;
+  /* Cor do texto ou ícone. */
+  color:#282621
+}
+.dash-side .secondary{
+  /* Cor do texto ou ícone. */
+  color:#282621;
+  /* Fundo do elemento. */
+  background:#fffefa;
+  margin-top:14px;
+  /* Distribuição no eixo principal. */
+  justify-content:center
+}
+.dash-hero{
+  /* Fundo do elemento. */
+  background:#282621;
+  /* Cor do texto ou ícone. */
+  color:#fff4df;
+  /* Espaçamento interno. */
+  padding:25px 29px;
+  /* Arredondamento dos cantos. */
+  border-radius:18px;
+  /* Modelo de layout. */
+  display:flex;
+  /* Alinhamento no eixo transversal. */
+  align-items:center;
+  /* Distribuição no eixo principal. */
+  justify-content:space-between;
+  /* Espaço entre elementos. */
+  gap:16px;
+  /* Quebra dos itens flexíveis. */
+  flex-wrap:wrap
+}
+.dash-hero h1{
+  /* Tamanho do texto. */
+  font-size:clamp(1.8rem,3vw,2.9rem);
+  /* Espaçamento externo. */
+  margin:7px 0
+}
+.dash-hero p{
+  /* Cor do texto ou ícone. */
+  color:#e5dacc
+}
+.kpi{
+  /* Espaçamento interno. */
+  padding:18px;
+  /* Largura mínima. */
+  min-width:0
+}
+.kpi .value{
+  /* Tamanho do texto. */
+  font-size:clamp(1.3rem,2.5vw,2.05rem);
+  /* Peso da fonte. */
+  font-weight:850;
+  /* Espaçamento das letras. */
+  letter-spacing:-.06em;
+  overflow-wrap:anywhere;
+  /* Espaçamento externo. */
+  margin:8px 0
+}
+.dash-section{
+  /* Espaçamento interno. */
+  padding:20px
+}
+.table-scroll{
+  /* Tratamento do conteúdo excedente. */
+  overflow:auto
+}
+.table-scroll table{
+  /* Largura. */
+  width:100%;
+  border-collapse:collapse;
+  /* Alinhamento do texto. */
+  text-align:left;
+  /* Tamanho do texto. */
+  font-size:.83rem;
+  /* Quebra e preservação de espaços. */
+  white-space:nowrap
+}
+.table-scroll th{
+  /* Tamanho do texto. */
+  font-size:.73rem;
+  /* Capitalização do texto. */
+  text-transform:uppercase;
+  /* Cor do texto ou ícone. */
+  color:var(--muted);
+  /* Espaçamento das letras. */
+  letter-spacing:.055em;
+  /* Fundo do elemento. */
+  background:#f6f3ed
+}
+.table-scroll td,.table-scroll th{
+  /* Espaçamento interno. */
+  padding:13px 10px;
+  border-bottom:1px solid var(--line)
+}
+.table-scroll tr:last-child td{
+  border-bottom:0
+}
+.table-scroll button{
+  /* Tamanho do texto. */
+  font-size:.76rem;
+  /* Altura mínima. */
+  min-height:34px;
+  /* Espaçamento interno. */
+  padding:6px 9px
+}
+.bar{
+  /* Altura. */
+  height:9px;
+  /* Arredondamento dos cantos. */
+  border-radius:20px;
+  /* Fundo do elemento. */
+  background:#eee8dc;
+  /* Tratamento do conteúdo excedente. */
+  overflow:hidden
+}
+.bar div{
+  /* Altura. */
+  height:100%;
+  /* Fundo do elemento. */
+  background:var(--orange);
+  /* Arredondamento dos cantos. */
+  border-radius:20px
+}
+.toast{
+  /* Tipo de posicionamento. */
+  position:fixed;
+  /* Distância da base. */
+  bottom:24px;
+  /* Distância da esquerda. */
+  left:50%;
+  /* Transformação visual. */
+  transform:translateX(-50%);
+  /* Fundo do elemento. */
+  background:#282621;
+  /* Cor do texto ou ícone. */
+  color:#fff4df;
+  /* Espaçamento interno. */
+  padding:13px 20px;
+  /* Arredondamento dos cantos. */
+  border-radius:12px;
+  /* Ordem de sobreposição. */
+  z-index:1000;
+  /* Limita a largura. */
+  max-width:calc(100% - 28px);
+  /* Sombra. */
+  box-shadow:0 8px 30px #2225;
+  /* Tamanho do texto. */
+  font-size:.86rem
+}
+.toast[hidden]{
+  /* Modelo de layout. */
+  display:none
+}
+.sr{
+  /* Tipo de posicionamento. */
+  position:absolute;
+  /* Largura. */
+  width:1px;
+  /* Altura. */
+  height:1px;
+  /* Espaçamento interno. */
+  padding:0;
+  /* Espaçamento externo. */
+  margin:-1px;
+  /* Tratamento do conteúdo excedente. */
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  /* Quebra e preservação de espaços. */
+  white-space:nowrap;
+  /* Borda. */
+  border:0
+}
+.filters-toggle{
+  /* Modelo de layout. */
+  display:none
+}
+.shop-select{
+  /* Limita a largura. */
+  max-width:260px
+}
+.hero-mark{
+  /* Tamanho do texto. */
+  font-size:.8rem;
+  /* Espaçamento das letras. */
+  letter-spacing:.05em
+}
+.mobile-only{
+  /* Modelo de layout. */
+  display:none
+}
+@media(max-width:1180px){
+  .products{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+  .head-actions{
+    /* Espaço entre elementos. */
+    gap:6px
+  }
+  .top{
+    /* Espaço entre elementos. */
+    gap:15px
+  }
+  .nav{
+    /* Espaço entre elementos. */
+    gap:19px
+  }
+  .benefit{
+    /* Espaçamento interno. */
+    padding:4px 10px
+  }
+  .four{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:repeat(2,1fr)
+  }
+}
+@media(max-width:900px){
+  .wrap{
+    /* Largura. */
+    width:calc(100% - 32px)
+  }
+  .top{
+    /* Quebra dos itens flexíveis. */
+    flex-wrap:wrap;
+    /* Espaço entre elementos. */
+    gap:10px;
+    /* Espaçamento interno. */
+    padding:12px 0
+  }
+  .search{
+    order:3;
+    flex-basis:100%
+  }
+  .head-actions{
+    margin-left:auto
+  }
+  .nav{
+    /* Altura mínima. */
+    min-height:43px
+  }
+  .hero-copy{
+    /* Espaçamento interno. */
+    padding:30px
+  }
+  .hero{
+    /* Altura mínima. */
+    min-height:270px
+  }
+  .hero-art svg{
+    /* Altura máxima. */
+    max-height:280px
+  }
+  .benefits{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:repeat(2,1fr);
+    /* Espaço entre elementos. */
+    gap:12px
+  }
+  .benefit:nth-child(2){
+    /* Borda. */
+    border:0
+  }
+  .categories{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:repeat(3,1fr)
+  }
+  .shop-band{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:repeat(2,1fr)
+  }
+  .catalog{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:190px minmax(0,1fr);
+    /* Espaço entre elementos. */
+    gap:13px
+  }
+  .filters{
+    /* Distância do topo. */
+    top:193px;
+    /* Espaçamento interno. */
+    padding:12px
+  }
+  .products{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .dash{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:1fr
+  }
+  .dash-side{
+    /* Tipo de posicionamento. */
+    position:static;
+    /* Modelo de layout. */
+    display:flex;
+    /* Alinhamento no eixo transversal. */
+    align-items:center;
+    /* Espaço entre elementos. */
+    gap:5px;
+    /* Tratamento do conteúdo excedente. */
+    overflow:auto;
+    /* Quebra e preservação de espaços. */
+    white-space:nowrap;
+    /* Arredondamento dos cantos. */
+    border-radius:13px;
+    /* Espaçamento interno. */
+    padding:9px
+  }
+  .dash-side .eyebrow{
+    /* Modelo de layout. */
+    display:none
+  }
+  .dash-side button{
+    /* Largura. */
+    width:auto;
+    flex-shrink:0
+  }
+  .dash-side .secondary{
+    margin-top:0
+  }
+  .dash-hero{
+    /* Espaçamento interno. */
+    padding:19px
+  }
+  .role{
+    /* Limita a largura. */
+    max-width:140px
+  }
+}
+@media(max-width:580px){
+  body{
+    padding-bottom:65px
+  }
+  .wrap{
+    /* Largura. */
+    width:calc(100% - 24px)
+  }
+  .demo{
+    /* Tamanho do texto. */
+    font-size:10px;
+    /* Espaçamento interno. */
+    padding:5px 8px
+  }
+  .head{
+    /* Tipo de posicionamento. */
+    position:relative
+  }
+  .top{
+    /* Espaçamento interno. */
+    padding:10px 0;
+    /* Altura mínima. */
+    min-height:0
+  }
+  .logo{
+    /* Tamanho do texto. */
+    font-size:1.35rem;
+    /* Espaço entre elementos. */
+    gap:7px
+  }
+  .logo-mark{
+    /* Largura. */
+    width:34px;
+    /* Altura. */
+    height:34px
+  }
+  .head-actions .labeltxt,.head-actions #fav-head{
+    /* Modelo de layout. */
+    display:none
+  }
+  .iconbtn{
+    /* Largura mínima. */
+    min-width:37px;
+    /* Altura mínima. */
+    min-height:37px;
+    /* Espaçamento interno. */
+    padding:7px
+  }
+  .role{
+    /* Tamanho do texto. */
+    font-size:.72rem;
+    /* Limita a largura. */
+    max-width:118px;
+    /* Espaçamento interno. */
+    padding:8px 5px
+  }
+  .search button{
+    /* Espaçamento interno. */
+    padding:8px 10px
+  }
+  .nav{
+    /* Espaço entre elementos. */
+    gap:18px
+  }
+  .nav .push{
+    margin-left:0
+  }
+  .main{
+    padding-top:12px;
+    padding-bottom:24px
+  }
+  .hero{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:1fr;
+    /* Altura mínima. */
+    min-height:0
+  }
+  .hero-copy{
+    /* Espaçamento interno. */
+    padding:26px 22px 8px
+  }
+  .hero h1{
+    /* Tamanho do texto. */
+    font-size:2.85rem;
+    /* Espaçamento externo. */
+    margin:11px 0;
+    /* Altura da linha. */
+    line-height:1.04
+  }
+  .hero p{
+    /* Tamanho do texto. */
+    font-size:.85rem
+  }
+  .hero-art{
+    /* Altura. */
+    height:174px;
+    /* Fundo do elemento. */
+    background:radial-gradient(ellipse,#624432,#282621 75%)
+  }
+  .hero-art svg{
+    /* Altura. */
+    height:205px;
+    /* Limita a largura. */
+    max-width:100%;
+    /* Tipo de posicionamento. */
+    position:absolute;
+    /* Distância do topo. */
+    top:-12px
+  }
+  .hero-tag{
+    /* Tamanho do texto. */
+    font-size:.65rem;
+    /* Distância da base. */
+    bottom:10px;
+    /* Distância da direita. */
+    right:12px
+  }
+  .hero-actions{
+    margin-top:15px
+  }
+  .hero-actions button{
+    /* Tamanho do texto. */
+    font-size:.8rem;
+    /* Altura mínima. */
+    min-height:38px;
+    /* Espaçamento interno. */
+    padding:9px 11px
+  }
+  .benefits{
+    /* Espaçamento externo. */
+    margin:12px 0 22px;
+    /* Espaçamento interno. */
+    padding:10px 3px;
+    /* Espaço entre elementos. */
+    gap:7px
+  }
+  .benefit{
+    /* Espaço entre elementos. */
+    gap:7px;
+    /* Espaçamento interno. */
+    padding:3px 6px
+  }
+  .benefit .ico{
+    /* Largura. */
+    width:19px;
+    /* Altura. */
+    height:19px
+  }
+  .benefit strong{
+    /* Tamanho do texto. */
+    font-size:.73rem
+  }
+  .benefit .small{
+    /* Tamanho do texto. */
+    font-size:.64rem
+  }
+  .section-head{
+    /* Espaçamento externo. */
+    margin:22px 0 12px;
+    /* Alinhamento no eixo transversal. */
+    align-items:flex-start
+  }
+  .section-head h2{
+    /* Tamanho do texto. */
+    font-size:1.5rem
+  }
+  .section-head p{
+    /* Tamanho do texto. */
+    font-size:.8rem
+  }
+  .categories{
+    /* Espaço entre elementos. */
+    gap:8px
+  }
+  .cat{
+    /* Espaçamento interno. */
+    padding:11px 4px;
+    /* Tamanho do texto. */
+    font-size:.8rem;
+    /* Espaço entre elementos. */
+    gap:5px
+  }
+  .cat-art{
+    /* Largura. */
+    width:48px;
+    /* Altura. */
+    height:48px;
+    /* Arredondamento dos cantos. */
+    border-radius:13px
+  }
+  .cat-art svg{
+    /* Largura. */
+    width:46px;
+    /* Altura. */
+    height:46px
+  }
+  .cat small{
+    /* Tamanho do texto. */
+    font-size:.65rem
+  }
+  .shop-band{
+    /* Espaço entre elementos. */
+    gap:8px
+  }
+  .shop-tile{
+    /* Espaçamento interno. */
+    padding:9px;
+    /* Espaço entre elementos. */
+    gap:7px
+  }
+  .shop-logo{
+    /* Largura. */
+    width:36px;
+    /* Altura. */
+    height:36px;
+    /* Tamanho do texto. */
+    font-size:1rem
+  }
+  .shop-tile strong{
+    /* Tamanho do texto. */
+    font-size:.75rem
+  }
+  .shop-tile .small{
+    /* Tamanho do texto. */
+    font-size:.66rem
+  }
+  .catalog{
+    /* Modelo de layout. */
+    display:block
+  }
+  .filters{
+    /* Modelo de layout. */
+    display:none;
+    /* Tipo de posicionamento. */
+    position:static;
+    margin-bottom:12px
+  }
+  .filters.open{
+    /* Modelo de layout. */
+    display:block
+  }
+  .filters-toggle{
+    /* Modelo de layout. */
+    display:inline-flex
+  }
+  .catalog-top{
+    /* Tamanho do texto. */
+    font-size:.78rem
+  }
+  .catalog-top select{
+    /* Tamanho do texto. */
+    font-size:.73rem;
+    /* Espaçamento interno. */
+    padding:8px 4px
+  }
+  .products{
+    /* Espaço entre elementos. */
+    gap:9px
+  }
+  .product-body{
+    /* Espaçamento interno. */
+    padding:9px;
+    /* Espaço entre elementos. */
+    gap:5px
+  }
+  .product-title{
+    /* Tamanho do texto. */
+    font-size:.79rem
+  }
+  .price{
+    /* Tamanho do texto. */
+    font-size:1.15rem
+  }
+  .product-badge{
+    /* Tamanho do texto. */
+    font-size:.6rem;
+    /* Espaçamento interno. */
+    padding:3px 5px;
+    /* Distância da esquerda. */
+    left:6px;
+    /* Distância do topo. */
+    top:6px
+  }
+  .fav{
+    /* Distância da direita. */
+    right:6px;
+    /* Distância do topo. */
+    top:6px;
+    /* Largura. */
+    width:29px;
+    /* Altura. */
+    height:29px
+  }
+  .fav .ico{
+    /* Largura. */
+    width:15px;
+    /* Altura. */
+    height:15px
+  }
+  .product-body .primary{
+    /* Tamanho do texto. */
+    font-size:.71rem;
+    /* Altura mínima. */
+    min-height:35px
+  }
+  .product-body .primary .ico{
+    /* Largura. */
+    width:16px
+  }
+  .mobile-nav{
+    /* Modelo de layout. */
+    display:flex;
+    /* Tipo de posicionamento. */
+    position:fixed;
+    /* Distância da base. */
+    bottom:0;
+    /* Distância da esquerda. */
+    left:0;
+    /* Distância da direita. */
+    right:0;
+    /* Ordem de sobreposição. */
+    z-index:14;
+    /* Fundo do elemento. */
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    /* Espaçamento interno. */
+    padding:6px 2px max(6px,env(safe-area-inset-bottom));
+    /* Distribuição no eixo principal. */
+    justify-content:space-around
+  }
+  .mobile-nav button{
+    /* Fundo do elemento. */
+    background:none;
+    /* Borda. */
+    border:0;
+    /* Cor do texto ou ícone. */
+    color:var(--ink);
+    /* Modelo de layout. */
+    display:grid;
+    justify-items:center;
+    /* Espaço entre elementos. */
+    gap:3px;
+    /* Tamanho do texto. */
+    font-size:.65rem;
+    /* Espaçamento interno. */
+    padding:5px;
+    /* Largura mínima. */
+    min-width:55px
+  }
+  .mobile-nav button .ico{
+    /* Largura. */
+    width:21px;
+    /* Altura. */
+    height:21px
+  }
+  .mobile-nav button:hover{
+    /* Cor do texto ou ícone. */
+    color:var(--orange)
+  }
+  .dialog-head{
+    /* Espaçamento interno. */
+    padding:14px
+  }
+  .dialog-head h2{
+    /* Tamanho do texto. */
+    font-size:1.25rem
+  }
+  .dialog-body{
+    /* Espaçamento interno. */
+    padding:14px
+  }
+  .detail-grid{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:1fr;
+    /* Espaço entre elementos. */
+    gap:13px
+  }
+  .detail-photo{
+    /* Proporção entre largura e altura. */
+    aspect-ratio:1.45
+  }
+  .two,.three{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:1fr
+  }
+  .four{
+    /* Espaço entre elementos. */
+    gap:8px
+  }
+  .kpi{
+    /* Espaçamento interno. */
+    padding:12px
+  }
+  .dash-section{
+    /* Espaçamento interno. */
+    padding:12px
+  }
+  .cart-row{
+    /* Distribuição das colunas da grade. */
+    grid-template-columns:52px minmax(0,1fr) auto;
+    /* Espaço entre elementos. */
+    gap:7px
+  }
+  .thumb{
+    /* Largura. */
+    width:52px;
+    /* Altura. */
+    height:52px
+  }
+  .cart-row .price{
+    /* Tamanho do texto. */
+    font-size:1rem
+  }
+  .cart-row .small{
+    /* Tamanho do texto. */
+    font-size:.68rem
+  }
+  .qty{
+    /* Espaço entre elementos. */
+    gap:3px
+  }
+  .qty button{
+    /* Largura. */
+    width:28px
+  }
+  .toast{
+    /* Distância da base. */
+    bottom:76px
+  }
+  .shop-select{
+    /* Limita a largura. */
+    max-width:100%
+  }
+  .footer .wrap{
+    /* Modelo de layout. */
+    display:block
+  }
+  .footer .wrap>*{
+    margin-bottom:6px
+  }
+  .mobile-only{
+    /* Modelo de layout. */
+    display:block
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *{
+    scroll-behavior:auto!important;
+    /* Transição visual. */
+    transition:none!important
+  }
+}
 </style></head><body>
+<!-- MOSS: Aviso de demonstração e atalho acessível para o conteúdo. Não remover a indicação de dados fictícios. -->
 <a class="skip" href="#main">Pular para o conteúdo</a><div class="demo">AMBIENTE DEMONSTRATIVO · Produtos, lojas e transações fictícios · <a href="https://mossdigital.com.br/">MOSS Digital</a></div>
+<!-- MOSS: Cabeçalho: marca, busca, carrinho, favoritos e seletor de perfil. Os IDs são usados pelos eventos do JavaScript. -->
 <header class="head"><div class="wrap top"><button class="logo" data-act="home" aria-label="Vitrine Pro, início"><span class="logo-mark" id="logo-icon"></span><span>vitrine<span>pro.</span></span></button><form class="search" id="search-form"><span id="search-icon"></span><input id="search" type="search" placeholder="O que você está procurando hoje?" aria-label="Buscar produtos"><button type="submit">Buscar</button></form><div class="head-actions"><select class="role" id="role" aria-label="Ambiente demonstrativo"><option value="buyer">Comprador</option><option value="seller">Lojista</option><option value="admin">Administrador</option></select><button class="iconbtn" id="fav-head" data-act="favorites" aria-label="Favoritos"></button><button class="iconbtn" id="cart-head" data-act="cart" aria-label="Carrinho"></button></div></div><div class="wrap nav" id="nav"></div></header>
+<!-- MOSS: O JavaScript preenche o conteúdo principal e a navegação móvel. O rodapé permanece fixo na estrutura HTML. -->
 <main class="wrap main" id="main"></main><nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel"></nav><footer class="footer"><div class="wrap"><strong>vitrinepro. · MOSS Digital</strong><span>Marketplace de demonstração — nenhuma compra, cobrança ou entrega real.</span><a href="https://mossdigital.com.br/">Conheça a MOSS Digital ↗</a></div></footer>
+<!-- MOSS: Janela modal reutilizável e aviso de retorno das operações. Preservar IDs para evitar erros de seleção. -->
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="iconbtn" data-act="close" aria-label="Fechar janela">✕</button></div><div class="dialog-body" id="dialog-body"></div></dialog><div class="toast" id="toast" role="status" hidden></div>
 <script>
 'use strict';
 // Funções básicas e ícones SVG próprios. Todos os dados são fictícios.
+// MOSS: Utilitários: localizar elementos pelo ID, escapar texto para evitar HTML indevido, formatar reais, converter para centavos e normalizar buscas.
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), cents=v=>Math.round(Number(v)*100), today=()=>new Date().toLocaleDateString('pt-BR'), uid=()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2), norm=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// MOSS: Biblioteca local de ícones: altere os desenhos SVG sem alterar os nomes usados pela interface.
 const icons={logo:'<path d="M3 6h18l-2 15H5L3 6Z"/><path d="M8 8V5a4 4 0 0 1 8 0v3M8 13l4 4 4-4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',heart:'<path d="M20.8 8.5c0 4.2-8.8 10.1-8.8 10.1S3.2 12.7 3.2 8.5a4.7 4.7 0 0 1 8.8-2 4.7 4.7 0 0 1 8.8 2Z"/>',cart:'<path d="M2 3h3l2.3 12h12L22 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',store:'<path d="M3 9 5 3h14l2 6M3 9v3a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M5 15v6h14v-6M9 21v-5h6v5"/>',box:'<path d="m12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/>',shield:'<path d="m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6l9-4Z"/><path d="m8 12 3 3 5-6"/>',truck:'<path d="M3 5h12v12H3zM15 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',tag:'<path d="M3 3h8l10 10-8 8L3 11V3Z"/><circle cx="8" cy="8" r="1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',chart:'<path d="M3 3v18h18M7 16v-5m5 5V7m5 9V4"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m12 2 2 3 4-1 1 4 3 2-1 4-3 1-1 4-4-1-2 4-3-2-1-3-4-1 1-4-3-2 2-3 4-1 1-4 4 1Z"/>',filter:'<path d="M4 7h16M7 12h10m-7 5h4"/>',check:'<path d="m5 12 4 4L19 6"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',home:'<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/>'};const ico=n=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]||icons.box}</svg>`;
 // Ilustrações de produto vetoriais: originais, autocontidas, não são fotografias.
+// MOSS: Ilustrações de produtos: cada chave identifica um desenho original usado quando não há foto cadastrada.
 const art={headphone:'<path d="M87 167v-42a73 73 0 0 1 146 0v42" fill="none" stroke="#262a2c" stroke-width="18"/><path d="M93 124a67 67 0 0 1 134 0" fill="none" stroke="#545857" stroke-width="6"/><rect x="72" y="146" width="48" height="70" rx="19" fill="#252a2d"/><rect x="200" y="146" width="48" height="70" rx="19" fill="#252a2d"/><rect x="82" y="151" width="25" height="60" rx="12" fill="#575d5b"/><rect x="213" y="151" width="25" height="60" rx="12" fill="#575d5b"/>',phone:'<g transform="rotate(-9 160 130)"><rect x="100" y="30" width="120" height="210" rx="23" fill="#333b40"/><rect x="107" y="38" width="106" height="194" rx="17" fill="#8397a1"/><path d="M107 157 213 70v145q0 17-17 17h-72q-17 0-17-17Z" fill="#c7d9d7"/><rect x="140" y="44" width="40" height="7" rx="4" fill="#333b40"/><rect x="145" y="219" width="30" height="4" rx="2" fill="#333b40"/></g>',watch:'<rect x="133" y="20" width="54" height="240" rx="18" fill="#737b70"/><rect x="110" y="73" width="100" height="118" rx="29" fill="#2a2f2c"/><rect x="119" y="82" width="82" height="100" rx="22" fill="#414a42"/><circle cx="160" cy="132" r="30" fill="none" stroke="#a9d8b1" stroke-width="5" stroke-dasharray="130 60"/><path d="M160 110v23l16 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="160" cy="132" r="4" fill="white"/><rect x="210" y="111" width="8" height="24" rx="4" fill="#555"/>',speaker:'<g transform="rotate(-9 160 134)"><rect x="62" y="82" width="196" height="104" rx="31" fill="#3d4542"/><rect x="73" y="93" width="174" height="82" rx="23" fill="#535b56"/><g stroke="#292f2c" stroke-width="2" opacity=".7">'+Array.from({length:12},(_,i)=>`<path d="M${91+i*12} 101v66"/>`).join('')+'</g><circle cx="160" cy="134" r="20" fill="#292f2c"/><path d="M151 134h18m-9-9v18" stroke="#f4e7cf" stroke-width="3"/></g>',lamp:'<path d="M110 225h100" stroke="#695448" stroke-width="13" stroke-linecap="round"/><path d="M160 220V92" stroke="#8a6b4c" stroke-width="9"/><path d="M94 57h132l32 89H62Z" fill="#c59b69"/><path d="M94 57h132l11 31H83Z" fill="#dabb90"/><ellipse cx="160" cy="146" rx="98" ry="8" fill="#e3c59a"/>',chair:'<path d="M93 169l-8 70m133-70 8 70m-99-58-7 58m65-58 7 58" stroke="#79533c" stroke-width="9" stroke-linecap="round"/><rect x="98" y="53" width="124" height="122" rx="36" fill="#bc815d"/><rect x="108" y="65" width="104" height="88" rx="26" fill="#d39d77"/><rect x="76" y="144" width="168" height="55" rx="23" fill="#b97c56"/><rect x="90" y="143" width="140" height="39" rx="16" fill="#e0b38c"/>',mug:'<path d="M210 98h20a32 32 0 0 1 0 64h-20" stroke="#b56645" stroke-width="14" fill="none"/><path d="M91 77h125v108a32 32 0 0 1-32 32h-61a32 32 0 0 1-32-32Z" fill="#c77c55"/><ellipse cx="153" cy="77" rx="62" ry="13" fill="#e4a681"/><ellipse cx="153" cy="77" rx="49" ry="7" fill="#8b5039"/><path d="M111 100v75" stroke="#e4a681" stroke-width="7" stroke-linecap="round"/>',vase:'<path d="M139 93 122 59m42 34 14-48m-4 49 37-27" stroke="#51734d" stroke-width="5" stroke-linecap="round"/><path d="M120 62q-43-2-28-43 35 3 28 43m56-12q-8-43 33-38 8 32-33 38m29 20q20-37 48-14-10 32-48 14" fill="#71916a"/><path d="M132 94h56v28c0 16 35 38 35 70 0 28-24 48-63 48s-63-20-63-48c0-32 35-54 35-70Z" fill="#cf957b"/><path d="M116 180q44 21 88 0m-92 17q48 22 96 0" stroke="#e9bca5" stroke-width="4" fill="none"/>',shoe:'<path d="M70 160q26-13 39-74l47 15q9 39 38 48l54 18q19 7 19 28v13H55q-17-10-7-31Z" fill="#e7e0cf" stroke="#a6a18f" stroke-width="2"/><path d="M55 190h212v18H55q-13-8 0-18" fill="#3d514a"/><path d="M109 87l44 14 12 33-52 4" fill="#7e9886"/><path d="M121 111l46 16m-51-3 49 15m-52-2 60 13" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',bag:'<path d="M118 84V60a42 42 0 0 1 84 0v24" fill="none" stroke="#4b5148" stroke-width="11"/><rect x="85" y="75" width="150" height="159" rx="35" fill="#687e69"/><rect x="99" y="90" width="122" height="126" rx="26" fill="#819780"/><rect x="111" y="151" width="98" height="60" rx="15" fill="#657a64"/><path d="M122 163h76" stroke="#d3d4bb" stroke-width="3"/><rect x="137" y="102" width="46" height="18" rx="5" fill="#c9ba96"/>',shirt:'<path d="m109 51 29-14q22 16 44 0l29 14 56 47-36 46-29-23v116h-84V121l-29 23-36-46Z" fill="#bc906d"/><path d="M138 37q22 16 44 0l9 14q-31 26-62 0Z" fill="#e4c2a1"/><path d="M118 121v116m84-116v116" stroke="#a77a59" stroke-width="3"/>',glasses:'<path d="M50 106h220l-8 31q-10 42-53 42-42 0-50-43-8 43-50 43-43 0-53-42Z" fill="#4d3d32"/><path d="M65 117h77q-2 49-35 49t-42-49m113 0h77q-9 49-42 49t-35-49" fill="#9b866e"/><path d="M68 120l63 38m54-38 60 38" stroke="#c0ab8c" stroke-width="3"/>',bottle:'<rect x="130" y="39" width="60" height="28" rx="6" fill="#383e3c"/><path d="M131 65h58v20q34 16 34 46v88q0 20-20 20h-86q-20 0-20-20v-88q0-30 34-46Z" fill="#789b91"/><rect x="107" y="133" width="106" height="71" rx="9" fill="#9eb9a9"/><path d="M116 106v103" stroke="#c6ded1" stroke-width="5" stroke-linecap="round"/>',dumbbell:'<g transform="rotate(-22 160 135)"><rect x="94" y="122" width="132" height="24" rx="9" fill="#a7aaa3"/><rect x="68" y="91" width="41" height="87" rx="11" fill="#3b403c"/><rect x="211" y="91" width="41" height="87" rx="11" fill="#3b403c"/><rect x="48" y="106" width="29" height="57" rx="8" fill="#5b625a"/><rect x="243" y="106" width="29" height="57" rx="8" fill="#5b625a"/></g>',mat:'<g transform="rotate(-14 160 135)"><rect x="61" y="82" width="197" height="100" rx="25" fill="#a49abd"/><ellipse cx="239" cy="132" rx="22" ry="49" fill="#766e9b"/><ellipse cx="239" cy="132" rx="13" ry="34" fill="#bfb6d4"/><ellipse cx="239" cy="132" rx="7" ry="20" fill="#766e9b"/><path d="M81 94h143m-143 12h143m-143 12h143" stroke="#c9c0d9" stroke-width="2"/></g>',bike:'<g fill="none" stroke="#4d554c" stroke-width="8"><circle cx="83" cy="181" r="49"/><circle cx="241" cy="181" r="49"/><path d="m83 181 61-95 48 95H83l78-69 80 69-32-115h-25M129 85h34" stroke-linejoin="round"/></g><circle cx="192" cy="181" r="11" fill="#b77c56"/>',serum:'<rect x="134" y="26" width="52" height="29" rx="7" fill="#343b35"/><rect x="143" y="53" width="34" height="32" fill="#b59974"/><rect x="110" y="79" width="100" height="158" rx="24" fill="#9e744c"/><rect x="120" y="120" width="80" height="77" rx="4" fill="#f5ead2"/><path d="M140 145h40m-34 12h28m-20 12h12" stroke="#826346" stroke-width="3"/>',cream:'<rect x="92" y="112" width="136" height="109" rx="22" fill="#d9a8a2"/><rect x="85" y="91" width="150" height="31" rx="8" fill="#8c625f"/><rect x="105" y="145" width="110" height="43" rx="7" fill="#f5e9df"/><path d="M126 162h68m-48 12h28" stroke="#9a6f65" stroke-width="3"/>',perfume:'<rect x="130" y="34" width="60" height="45" rx="5" fill="#3d3a31"/><rect x="144" y="79" width="32" height="20" fill="#d7b77e"/><rect x="97" y="95" width="126" height="143" rx="21" fill="#cba56b"/><rect x="107" y="105" width="106" height="122" rx="17" fill="#e8ca91"/><rect x="124" y="139" width="72" height="48" fill="#fff4dc"/><path d="M139 155h42m-33 12h24" stroke="#8e764a" stroke-width="3"/>',soap:'<g transform="rotate(-12 160 135)"><rect x="75" y="75" width="170" height="111" rx="29" fill="#d5b69b"/><rect x="87" y="85" width="146" height="90" rx="23" fill="#e8cdb1"/><rect x="125" y="85" width="70" height="90" fill="#f4e9d8"/><path d="M139 120h42m-34 13h26m-21 13h16" stroke="#8d7460" stroke-width="3"/></g>',book:'<g transform="rotate(-12 160 130)"><rect x="92" y="44" width="139" height="196" rx="6" fill="#715744"/><rect x="101" y="45" width="130" height="183" rx="4" fill="#c39b6d"/><rect x="113" y="60" width="104" height="153" rx="4" fill="#e7caa0"/><path d="M128 92h73m-60 12h47m-59 74h73" stroke="#8c6647" stroke-width="4"/><circle cx="165" cy="139" r="20" fill="none" stroke="#8c6647" stroke-width="3"/></g>',notebook:'<g transform="rotate(-8 160 130)"><rect x="88" y="34" width="146" height="208" rx="8" fill="#70887e"/><rect x="100" y="41" width="124" height="193" rx="4" fill="#a5b9aa"/><g stroke="#424b44" stroke-width="4">'+Array.from({length:9},(_,i)=>`<path d="M81 ${56+i*20}h22"/>`).join('')+'</g><rect x="124" y="102" width="78" height="42" rx="5" fill="#f0e7ce"/><path d="M138 118h50m-43 11h36" stroke="#64786d" stroke-width="3"/></g>',pen:'<g transform="rotate(38 160 135)"><rect x="135" y="36" width="22" height="180" rx="9" fill="#455955"/><rect x="135" y="36" width="22" height="53" rx="8" fill="#b79c66"/><path d="m135 212 11 24 11-24" fill="#444"/><rect x="173" y="48" width="22" height="166" rx="9" fill="#b78967"/><path d="m173 211 11 24 11-24" fill="#444"/></g>',plant:'<path d="M160 171V64m0 66-54-57m54 78 58-66" stroke="#51744e" stroke-width="5" fill="none"/><path d="M159 92q-38-35 0-66 37 31 0 66m-37 33q-55-4-61-58 53 1 61 58m71 9q10-57 62-59-4 54-62 59" fill="#759c67"/><path d="M102 157h116l-17 80h-82Z" fill="#b87958"/><rect x="96" y="153" width="128" height="19" rx="6" fill="#d09978"/>',box:'<path d="m160 52 100 51v106l-100 49-100-49V103Z" fill="#c69d75"/><path d="m160 52 100 51-100 49-100-49Z" fill="#e1bc93"/><path d="M160 152v106" stroke="#987554" stroke-width="3"/><path d="m110 77 100 51v27l-20 10v-27L90 87Z" fill="#f3d8a8"/>'};
+// MOSS: Paleta por categoria e geração de ilustrações. A foto do produto substitui o desenho quando disponível.
 const palette={tech:'#e1e7e5',home:'#f0e1cd',fashion:'#e8e2d5',sport:'#e1e8da',beauty:'#f2e2dc',paper:'#e9e3ef'};const artSVG=(kind,bg='#e9e1d5')=>`<svg viewBox="0 0 320 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="270" fill="${bg}"/><circle cx="252" cy="58" r="92" fill="#fff" opacity=".25"/><ellipse cx="160" cy="235" rx="105" ry="13" fill="#3d352a" opacity=".10"/>${art[kind]||art.box}</svg>`;
+// MOSS: Categorias: cada posição do array é referenciada pelo campo cat dos produtos. Preserve a ordem ou atualize os índices.
 const categories=[['Tecnologia','tech','headphone'],['Casa e decoração','home','lamp'],['Moda e acessórios','fashion','bag'],['Esportes','sport','shoe'],['Beleza e cuidados','beauty','serum'],['Papelaria e livros','paper','book']];
+// MOSS: Lojas de exemplo: ID, nome, inicial, cor, avaliação e descrição. IDs devem ser únicos.
 const shops=[{id:'urban',name:'Urban Tech',initial:'U',color:'#d7e5e4',rating:4.9,desc:'Tecnologia para o dia a dia.'},{id:'casa',name:'Casa Nativa',initial:'N',color:'#f0d8b8',rating:4.8,desc:'Objetos para transformar a casa.'},{id:'move',name:'Move & Co.',initial:'M',color:'#d7e3d2',rating:4.7,desc:'Estilo, movimento e bem-estar.'},{id:'essence',name:'Essência Studio',initial:'E',color:'#ead3dc',rating:4.9,desc:'Cuidados e criatividade.'}];
+// MOSS: Modelo de produto: recebe dados do item e define situação ativa e foto inicial vazia.
 const item=(id,title,cat,seller,price,old,stock,kind,rating,desc)=>({id,title,cat,seller,price,old,stock,kind,rating,desc,active:true,photo:''});
+// MOSS: Catálogo inicial: preço atual e antigo em reais, estoque inteiro, loja vinculada e descrição. Alterações nesta lista aparecem após restaurar os dados locais.
 const seedProducts=[
+// MOSS: Produtos da categoria Tecnologia; a função item recebe os campos na ordem definida acima.
 item('p1','Fone de ouvido Bluetooth Studio',0,'urban',179.90,229.90,18,'headphone',4.9,'Fone demonstrativo com arco ajustável e almofadas macias.'),item('p2','Smartphone Neo 128 GB',0,'urban',1299,1499,8,'phone',4.8,'Modelo fictício com tela ampla e armazenamento de 128 GB.'),item('p3','Relógio inteligente Active',0,'urban',249.90,299.90,14,'watch',4.7,'Relógio ilustrativo para acompanhar atividades diárias.'),item('p4','Caixa de som portátil Pulse',0,'urban',149.90,189.90,20,'speaker',4.8,'Caixa compacta de exemplo com conexão Bluetooth.'),
+// MOSS: Produtos de Casa e decoração.
 item('p5','Luminária de mesa Aurora',1,'casa',159.90,199.90,12,'lamp',4.9,'Luminária decorativa de inspiração contemporânea.'),item('p6','Poltrona Oslo em tecido',1,'casa',699.90,799.90,5,'chair',4.8,'Poltrona de exemplo com estrutura em madeira e acabamento suave.'),item('p7','Caneca artesanal Terracota',1,'casa',39.90,49.90,30,'mug',4.9,'Caneca decorativa em tom terracota.'),item('p8','Vaso decorativo Orgânico',1,'casa',89.90,119.90,16,'vase',4.8,'Vaso de design orgânico para espaços aconchegantes.'),
+// MOSS: Produtos de Moda e acessórios.
 item('p9','Tênis urbano Essential',2,'move',219.90,279.90,15,'shoe',4.7,'Tênis casual de exemplo, em tons neutros.'),item('p10','Mochila Everyday',2,'move',129.90,159.90,24,'bag',4.8,'Mochila para o cotidiano com compartimento principal.'),item('p11','Camiseta algodão Natural',2,'move',69.90,89.90,40,'shirt',4.7,'Camiseta básica com modelagem casual.'),item('p12','Óculos de sol Riviera',2,'move',99.90,129.90,17,'glasses',4.8,'Acessório ilustrativo de estilo clássico.'),
+// MOSS: Produtos de Esportes.
 item('p13','Garrafa térmica Flow 750 ml',3,'move',89.90,109.90,25,'bottle',4.8,'Garrafa de exemplo para levar ao treino.'),item('p14','Halter de treino 5 kg',3,'move',119.90,149.90,10,'dumbbell',4.7,'Peso livre demonstrativo para atividades físicas.'),item('p15','Tapete de yoga Balance',3,'move',99.90,139.90,11,'mat',4.8,'Tapete de exemplo para exercícios no solo.'),item('p16','Bicicleta urbana City',3,'move',999.90,1199.90,3,'bike',4.9,'Bicicleta ilustrativa para deslocamentos urbanos.'),
+// MOSS: Produtos de Beleza e cuidados.
 item('p17','Sérum facial Botânica',4,'essence',59.90,79.90,28,'serum',4.8,'Embalagem fictícia de sérum para demonstração.'),item('p18','Creme corporal Calm',4,'essence',49.90,59.90,22,'cream',4.9,'Produto fictício de cuidados pessoais.'),item('p19','Perfume Âmbar 50 ml',4,'essence',139.90,179.90,12,'perfume',4.8,'Fragrância fictícia de exemplo.'),item('p20','Sabonete artesanal Suave',4,'essence',24.90,29.90,36,'soap',4.7,'Sabonete decorativo de exemplo.'),
+// MOSS: Produtos de Papelaria e livros; fechamento do catálogo inicial.
 item('p21','Livro Hábitos Criativos',5,'essence',54.90,69.90,18,'book',4.9,'Livro fictício sobre criatividade e organização.'),item('p22','Caderno de ideias A5',5,'essence',42.90,54.90,35,'notebook',4.8,'Caderno de exemplo para anotações.'),item('p23','Conjunto de canetas Studio',5,'essence',29.90,39.90,26,'pen',4.7,'Conjunto ilustrativo de instrumentos de escrita.'),item('p24','Agenda permanente Verde',5,'essence',64.90,79.90,16,'notebook',4.8,'Agenda fictícia para planejamento pessoal.')];
+// MOSS: Cria estado inicial independente: comissão de 10%, cupom VITRINE10, carrinho, favoritos, pedidos e avaliações.
 const initial=()=>({products:structuredClone(seedProducts),shops:structuredClone(shops),cart:{},favorites:[],orders:[],reviews:{},commission:10,coupons:[{code:'VITRINE10',percent:10,active:true}],coupon:'',seller:'urban'});
+// MOSS: Recupera os dados do localStorage e valida a estrutura básica. A chave KEY identifica exclusivamente esta demonstração. Se o navegador bloquear o armazenamento, funciona em memória.
 const KEY='moss-vitrine-pro-v1';let state=initial(),storageOK=true;try{const saved=localStorage.getItem(KEY);if(saved){const s=JSON.parse(saved);if(Array.isArray(s.products)&&Array.isArray(s.shops)&&Array.isArray(s.orders)&&s.cart&&Array.isArray(s.favorites)&&Array.isArray(s.coupons))state={...state,...s}}localStorage.setItem(KEY,JSON.stringify(state))}catch{storageOK=false}let role='buyer',view='home',dashView='overview',query='',category=-1,shopFilter='',sort='featured',maxPrice='',inStock=false,onlyDeals=false,filterOpen=false,toastTimer,returnView='home';
+// MOSS: Mensagens de retorno e commit: clona os dados antes de alterá-los, tenta persistir no navegador e só confirma a mudança após salvar. Se falhar, confira a cota de armazenamento.
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3400)}function commit(fn){const next=structuredClone(state);fn(next);if(storageOK){try{localStorage.setItem(KEY,JSON.stringify(next))}catch{toast('Não foi possível salvar. Reduza o tamanho das imagens ou libere espaço.');return false}}state=next;return true}const product=id=>state.products.find(p=>p.id===id),shop=id=>state.shops.find(s=>s.id===id),nameShop=id=>shop(id)?.name||'Loja',photo=p=>p.photo&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo)?`<img src="${esc(p.photo)}" alt="${esc(p.title)}">`:artSVG(p.kind,palette[categories[p.cat]?.[1]]||'#e9e1d5');const pct=p=>p.old>p.price?Math.round((1-p.price/p.old)*100):0;
+// MOSS: Calcula avaliação média com base no valor inicial e nas avaliações feitas localmente.
 function rating(p){const r=state.reviews[p.id]||[];const n=(p.rating>0?10:0)+r.length;return n?((p.rating*10+r.reduce((s,x)=>s+x.score,0))/n).toFixed(1).replace('.',','):'0,0'}
+// MOSS: Abre ou fecha o diálogo nativo. O título é texto e o conteúdo vem dos componentes HTML do próprio sistema.
 function dialog(title,html){$('dialog-title').textContent=title;$('dialog-body').innerHTML=html;if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0}function close(){if($('dialog').open)$('dialog').close()}
+// MOSS: Troca de ambiente, limpeza de filtros e navegação. Perfis são simulações, não permissões de segurança reais.
 function setRole(r){if(!['buyer','seller','admin'].includes(r))return;role=r;view='home';dashView='overview';resetFilters();close();render();window.scrollTo(0,0)}function resetFilters(){query='';category=-1;shopFilter='';sort='featured';maxPrice='';inStock=false;onlyDeals=false;filterOpen=false}function go(v,scroll=true){if(role!=='buyer'){role='buyer';$('role').value='buyer'}view=v;close();render();if(scroll)window.scrollTo(0,0)}function browse(){view='catalog';render();requestAnimationFrame(()=>$('catalog-start')?.scrollIntoView({block:'start',behavior:'smooth'}))}
+// MOSS: Atualiza cabeçalho, menu e contadores segundo o perfil e o estado do carrinho.
 function nav(){const b=role==='buyer';$('role').value=role;$('search-form').style.display=b?'':'none';$('search').value=query;$('cart-head').innerHTML=ico('cart')+`<span class="labeltxt">Carrinho</span><span class="count">${Object.values(state.cart).reduce((s,n)=>s+Number(n),0)}</span>`;$('fav-head').innerHTML=ico('heart');$('cart-head').style.display=b?'':'none';$('fav-head').style.display=b?'':'none';$('nav').innerHTML=b?`<button data-act="home" class="${view==='home'?'active':''}">Início</button><button data-act="catalog">${ico('grid')} Todos os produtos</button>${categories.map((c,i)=>`<button data-act="category" data-id="${i}" class="${view==='catalog'&&category===i?'active':''}">${c[0]}</button>`).join('')}<button data-act="orders" class="push">${ico('box')} Meus pedidos</button>`:'';$('nav').style.display=b?'':'none';$('mobile-nav').innerHTML=b?`<button data-act="home">${ico('home')}Início</button><button data-act="catalog">${ico('grid')}Produtos</button><button data-act="favorites">${ico('heart')}Favoritos</button><button data-act="orders">${ico('box')}Pedidos</button><button data-act="cart">${ico('cart')}Carrinho</button>`:`<button data-act="dash" data-id="overview">${ico('chart')}Resumo</button><button data-act="dash" data-id="products">${ico('grid')}Produtos</button><button data-act="dash" data-id="orders">${ico('box')}Pedidos</button><button data-act="home">${ico('store')}Loja</button>`}
+// MOSS: Monta o banner inicial. Alterações de texto ou arte da página de entrada ficam aqui.
 function hero(){return `<section class="hero"><div class="hero-copy"><div class="eyebrow">${ico('store')} O comércio local em um só lugar</div><h1>Encontre o seu<br><em>próximo favorito.</em></h1><p>Descubra produtos de lojas independentes, compare opções e compre em uma única experiência.</p><div class="hero-actions"><button class="primary" data-act="catalog">Explorar produtos ${ico('arrow')}</button><button class="secondary" data-act="seller-role">Quero vender</button></div></div><div class="hero-art"><svg viewBox="0 0 520 350" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração de produtos do marketplace" role="img"><ellipse cx="275" cy="311" rx="210" ry="22" fill="#171411" opacity=".5"/><rect x="70" y="235" width="380" height="58" rx="25" fill="#c88f57"/><ellipse cx="260" cy="235" rx="190" ry="29" fill="#f0c28b"/><g transform="translate(10 22) scale(.74)">${art.headphone}</g><g transform="translate(195 8) scale(.88)">${art.bag}</g><g transform="translate(100 127) scale(.59)">${art.mug}</g><g transform="translate(318 145) scale(.53)">${art.serum}</g><circle cx="433" cy="61" r="27" fill="#f8c08e"/><path d="M433 42v38m-19-19h38m-32-13 26 26m0-26-26 26" stroke="#282621" stroke-width="2"/></svg><span class="hero-tag">${state.shops.length} lojas · ${categories.length} categorias</span></div></section>`}
+// MOSS: Monta os atalhos de categorias a partir do array categories.
 function categoryBand(){return `<div class="section-head"><div><div class="eyebrow muted">Descubra por categoria</div><h2>O que combina com você?</h2></div><button class="quiet" data-act="catalog">Ver tudo ${ico('arrow')}</button></div><div class="categories">${categories.map((c,i)=>`<button class="cat" data-act="category" data-id="${i}"><span class="cat-art" style="background:${palette[c[1]]}">${artSVG(c[2],palette[c[1]])}</span>${c[0]}<small>${state.products.filter(p=>p.cat===i&&p.active).length} produtos</small></button>`).join('')}</div>`}
+// MOSS: Monta a vitrine de lojas com os estabelecimentos cadastrados no estado.
 function shopsBand(){return `<div class="section-head"><div><div class="eyebrow muted">Apoie pequenos negócios</div><h2>Conheça nossas lojas</h2></div></div><div class="shop-band">${state.shops.map(s=>`<button class="shop-tile" data-act="shop" data-id="${esc(s.id)}"><span class="shop-logo" style="background:${esc(s.color)}">${esc(s.initial)}</span><span><strong>${esc(s.name)}</strong><span class="stars">★ ${s.rating.toFixed(1).replace('.',',')}</span> <span class="small muted">· ${state.products.filter(p=>p.seller===s.id&&p.active).length} itens</span></span></button>`).join('')}</div>`}
+// MOSS: Monta o painel de filtros: categoria, loja, preço, estoque e ofertas.
 function filters(){return `<aside class="panel filters ${filterOpen?'open':''}" aria-label="Filtros"><div class="filter-title"><h3>Filtrar</h3><button class="quiet" data-act="clear">Limpar</button></div><div class="field"><label for="cat-filter">Categoria</label><select id="cat-filter"><option value="-1">Todas</option>${categories.map((c,i)=>`<option value="${i}" ${category===i?'selected':''}>${c[0]}</option>`).join('')}</select></div><div class="field"><label for="shop-filter">Loja</label><select id="shop-filter"><option value="">Todas as lojas</option>${state.shops.map(s=>`<option value="${s.id}" ${shopFilter===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label for="max-price">Preço máximo (R$)</label><input id="max-price" type="number" min="0" step="0.01" value="${esc(maxPrice)}" placeholder="Sem limite"></div><label class="inline-check"><input type="checkbox" id="in-stock" ${inStock?'checked':''}> Em estoque</label><label class="inline-check" style="margin:10px 0"><input type="checkbox" id="only-deals" ${onlyDeals?'checked':''}> Apenas ofertas</label><button class="primary full" data-act="apply-filters">Aplicar filtros</button><p class="small muted" style="margin-top:14px">Frete e valores simulados. Nenhuma transação real.</p></aside>`}
+// MOSS: Monta um cartão de produto. Use esc() ao exibir dados editáveis pelo usuário.
 function productCard(p){return `<article class="card product"><button class="product-image" data-act="detail" data-id="${esc(p.id)}" aria-label="Ver ${esc(p.title)}" style="background:${palette[categories[p.cat]?.[1]]||'#e9e1d5'}">${photo(p)}${pct(p)?`<span class="product-badge">−${pct(p)}%</span>`:''}</button><button class="fav ${state.favorites.includes(p.id)?'on':''}" data-act="fav" data-id="${esc(p.id)}" aria-label="${state.favorites.includes(p.id)?'Remover dos':'Adicionar aos'} favoritos" aria-pressed="${state.favorites.includes(p.id)}">${ico('heart')}</button><div class="product-body"><div class="sellerline">${esc(nameShop(p.seller))} · <span class="stars">★ ${rating(p)}</span></div><button class="product-title" data-act="detail" data-id="${esc(p.id)}">${esc(p.title)}</button><span class="old">${pct(p)?money(p.old):'&nbsp;'}</span><span class="price">${money(p.price)}</span><span class="stock">${p.stock?'Em estoque':'Esgotado'}</span><button class="primary" data-act="add" data-id="${esc(p.id)}" ${!p.stock?'disabled':''}>${ico('cart')} Adicionar</button></div></article>`}
+// MOSS: Filtra produtos ativos e aplica pesquisa normalizada, categoria, loja, preço, favoritos e ordenação.
 function filtered(){let list=state.products.filter(p=>p.active&&(view!=='favorites'||state.favorites.includes(p.id))&&(category===-1||p.cat===category)&&(!shopFilter||p.seller===shopFilter)&&(!query||norm([p.title,p.desc,nameShop(p.seller),categories[p.cat]?.[0]].join(' ')).includes(norm(query)))&&(maxPrice===''||p.price<=Number(maxPrice))&&(!inStock||p.stock>0)&&(!onlyDeals||pct(p)>0));if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);if(sort==='rating')list.sort((a,b)=>Number(rating(b).replace(',','.'))-Number(rating(a).replace(',','.')));if(sort==='name')list.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'));return list}
+// MOSS: Monta o catálogo e trata a ausência de resultados. A lista vem de filtered().
 function catalog(){const list=filtered();return `<div id="catalog-start" class="section-head" style="scroll-margin-top:155px"><div><div class="eyebrow muted">${view==='favorites'?'Sua seleção':'Seleção do marketplace'}</div><h2>${view==='favorites'?'Meus favoritos':shopFilter?esc(nameShop(shopFilter)):category>=0?categories[category][0]:'Produtos para descobrir'}</h2><p class="muted">${query?`Busca por “${esc(query)}”`:'Escolha entre diferentes lojas em um só carrinho.'}</p></div><button class="secondary filters-toggle" data-act="toggle-filters">${ico('filter')} Filtros</button></div><section class="catalog">${filters()}<div><div class="catalog-top"><span class="muted" id="result-count">${list.length} produto(s)</span><select class="control" id="sort" aria-label="Ordenar produtos">${[['featured','Relevância'],['low','Menor preço'],['high','Maior preço'],['rating','Melhor avaliação'],['name','Nome A–Z']].map(([v,t])=>`<option value="${v}" ${sort===v?'selected':''}>${t}</option>`).join('')}</select></div><div class="products" id="products">${list.length?list.map(productCard).join(''):'<div class="empty">Nenhum produto encontrado. Experimente outros filtros.</div>'}</div></div></section>`}
+// MOSS: Renderização central: desenha o painel administrativo, pedidos ou vitrine, conforme o perfil selecionado.
 function render(){nav();if(role!=='buyer'){$('main').innerHTML=dashboard();return}if(view==='orders'){$('main').innerHTML=buyerOrders();return}const home=view==='home';$('main').innerHTML=(home?hero()+`<div class="benefits">${[['store','Várias lojas','Um só marketplace'],['truck','Frete por vendedor','Cálculo simulado'],['tag','Ofertas selecionadas','Cupons de demonstração'],['shield','Compra de teste','Nenhuma cobrança real']].map(([i,t,s])=>`<div class="benefit">${ico(i)}<div><strong>${t}</strong><span class="small muted">${s}</span></div></div>`).join('')}</div>`+categoryBand()+shopsBand():'')+catalog()}
+// MOSS: Abre os detalhes do produto, foto, preço, estoque e avaliações. Ignora produto inexistente ou inativo.
 function detail(id){const p=product(id);if(!p||!p.active)return;dialog(p.title,`<div class="detail-grid"><div class="detail-photo" style="background:${palette[categories[p.cat]?.[1]]||'#e9e1d5'}">${photo(p)}</div><div class="stack"><span class="badge">${esc(categories[p.cat]?.[0])}</span><button class="quiet" data-act="shop" data-id="${esc(p.seller)}" style="justify-content:flex-start;padding:0">${ico('store')} ${esc(nameShop(p.seller))}</button><div class="stars">★ ${rating(p)} · avaliação ilustrativa e local</div><p>${esc(p.desc)}</p><div><span class="old">${pct(p)?money(p.old):''}</span><div class="total">${money(p.price)}</div></div><p class="stock">${p.stock} unidade(s) disponível(is)</p><button class="primary full" data-act="add" data-id="${esc(id)}" ${!p.stock?'disabled':''}>${ico('cart')} Adicionar ao carrinho</button><button class="secondary full" data-act="fav" data-id="${esc(id)}">${ico('heart')} ${state.favorites.includes(id)?'Remover dos favoritos':'Salvar nos favoritos'}</button><p class="small muted">Produto fictício. Ilustração vetorial ou imagem cadastrada localmente.</p></div></div><div class="divider"></div><h3>Avaliações</h3><p class="small muted">Nota inicial ilustrativa; avaliações feitas aqui ficam neste navegador.</p>${(state.reviews[id]||[]).map(r=>`<div class="review"><span class="stars">${'★'.repeat(r.score)}</span> <strong>Comprador demo</strong><p>${esc(r.text)}</p></div>`).join('')}<form id="review-form" data-id="${esc(id)}" style="margin-top:14px"><div class="two"><div class="field"><label for="review-score">Sua nota</label><select id="review-score" name="score">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} estrela(s)</option>`).join('')}</select></div><div class="field"><label for="review-text">Comentário</label><input id="review-text" name="text" maxlength="200" required placeholder="Escreva uma avaliação de teste"></div></div><button class="secondary" type="submit">Registrar avaliação local</button></form>`)}
 // Carrinho multi-loja: valores em centavos, frete fictício por loja e cupom global.
+// MOSS: Obtém os itens do carrinho e calcula subtotal, frete simulado por loja e desconto em centavos para evitar imprecisão monetária.
 function cartLines(){return Object.entries(state.cart).map(([id,qty])=>({p:product(id),qty:Number(qty)})).filter(x=>x.p&&x.qty>0)}function totals(lines=cartLines()){const subtotal=lines.reduce((s,x)=>s+cents(x.p.price)*x.qty,0),sellerIds=[...new Set(lines.map(x=>x.p.seller))],shipping=sellerIds.length*1290,coupon=state.coupons.find(c=>c.code===state.coupon&&c.active),discount=coupon?Math.round(subtotal*coupon.percent/100):0;return {subtotal,shipping,discount,total:subtotal-discount+shipping,sellerIds,coupon}}
+// MOSS: Altera quantidades respeitando disponibilidade e estoque. Remove o item quando a quantidade chega a zero.
 function add(id,delta=1){const p=product(id);if(!p||!p.active||p.stock<1){toast('Produto indisponível.');return}const qty=(state.cart[id]||0)+delta;if(qty>p.stock){toast('Quantidade maior que o estoque disponível.');return}if(commit(s=>{if(qty<=0)delete s.cart[id];else s.cart[id]=qty})){nav();if($('dialog').open&&$('dialog-title').textContent==='Seu carrinho')showCart();else toast(delta>0?'Produto adicionado ao carrinho.':'Quantidade atualizada.')}}
+// MOSS: Monta o resumo financeiro do carrinho; converte centavos para reais apenas na apresentação.
 function summary(t){return `<div class="stack"><div class="between"><span>Subtotal</span><strong>${money(t.subtotal/100)}</strong></div><div class="between"><span>Frete simulado (${t.sellerIds.length} loja(s))</span><strong>${money(t.shipping/100)}</strong></div><div class="between"><span>Desconto ${t.coupon?`(${esc(t.coupon.code)})`:''}</span><strong style="color:var(--green)">− ${money(t.discount/100)}</strong></div><div class="divider" style="margin:2px 0"></div><div class="between"><strong>Total</strong><span class="total">${money(t.total/100)}</span></div></div>`}
+// MOSS: Abre o carrinho dividido por loja, controles de quantidade, cupom e botão de finalizar.
 function showCart(){const lines=cartLines(),t=totals(lines);dialog('Seu carrinho',lines.length?`${t.sellerIds.map(id=>`<section style="margin-bottom:15px"><h3>${ico('store')} ${esc(nameShop(id))}</h3>${lines.filter(x=>x.p.seller===id).map(({p,qty})=>`<div class="cart-row"><div class="thumb">${photo(p)}</div><div><strong>${esc(p.title)}</strong><p class="small muted">${money(p.price)} / unidade</p><button class="quiet" data-act="remove" data-id="${esc(p.id)}" style="padding:2px 0;font-size:.72rem">Remover</button></div><div style="text-align:right"><div class="price">${money(p.price*qty)}</div><div class="qty" style="margin-top:6px"><button data-act="minus" data-id="${esc(p.id)}" aria-label="Diminuir quantidade">−</button><span>${qty}</span><button data-act="plus" data-id="${esc(p.id)}" aria-label="Aumentar quantidade">+</button></div></div></div>`).join('')}</section>`).join('')}<form id="coupon-form"><div class="row"><div class="field" style="flex:1;margin:0"><label for="coupon">Cupom de desconto</label><input name="code" id="coupon" value="${esc(state.coupon)}" placeholder="Experimente VITRINE10" maxlength="24"></div><button class="secondary" type="submit" style="align-self:flex-end">Aplicar</button></div></form><div class="divider"></div>${summary(t)}<p class="notice" style="margin:15px 0">Frete fixo de R$ 12,90 por loja, apenas para simulação.</p><button class="primary full" data-act="checkout">Continuar para checkout ${ico('arrow')}</button>`:'<div class="empty">Seu carrinho está vazio.<br><button class="primary" data-act="catalog" style="margin-top:15px">Explorar produtos</button></div>')}
+// MOSS: Valida disponibilidade antes de abrir o formulário de checkout demonstrativo; nenhum dado é transmitido.
 function checkout(){const lines=cartLines();if(!lines.length)return showCart();if(lines.some(x=>!x.p.active||x.qty>x.p.stock)){toast('Revise os itens indisponíveis ou sem estoque.');return showCart()}dialog('Finalizar compra de teste',`<p class="notice">Ambiente de simulação. Não informe CPF, cartão, endereço ou outros dados reais. Nenhuma cobrança, envio ou pedido externo será feito.</p><form id="checkout-form" style="margin-top:16px"><div class="two"><div class="field"><label for="buyer-name">Nome fictício</label><input id="buyer-name" name="name" value="Cliente Demo" maxlength="70" required></div><div class="field"><label for="pay">Forma de pagamento simulada</label><select id="pay" name="pay"><option>Pix simulado</option><option>Cartão simulado</option></select></div></div><div class="field"><label for="delivery">Entrega demonstrativa</label><select id="delivery" name="delivery"><option>Entrega padrão de teste</option></select></div>${summary(totals(lines))}<button class="primary full" type="submit" style="margin-top:16px">Confirmar pedido simulado</button></form>`)}
+// MOSS: Finaliza compra de teste: valida estoque novamente, distribui desconto entre lojas, calcula comissão e repasse, registra pedidos e reduz estoque. Não processa dinheiro real.
 function placeOrder(form){const lines=cartLines(),t=totals(lines);if(!lines.length||lines.some(x=>!x.p.active||x.qty>x.p.stock))return toast('Estoque alterado. Revise seu carrinho.');const d=new FormData(form),name=String(d.get('name')).trim();if(!name)return toast('Informe um nome fictício.');const order={id:'VP-'+uid().slice(0,8).toUpperCase(),date:today(),name,pay:String(d.get('pay')),total:t.total,subtotal:t.subtotal,discount:t.discount,shipping:t.shipping,commission:state.commission,groups:[]};let remaining=t.discount;const grossAll=t.subtotal; t.sellerIds.forEach((id,index)=>{const items=lines.filter(x=>x.p.seller===id).map(({p,qty})=>({id:p.id,title:p.title,qty,unit:cents(p.price)}));const gross=items.reduce((s,x)=>s+x.unit*x.qty,0),discount=index===t.sellerIds.length-1?remaining:Math.min(remaining,Math.round(t.discount*gross/grossAll));remaining-=discount;const net=gross-discount,fee=Math.round(net*state.commission/100);order.groups.push({seller:id,items,gross,discount,shipping:1290,fee,net:net-fee,status:'Recebido'})});if(commit(s=>{lines.forEach(({p,qty})=>s.products.find(x=>x.id===p.id).stock-=qty);s.orders.unshift(order);s.cart={};s.coupon=''})){render();dialog('Pedido de teste registrado',`<div style="text-align:center;padding:20px 0"><span class="badge green">${ico('check')} Simulação concluída</span><h2 style="margin:16px 0">${esc(order.id)}</h2><p>O pedido aparece nos painéis dos respectivos lojistas. O estoque foi atualizado localmente.</p><div class="total" style="margin:14px 0">${money(order.total/100)}</div><p class="notice">Nenhum pagamento foi realizado.</p><button class="primary" data-act="orders" style="margin-top:16px">Acompanhar pedido</button></div>`)}}
+// MOSS: Exibe histórico de pedidos e respectivas etapas de entrega para cada vendedor.
 function buyerOrders(){return `<div class="section-head"><div><div class="eyebrow muted">Minha conta de demonstração</div><h2>Meus pedidos</h2><p class="muted">Acompanhe as entregas por loja.</p></div><button class="secondary" data-act="home">Continuar comprando</button></div>${state.orders.length?`<div class="stack">${state.orders.map(o=>`<article class="panel dash-section"><div class="between"><div><h3>${esc(o.id)}</h3><p class="small muted">${esc(o.date)} · ${esc(o.pay)}</p></div><strong>${money(o.total/100)}</strong></div>${o.groups.map(g=>`<div class="divider"></div><div class="between"><strong>${esc(nameShop(g.seller))}</strong><span class="badge ${g.status==='Entregue'?'green':''}">${esc(g.status)}</span></div>${g.items.map(i=>`<p class="small muted">${i.qty} × ${esc(i.title)} · ${money(i.unit*i.qty/100)}</p>`).join('')}`).join('')}</article>`).join('')}</div>`:'<div class="empty">Nenhum pedido de teste registrado ainda.</div>'}`}
 // Gestão do vendedor e do marketplace: cada pedido possui parcelas independentes por loja.
+// MOSS: Estados de pedido e funções de escopo: o lojista vê sua loja; o administrador vê todas. São restrições de interface, não autorização no servidor.
 const statuses=['Recebido','Em separação','Enviado','Entregue'];const sellerId=()=>state.shops.some(s=>s.id===state.seller)?state.seller:state.shops[0]?.id;const scopedProducts=()=>state.products.filter(p=>role==='admin'||p.seller===sellerId());const scopedGroups=()=>state.orders.flatMap(o=>o.groups.filter(g=>role==='admin'||g.seller===sellerId()).map(g=>({o,g})));const kpi=(label,v,sub)=>`<div class="panel kpi"><span class="small muted">${label}</span><div class="value">${v}</div><span class="small muted">${sub}</span></div>`;
+// MOSS: Calcula vendas líquidas de descontos, comissões e repasses a partir dos grupos de pedidos selecionados.
 function metrics(){const groups=scopedGroups(),ps=scopedProducts();return {groups,ps,gross:groups.reduce((s,{g})=>s+g.gross-g.discount,0),fees:groups.reduce((s,{g})=>s+g.fee,0),net:groups.reduce((s,{g})=>s+g.net,0)}}
+// MOSS: Monta a navegação e a estrutura do painel de vendedor ou administrador.
 function dashboard(){const admin=role==='admin',m=metrics(),tabs=[['overview','chart','Visão geral'],['products','grid','Produtos'],['orders','box','Pedidos'],...(admin?[['shops','store','Lojas'],['settings','settings','Comissões e cupons']]:[]),['reports','download','Relatórios']];return `<div class="dash"><aside class="dash-side"><div class="eyebrow">${admin?'Gestão do marketplace':'Central do lojista'}</div>${tabs.map(([v,i,t])=>`<button data-act="dash" data-id="${v}" class="${dashView===v?'active':''}">${ico(i)} ${t}</button>`).join('')}<button class="secondary" data-act="home">${ico('store')} Voltar à vitrine</button></aside><div class="stack"><div class="dash-hero"><div><div class="eyebrow" style="color:#f8c08e">Vitrine Pro · ${admin?'Administrador':'Lojista'}</div><h1>${admin?'Seu marketplace.':'Sua loja, seus resultados.'}</h1><p>${admin?'Acompanhe lojas, vendas e comissões.':'Organize produtos, estoques e entregas de teste.'}</p></div>${!admin?`<select id="seller-select" class="control shop-select" aria-label="Selecionar loja demonstrativa">${state.shops.map(s=>`<option value="${esc(s.id)}" ${sellerId()===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`:''}</div><p class="notice">Perfis de demonstração, sem login ou permissões reais. Todas as operações ficam neste navegador.</p>${dashView==='overview'?overview(m):dashView==='products'?inventory(m.ps):dashView==='orders'?manageOrders(m.groups):dashView==='shops'&&admin?manageShops():dashView==='settings'&&admin?settings():reports(m)}</div></div>`}
+// MOSS: Monta os indicadores e a visão geral gerencial com dados calculados.
 function overview(m){const admin=role==='admin';return `<div class="four">${kpi('Vendas de produtos',money(m.gross/100),'Após descontos, sem frete')}${kpi(admin?'Comissões':'Repasse estimado',money((admin?m.fees:m.net)/100),admin?'Comissão registrada no pedido':'Após comissão, sem frete')}${kpi('Pedidos por loja',m.groups.length,'Registros demonstrativos')}${kpi('Produtos ativos',m.ps.filter(p=>p.active).length,`${m.ps.filter(p=>p.stock<=3&&p.active).length} com estoque baixo`)}</div><div class="two"><section class="panel dash-section"><h3>Vendas por loja</h3><p class="muted small" style="margin:7px 0 18px">Valores dos pedidos de teste</p>${state.shops.filter(s=>admin||s.id===sellerId()).map(s=>{const v=m.groups.filter(x=>x.g.seller===s.id).reduce((a,x)=>a+x.g.gross-x.g.discount,0);return `<div style="margin-bottom:16px"><div class="between small"><strong>${esc(s.name)}</strong><span>${money(v/100)}</span></div><div class="bar" style="margin-top:8px"><div style="width:${m.gross?100*v/m.gross:0}%"></div></div></div>`}).join('')}</section><section class="panel dash-section"><h3>Estoque em atenção</h3><p class="small muted" style="margin:7px 0 15px">Produtos com até três unidades</p>${m.ps.filter(p=>p.active&&p.stock<=3).map(p=>`<div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="small">${esc(p.title)}</span><span class="badge">${p.stock} un.</span></div>`).join('')||'<p class="muted">Nenhum produto em alerta.</p>'}<button class="secondary" data-act="dash" data-id="products" style="margin-top:15px">Gerenciar estoque</button></section></div>${manageOrders(m.groups.slice(0,4),true)}`}
+// MOSS: Monta tabela de produtos, estoque, preços e controles de edição ou ativação.
 function inventory(ps){return `<section class="panel dash-section"><div class="between"><div><h2>Catálogo de produtos</h2><p class="small muted">${ps.length} produtos cadastrados</p></div><button class="primary" data-act="new-product">+ Novo produto</button></div><div class="divider"></div><div class="table-scroll"><table><thead><tr><th>Produto</th><th>Loja</th><th>Preço</th><th>Estoque</th><th>Situação</th><th>Ações</th></tr></thead><tbody>${ps.map(p=>`<tr><td><div class="row"><div class="thumb" style="width:43px;height:43px">${photo(p)}</div><strong>${esc(p.title)}</strong></div></td><td>${esc(nameShop(p.seller))}</td><td>${money(p.price)}</td><td>${p.stock} un.</td><td><span class="badge ${p.active?'green':''}">${p.active?'Ativo':'Pausado'}</span></td><td><button class="secondary" data-act="edit-product" data-id="${esc(p.id)}">Editar</button> <button class="secondary" data-act="pause-product" data-id="${esc(p.id)}">${p.active?'Pausar':'Ativar'}</button> <button class="danger" data-act="delete-product" data-id="${esc(p.id)}">Excluir</button></td></tr>`).join('')}</tbody></table></div></section>`}
+// MOSS: Lista pedidos por vendedor e permite alterar etapas conforme o perfil demonstrativo.
 function manageOrders(groups,preview=false){return `<section class="panel dash-section"><div class="between"><div><h2>${preview?'Pedidos recentes':'Gerenciamento de pedidos'}</h2><p class="small muted">Cada loja atualiza sua própria etapa de entrega.</p></div>${preview?'<button class="quiet" data-act="dash" data-id="orders">Ver todos →</button>':''}</div><div class="divider"></div>${groups.length?`<div class="stack">${groups.map(({o,g})=>`<article style="border:1px solid var(--line);border-radius:12px;padding:14px"><div class="between"><div><strong>${esc(o.id)} · ${esc(nameShop(g.seller))}</strong><p class="small muted">${esc(o.date)} · ${esc(o.name)} · ${esc(o.pay)}</p></div><span class="badge ${g.status==='Entregue'?'green':''}">${esc(g.status)}</span></div>${g.items.map(i=>`<div class="between small" style="margin-top:9px"><span>${i.qty} × ${esc(i.title)}</span><strong>${money(i.qty*i.unit/100)}</strong></div>`).join('')}<div class="divider"></div><div class="between small"><span>Produtos após desconto: <strong>${money((g.gross-g.discount)/100)}</strong></span><span>Comissão: <strong>${money(g.fee/100)}</strong></span><span>Repasse estimado: <strong>${money(g.net/100)}</strong></span></div><div class="row" style="margin-top:12px"><label class="small" for="status-${esc(o.id)}-${esc(g.seller)}">Etapa:</label><select class="control" style="width:auto" id="status-${esc(o.id)}-${esc(g.seller)}" data-order="${esc(o.id)}" data-seller="${esc(g.seller)}">${statuses.map(s=>`<option ${s===g.status?'selected':''}>${s}</option>`).join('')}</select></div></article>`).join('')}</div>`:'<div class="empty">Nenhum pedido ainda. Faça uma compra de teste na vitrine para acompanhar aqui.</div>'}</section>`}
+// MOSS: Exibe lojas cadastradas e opções de administração.
 function manageShops(){return `<section class="panel dash-section"><div class="between"><div><h2>Lojas cadastradas</h2><p class="small muted">Cadastre novos vendedores demonstrativos.</p></div><button class="primary" data-act="new-shop">+ Nova loja</button></div><div class="divider"></div><div class="two">${state.shops.map(s=>`<article class="panel" style="padding:15px"><div class="row"><span class="shop-logo" style="background:${esc(s.color)}">${esc(s.initial)}</span><div><h3>${esc(s.name)}</h3><p class="small muted">${esc(s.desc)}</p></div></div><div class="divider"></div><div class="between small"><span>${state.products.filter(p=>p.seller===s.id).length} produtos</span><button class="secondary" data-act="edit-shop" data-id="${esc(s.id)}">Editar loja</button></div></article>`).join('')}</div></section>`}
+// MOSS: Formulários para comissão e cupons. A comissão atual vale para compras futuras, sem reescrever pedidos anteriores.
 function settings(){return `<section class="panel dash-section"><h2>Comissão do marketplace</h2><p class="muted small">Aplicada sobre o valor dos produtos após descontos. Mudanças valem apenas para pedidos futuros.</p><form id="commission-form" class="row" style="margin-top:15px"><div class="field" style="flex:1;margin:0"><label for="commission">Comissão (%)</label><input id="commission" name="commission" type="number" min="0" max="100" step="0.1" value="${state.commission}" required></div><button type="submit" class="primary" style="align-self:flex-end">Salvar comissão</button></form></section><section class="panel dash-section"><div class="between"><h2>Cupons de desconto</h2><button class="primary" data-act="new-coupon">+ Novo cupom</button></div><div class="divider"></div>${state.coupons.map(c=>`<div class="between" style="padding:12px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(c.code)}</strong><p class="small muted">${c.percent}% de desconto · ${c.active?'Ativo':'Inativo'}</p></div><button class="secondary" data-act="toggle-coupon" data-id="${esc(c.code)}">${c.active?'Desativar':'Ativar'}</button></div>`).join('')}</section>`}
+// MOSS: Central de exportação de relatórios e ações administrativas.
 function reports(m){return `<section class="panel dash-section"><h2>Relatórios e exportação</h2><p class="muted" style="margin:10px 0 18px">Exporte os registros demonstrativos de vendas e estoque. Os relatórios refletem apenas o ambiente selecionado.</p><div class="row"><button class="primary" data-act="export-orders">${ico('download')} Vendas CSV</button><button class="secondary" data-act="export-products">${ico('download')} Estoque CSV</button>${role==='admin'?'<button class="secondary" data-act="backup">Exportar dados JSON</button>':''}</div><div class="divider"></div><p class="notice">Não inclua dados pessoais reais. O arquivo é gerado no navegador, sem envio para servidor.</p>${role==='admin'?'<button class="danger" data-act="reset" style="margin-top:18px">Restaurar demonstração inicial</button>':''}</section>`}
+// MOSS: Verifica se o perfil atual pode editar o produto e controla a leitura de fotos. Autorização real requer backend.
 function canEdit(p){return p&&(role==='admin'||role==='seller'&&p.seller===sellerId())}let uploaded='',uploading=false;
+// MOSS: Formulário de cadastro e edição de produto: campos, limites de preço e estoque e prévia da foto.
 function productForm(id=''){const p=id?product(id):null;if(role==='buyer'||p&&!canEdit(p))return;uploaded=p?.photo||'';uploading=false;dialog(p?'Editar produto':'Cadastrar produto',`<form id="product-form" data-id="${esc(id)}"><div class="two"><div class="field"><label for="p-title">Nome do produto</label><input id="p-title" name="title" required maxlength="80" value="${esc(p?.title||'')}"></div><div class="field"><label for="p-cat">Categoria</label><select id="p-cat" name="cat">${categories.map((c,i)=>`<option value="${i}" ${p?.cat===i?'selected':''}>${c[0]}</option>`).join('')}</select></div><div class="field"><label for="p-price">Preço (R$)</label><input id="p-price" name="price" type="number" min="0.01" max="1000000" step="0.01" required value="${p?.price||''}"></div><div class="field"><label for="p-old">Preço anterior (opcional)</label><input id="p-old" name="old" type="number" min="0" max="1000000" step="0.01" value="${p?.old||''}"></div><div class="field"><label for="p-stock">Quantidade em estoque</label><input id="p-stock" name="stock" type="number" min="0" max="999999" step="1" required value="${p?.stock??0}"></div>${role==='admin'&&!p?`<div class="field"><label for="p-seller">Loja</label><select id="p-seller" name="seller">${state.shops.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select></div>`:`<div class="field"><span class="label">Loja</span><p>${esc(nameShop(p?.seller||sellerId()))}</p></div>`}</div><div class="field"><label for="p-desc">Descrição</label><textarea id="p-desc" name="desc" required maxlength="1000">${esc(p?.desc||'')}</textarea></div><div class="field"><label for="p-photo">Imagem local opcional (até 500 KB)</label><input id="p-photo" type="file" accept="image/png,image/jpeg,image/webp"><small id="photo-status">${uploaded?'Imagem cadastrada.':'Uma ilustração será usada se nenhuma imagem for enviada.'}</small></div><div class="row" style="margin-bottom:14px"><div class="thumb" id="photo-preview">${uploaded?`<img src="${esc(uploaded)}" alt="Prévia">`:''}</div><button type="button" class="secondary" data-act="remove-photo">Remover imagem</button></div><button class="primary full" id="save-product" type="submit">Salvar produto</button></form>`)}
+// MOSS: Formulário de cadastro ou edição de loja disponível apenas no perfil administrativo simulado.
 function shopForm(id=''){if(role!=='admin')return;const s=shop(id);dialog(s?'Editar loja':'Cadastrar loja',`<form id="shop-form" data-id="${esc(id)}"><div class="field"><label for="s-name">Nome da loja</label><input id="s-name" name="name" maxlength="35" required value="${esc(s?.name||'')}"></div><div class="field"><label for="s-desc">Descrição</label><textarea id="s-desc" name="desc" maxlength="180" required>${esc(s?.desc||'')}</textarea></div><button class="primary full" type="submit">Salvar loja</button></form>`)}
+// MOSS: Cria arquivo local para download e serializa linhas de CSV. Revoga o endereço temporário após o uso.
 function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Arquivo preparado para download.')}const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};function csv(name,rows){download(name,'\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
 // Eventos delegados, incluindo as três áreas de demonstração.
+// MOSS: Eventos de clique delegados: interpreta data-act e data-id dos botões. Se um botão falhar, confira o atributo e o ramo correspondente.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,id=b.dataset.id;if(a==='close')return close();if(a==='home'){resetFilters();return go('home')}if(a==='seller-role')return setRole('seller');if(a==='catalog'){resetFilters();close();if(role!=='buyer')return go('catalog');return browse()}if(a==='category'){resetFilters();category=Number(id);close();return browse()}if(a==='shop'){resetFilters();shopFilter=id;close();return browse()}if(a==='favorites'){resetFilters();return go('favorites')}if(a==='orders')return go('orders');if(a==='cart')return showCart();if(a==='detail')return detail(id);if(a==='add'||a==='plus')return add(id);if(a==='minus'){if((state.cart[id]||0)<=1){if(commit(s=>delete s.cart[id])){nav();showCart()}}else if(commit(s=>s.cart[id]--)){nav();showCart()}return}if(a==='remove'){if(commit(s=>delete s.cart[id])){nav();showCart()}return}if(a==='checkout')return checkout();if(a==='fav'){if(commit(s=>s.favorites=s.favorites.includes(id)?s.favorites.filter(x=>x!==id):[...s.favorites,id])){const open=$('dialog').open;render();if(open)detail(id);toast(state.favorites.includes(id)?'Salvo nos favoritos.':'Removido dos favoritos.')}return}if(a==='clear'){resetFilters();render();return}if(a==='toggle-filters'){filterOpen=!filterOpen;document.querySelector('.filters')?.classList.toggle('open',filterOpen);return}if(a==='apply-filters'){const value=$('max-price').value;if(value!==''&&(!Number.isFinite(Number(value))||Number(value)<0))return toast('Informe um preço válido.');category=Number($('cat-filter').value);shopFilter=$('shop-filter').value;maxPrice=value;inStock=$('in-stock').checked;onlyDeals=$('only-deals').checked;render();return}if(role==='buyer')return;if(a==='dash'){dashView=id;render();window.scrollTo(0,0);return}if(a==='new-product')return productForm();if(a==='edit-product')return productForm(id);if(a==='pause-product'&&canEdit(product(id))){if(commit(s=>s.products.find(p=>p.id===id).active=!product(id).active)){render();toast('Situação do produto atualizada.')}return}if(a==='delete-product'&&canEdit(product(id))&&confirm('Excluir este produto do catálogo? Pedidos anteriores serão preservados.')){if(commit(s=>{s.products=s.products.filter(p=>p.id!==id);delete s.cart[id];s.favorites=s.favorites.filter(x=>x!==id);delete s.reviews[id]})){render();toast('Produto excluído.')}return}if(a==='remove-photo'){uploaded='';$('p-photo').value='';$('photo-preview').innerHTML='';$('photo-status').textContent='Imagem removida.';return}if(a==='export-orders'){const rows=[['Pedido','Data','Loja','Situação','Produtos após desconto (R$)','Comissão (R$)','Repasse (R$)','Frete simulado (R$)'],...scopedGroups().map(({o,g})=>[o.id,o.date,nameShop(g.seller),g.status,((g.gross-g.discount)/100).toFixed(2),(g.fee/100).toFixed(2),(g.net/100).toFixed(2),(g.shipping/100).toFixed(2)])];return csv('vitrine-vendas.csv',rows)}if(a==='export-products')return csv('vitrine-estoque.csv',[['Produto','Loja','Preço (R$)','Estoque','Ativo'],...scopedProducts().map(p=>[p.title,nameShop(p.seller),p.price,p.stock,p.active?'Sim':'Não'])]);if(role!=='admin')return;if(a==='new-shop')return shopForm();if(a==='edit-shop')return shopForm(id);if(a==='new-coupon')return dialog('Novo cupom',`<form id="new-coupon-form"><div class="field"><label for="c-code">Código</label><input id="c-code" name="code" maxlength="24" pattern="[A-Za-z0-9-]+" required placeholder="OFERTA15"></div><div class="field"><label for="c-percent">Desconto (%)</label><input id="c-percent" name="percent" type="number" min="1" max="90" step="1" required></div><button class="primary full" type="submit">Salvar cupom</button></form>`);if(a==='toggle-coupon'){if(commit(s=>{const c=s.coupons.find(x=>x.code===id);if(c)c.active=!c.active;if(s.coupon===id&&!c.active)s.coupon=''})){render();toast('Cupom atualizado.')}return}if(a==='backup')return download('vitrine-dados-demo.json',JSON.stringify(state,null,2),'application/json');if(a==='reset'&&confirm('Apagar alterações locais e restaurar a demonstração?')){if(commit(s=>Object.assign(s,initial()))){render();toast('Demonstração restaurada.')}}});
+// MOSS: Eventos de envio dos formulários: valida cupom, checkout, avaliação, produtos, lojas e configuração de comissões antes de persistir.
 document.addEventListener('submit',e=>{const f=e.target;if(!f.id)return;e.preventDefault();const d=new FormData(f),v=n=>String(d.get(n)||'').trim();if(f.id==='search-form'){resetFilters();query=$('search').value.trim();return browse()}if(f.id==='coupon-form'){const code=v('code').toUpperCase();if(code&&!state.coupons.some(c=>c.code===code&&c.active))return toast('Cupom inválido ou inativo.');if(commit(s=>s.coupon=code)){showCart();toast(code?'Cupom aplicado.':'Cupom removido.')}return}if(f.id==='checkout-form'&&role==='buyer')return placeOrder(f);if(f.id==='review-form'&&role==='buyer'){const id=f.dataset.id,score=Number(v('score')),text=v('text');if(!product(id)||!text||!Number.isInteger(score)||score<1||score>5)return toast('Preencha a avaliação.');if(commit(s=>{s.reviews[id]=[...(s.reviews[id]||[]),{score,text}]})){render();detail(id);toast('Avaliação local registrada.')}return}if(role==='buyer')return;if(f.id==='product-form'){if(uploading)return;const old=product(f.dataset.id),title=v('title'),desc=v('desc'),cat=Number(v('cat')),price=Number(v('price')),previous=Number(v('old')),stock=Number(v('stock')),seller=old?.seller||(role==='admin'?v('seller'):sellerId());if(old&&!canEdit(old)||!title||!desc||!categories[cat]||!shop(seller)||!Number.isFinite(price)||price<=0||price>1000000||!Number.isFinite(previous)||previous<0||previous>1000000||!Number.isInteger(stock)||stock<0||stock>999999)return toast('Revise os dados do produto.');const p={id:old?.id||uid(),title,desc,cat,seller,price:Math.round(price*100)/100,old:previous>price?previous:0,stock,kind:old?.kind||categories[cat][2],rating:old?.rating||0,active:old?.active??true,photo:uploaded};if(commit(s=>s.products=old?s.products.map(x=>x.id===p.id?p:x):[p,...s.products])){close();render();toast('Produto salvo localmente.')}return}if(role!=='admin')return;if(f.id==='shop-form'){const name=v('name'),desc=v('desc'),old=shop(f.dataset.id);if(!name||!desc)return toast('Preencha os campos.');const s={id:old?.id||uid(),name,desc,initial:name[0].toUpperCase(),color:old?.color||'#f0d8b8',rating:old?.rating||0};if(commit(n=>n.shops=old?n.shops.map(x=>x.id===s.id?s:x):[...n.shops,s])){close();render();toast('Loja salva.')}return}if(f.id==='commission-form'){const n=Number(v('commission'));if(!Number.isFinite(n)||n<0||n>100)return toast('Comissão inválida.');if(commit(s=>s.commission=n)){render();toast('Comissão atualizada para novos pedidos.')}return}if(f.id==='new-coupon-form'){const code=v('code').toUpperCase(),percent=Number(v('percent'));if(!/^[A-Z0-9-]{1,24}$/.test(code)||!Number.isInteger(percent)||percent<1||percent>90||state.coupons.some(c=>c.code===code))return toast('Código ou percentual inválido, ou cupom já cadastrado.');if(commit(s=>s.coupons.push({code,percent,active:true}))){close();render();toast('Cupom cadastrado.')}}});
+// MOSS: Eventos de alteração: troca de perfil, ordenação, seleção de loja, situação do pedido e upload de foto. Limite de 500 KB para evitar exceder a cota local.
 document.addEventListener('change',async e=>{const t=e.target;if(t.id==='role')return setRole(t.value);if(t.id==='sort'){sort=t.value;render();return}if(t.id==='seller-select'){if(shop(t.value)&&commit(s=>s.seller=t.value))render();return}if(t.dataset.order&&role!=='buyer'){const order=state.orders.find(o=>o.id===t.dataset.order),g=order?.groups.find(g=>g.seller===t.dataset.seller);if(g&&statuses.includes(t.value)&&(role==='admin'||g.seller===sellerId())){const val=t.value;if(commit(s=>s.orders.find(o=>o.id===order.id).groups.find(x=>x.seller===g.seller).status=val)){render();toast('Etapa do pedido atualizada.')}}return}if(t.id==='p-photo'){const f=t.files[0];if(!f)return;if(f.size>512000||!['image/png','image/jpeg','image/webp'].includes(f.type)){t.value='';return toast('Use uma imagem PNG, JPEG ou WebP de até 500 KB.')}uploading=true;$('save-product').disabled=true;try{uploaded=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});if($('photo-preview')){$('photo-preview').innerHTML=`<img src="${esc(uploaded)}" alt="Prévia">`;$('photo-status').textContent='Imagem pronta.'}}catch{toast('Não foi possível carregar a imagem.')}finally{uploading=false;if($('save-product'))$('save-product').disabled=false}}});
+// MOSS: Inicialização: monta ícones e renderiza a página. Avisa caso o armazenamento local esteja indisponível.
 $('logo-icon').innerHTML=ico('logo');$('search-icon').innerHTML=ico('search');render();if(!storageOK)toast('Armazenamento indisponível: dados somente nesta sessão.');
 </script></body></html>
