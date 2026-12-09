@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- Codificação, adaptação mobile e informações para buscadores. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cesta Viva — demonstração de supermercado digital da MOSS Digital.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cesta Viva — Sua feira, seu tempo.</title>
+  <style>
+    /* PALETA: altere as variáveis abaixo para personalizar a marca. */
+    :root {
+      --paper: #fffdf8; /* Fundo dos cartões. */
+      --bg: #f6f3eb; /* Fundo da página. */
+      --ink: #302520; /* Texto principal. */
+      --muted: #71645a; /* Texto secundário. */
+      --red: #a73530; /* Botões e destaques. */
+      --dark: #512a32; /* Vinho profundo do banner. */
+      --yellow: #f4d77d; /* Destaques quentes. */
+      --sage: #dce5cb; /* Fundo suave de ofertas. */
+      --green: #3d6444; /* Confirmações e estoque. */
+      --line: #e5ded2; /* Bordas. */
+      --radius: 18px; /* Cantos dos componentes. */
+    }
+    /* BASE: dimensões previsíveis e tipografia legível. */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, sans-serif; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .45; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #326a9a; outline-offset: 3px; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.14; letter-spacing: -.035em; }
+    h1 { font-family: Georgia, serif; font-size: clamp(2.75rem, 5.6vw, 5.8rem); font-weight: 500; }
+    h2 { font-size: clamp(1.4rem, 2.3vw, 2.1rem); }
+    h3 { font-size: 1.05rem; }
+    .muted { color: var(--muted); }
+    .small { font-size: .8rem; }
+    .eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; }
+    .wrap { width: min(1320px, calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: absolute; top: -80px; left: 12px; background: white; padding: 12px; z-index: 99; }
+    .skip:focus { top: 10px; }
+    /* CABEÇALHO: marca, busca, perfis e carrinho. */
+    .demo { padding: 7px 14px; text-align: center; background: var(--dark); color: #fff4df; font-size: .73rem; }
+    .head { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .top { display: flex; align-items: center; gap: 24px; min-height: 83px; }
+    .brand { background: none; border: 0; display: flex; align-items: center; gap: 10px; color: var(--ink); text-align: left; padding: 0; white-space: nowrap; }
+    .brand strong { font: bold 1.95rem/1 Georgia, serif; letter-spacing: -.07em; }
+    .brand strong em { color: var(--red); font-style: normal; }
+    .brand small { display: block; font-size: .68rem; letter-spacing: .06em; }
+    .mark { width: 47px; height: 47px; border-radius: 50%; background: var(--red); color: white; display: grid; place-items: center; }
+    .mark svg { width: 28px; }
+    .search { flex: 1; min-width: 0; display: flex; align-items: center; padding: 5px; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; }
+    .search input { flex: 1; width: 100%; border: 0; background: transparent; padding: 9px; color: var(--ink); }
+    .head-actions { display: flex; gap: 9px; align-items: center; }
+    /* Oculta o carrinho no perfil de gestão. */
+    .cart-head[hidden] { display: none; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 11px 15px; border-radius: 10px; border: 1px solid transparent; font-weight: 700; font-size: .87rem; text-decoration: none; min-height: 42px; }
+    .primary { background: var(--red); color: white; }
+    .primary:hover { background: #892823; }
+    .secondary { background: var(--paper); border-color: var(--line); color: var(--ink); }
+    .secondary:hover { background: var(--sage); }
+    .quiet { background: transparent; color: var(--red); padding: 8px; }
+    .full { width: 100%; }
+    select, input:not(.search input) { color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 10px; min-width: 0; }
+    .nav { display: flex; gap: 22px; align-items: center; overflow-x: auto; border-top: 1px solid var(--line); padding: 4px 0; }
+    .nav button { background: none; border: 0; padding: 11px 0; color: var(--muted); font-weight: 650; white-space: nowrap; font-size: .84rem; }
+    .nav button.active { color: var(--red); box-shadow: inset 0 -2px var(--red); }
+    .nav .right { margin-left: auto; }
+    /* VITRINE: banner editorial e ilustração vetorial própria. */
+    main { padding: 24px 0 64px; }
+    .hero { background: var(--dark); color: #fff5e0; border-radius: 24px; display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden; min-height: 310px; }
+    .hero-copy { padding: 36px 42px; align-self: center; }
+    .hero h1 { margin: 12px 0; font-size: clamp(2.75rem, 5vw, 4.8rem); }
+    .hero em { color: var(--yellow); }
+    .hero p { color: #f1d9cd; max-width: 450px; }
+    .hero .btn { margin-top: 20px; background: var(--yellow); color: var(--dark); }
+    .hero-art { display: grid; place-items: center; background: #653a40; position: relative; overflow: hidden; }
+    .hero-art svg { width: 100%; height: 100%; max-height: 350px; }
+    .perks { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 14px 0 32px; }
+    .perk { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; display: flex; align-items: center; gap: 12px; }
+    .perk b:first-child { font-size: 1.35rem; color: var(--red); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 22px 0 16px; }
+    .section-head p { margin-top: 5px; }
+    .categories { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; margin-bottom: 30px; }
+    .cat { border: 1px solid var(--line); background: var(--paper); border-radius: 15px; padding: 11px 7px; color: var(--ink); font-size: .82rem; font-weight: 750; }
+    .cat:hover,.cat.active { border-color: var(--red); }
+    .cat svg { width: 70px; height: 60px; display: block; margin: 0 auto 6px; }
+    /* CATÁLOGO: filtros, cartões, preços, favoritos e estoque. */
+    .layout { display: grid; grid-template-columns: 215px minmax(0,1fr); gap: 19px; align-items: start; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .stack { display: grid; gap: 12px; }
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: .82rem; font-weight: 700; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .products { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .product { background: var(--paper); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+    .product-art { background: #f1e8d9; height: 145px; display: grid; place-items: center; }
+    .product-art svg { width: 100%; height: 100%; }
+    .fav { position: absolute; right: 8px; top: 8px; border: 1px solid var(--line); border-radius: 50%; width: 32px; height: 32px; background: var(--paper); color: var(--red); font-size: 19px; }
+    .product-body { padding: 13px; display: flex; flex: 1; flex-direction: column; gap: 5px; }
+    .product h3 { min-height: 2.3em; }
+    .price { font-size: 1.38rem; font-weight: 850; letter-spacing: -.04em; color: var(--red); }
+    .old { color: var(--muted); text-decoration: line-through; font-size: .77rem; }
+    .product .btn { margin-top: auto; }
+    .stock { color: var(--green); font-size: .75rem; }
+    .badge { display: inline-block; border-radius: 6px; background: var(--sage); color: var(--green); padding: 3px 7px; font-size: .7rem; font-weight: 750; }
+    .empty { padding: 38px; text-align: center; background: var(--paper); border: 1px dashed var(--line); border-radius: 15px; }
+    /* PEDIDOS E PAINEL: cartões, tabelas e formulários. */
+    .kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 16px 0; }
+    .kpi strong { display: block; color: var(--red); font-size: 1.8rem; letter-spacing: -.04em; }
+    .table-scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th,td { padding: 11px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { font-size: .75rem; color: var(--muted); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .notice { padding: 12px; border-radius: 10px; background: var(--sage); color: var(--green); font-size: .84rem; }
+    dialog { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); width: min(640px,calc(100% - 24px)); max-height: 88vh; padding: 0; }
+    dialog::backdrop { background: #30252088; }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .dialog-body { padding: 20px; }
+    .cart-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button { border: 1px solid var(--line); background: var(--bg); border-radius: 7px; width: 32px; height: 32px; }
+    .total { padding-top: 10px; border-top: 1px solid var(--line); font-size: 1.15rem; font-weight: 750; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--dark); color: white; border-radius: 12px; padding: 14px 20px; max-width: calc(100% - 40px); z-index: 100; }
+    .footer { background: var(--paper); border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); }
+    .mobile-nav { display: none; }
+    /* RESPONSIVIDADE: ajuste as grades para tablets e smartphones. */
+    @media (max-width: 1100px) { .products { grid-template-columns: repeat(3,minmax(0,1fr)); } .top { gap: 12px; } }
+    @media (max-width: 850px) { .wrap { width: calc(100% - 30px); } .top { flex-wrap: wrap; padding: 12px 0; } .search { order: 3; flex-basis: 100%; } .head-actions { margin-left: auto; } .hero-copy { padding: 26px; } .layout { grid-template-columns: 175px minmax(0,1fr); } .products { grid-template-columns: repeat(2,minmax(0,1fr)); } .categories { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 570px) {
+      body { padding-bottom: 63px; }
+      .wrap { width: calc(100% - 24px); }
+      .top { gap: 7px; }
+      .brand strong { font-size: 1.55rem; }
+      .brand small { display: none; }
+      .mark { width: 35px; height: 35px; }
+      .mark svg { width: 22px; }
+      .head-actions .cart-head { display: none; }
+      .head-actions select { font-size: .73rem; max-width: 125px; }
+      .nav { gap: 17px; }
+      main { padding-top: 12px; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .hero-copy { padding: 25px 22px; }
+      .hero h1 { font-size: 2.9rem; }
+      .hero-art { height: 145px; }
+      .hero-art svg { max-height: 190px; }
+      .perks { grid-template-columns: 1fr; gap: 5px; margin-bottom: 20px; }
+      .perk { padding: 8px 11px; }
+      .perk b:first-child { font-size: 1rem; }
+      .perk p { font-size: .72rem; }
+      .categories { gap: 6px; margin-bottom: 18px; }
+      .cat { padding: 7px 3px; font-size: .72rem; }
+      .cat svg { width: 55px; height: 42px; }
+      .layout { grid-template-columns: 1fr; gap: 10px; }
+      .filters { padding: 12px; grid-template-columns: 1fr 1fr; }
+      .filters h3 { grid-column: 1/-1; }
+      .products { gap: 8px; }
+      .product-art { height: 113px; }
+      .product-body { padding: 10px; }
+      .product h3 { font-size: .89rem; }
+      .price { font-size: 1.18rem; }
+      .section-head { flex-wrap: wrap; }
+      .kpis { grid-template-columns: 1fr; }
+      .two { grid-template-columns: 1fr; }
+      .mobile-nav { display: flex; position: fixed; bottom: 0; left: 0; right: 0; justify-content: space-around; background: var(--paper); border-top: 1px solid var(--line); padding: 7px 2px; z-index: 10; }
+      .mobile-nav button { border: 0; background: none; color: var(--red); font-size: .75rem; padding: 8px 4px; font-weight: 700; }
+      .toast { bottom: 75px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Aviso explícito: esta loja não processa compras reais. -->
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="demo">DEMONSTRAÇÃO MOSS DIGITAL · Produtos, valores e pedidos fictícios · <a href="https://mossdigital.com.br/">Conheça a MOSS</a></div>
+  <header class="head">
+    <div class="wrap top">
+      <!-- Atributos data-act conectam os botões aos eventos JavaScript. -->
+      <button class="brand" data-act="home"><span class="mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true"><path d="M8 15h24l-3 17H11zM13 15l5-8m9 8-5-8M16 21v6m8-6v6" stroke-linecap="round"/></svg></span><span><strong>cesta<em>viva.</em></strong><small>MERCADO DE TODO DIA</small></span></button>
+      <form id="search-form" class="search"><input id="search" type="search" placeholder="O que falta na sua despensa?" aria-label="Buscar produtos"><button class="btn primary" type="submit">Buscar</button></form>
+      <div class="head-actions"><select id="role" aria-label="Perfil demonstrativo"><option value="buyer">Cliente</option><option value="admin">Gestão da loja</option></select><button class="btn primary cart-head" data-act="cart">Cesta <span id="count">0</span></button></div>
+    </div>
+    <nav id="nav" class="wrap nav" aria-label="Navegação principal"></nav>
+  </header>
+  <!-- Conteúdo e navegação são renderizados conforme o perfil escolhido. -->
+  <main id="main" class="wrap" tabindex="-1"></main>
+  <nav id="mobile" class="mobile-nav" aria-label="Navegação móvel"></nav>
+  <footer class="footer"><div class="wrap between"><strong>cestaviva. · MOSS Digital</strong><span class="small">Ambiente de demonstração independente.</span></div></footer>
+  <!-- Janela reutilizável de carrinho, checkout e formulários. -->
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="btn secondary" data-act="close" aria-label="Fechar">✕</button></div><div class="dialog-body" id="dialog-body"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script>
+    'use strict';
+    // UTILITÁRIOS: buscam elementos, protegem textos e formatam valores monetários.
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = cents => (cents / 100).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+    const norm = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const uid = () => globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2);
+    // Ilustrações vetoriais locais: não são fotografias de produtos reais.
+    const art = {
+      apple: '<path d="M100 54c-27-23-62 0-60 35 2 33 24 52 48 41 8-4 16-4 24 0 24 11 46-8 48-41 2-35-33-58-60-35" fill="#bd4535"/><path d="M100 56q-6-27 12-36" stroke="#593b2c" stroke-width="6" fill="none"/><path d="M105 38q15-27 40-17-7 25-40 17" fill="#577747"/><path d="M62 76q4-13 18-16" stroke="#ef9a7d" stroke-width="6" stroke-linecap="round" fill="none"/>',
+      banana:'<path d="M44 44q1 68 66 75 30 2 50-32-6 51-48 57C49 151 18 87 35 42z" fill="#eabf48" stroke="#a58232" stroke-width="2"/><path d="M48 39q14 55 61 61 29 1 46-26-5 39-43 47C57 130 28 81 39 39z" fill="#f4d977"/><path d="M39 36l10 9" stroke="#745332" stroke-width="7"/>',
+      tomato:'<ellipse cx="100" cy="91" rx="61" ry="49" fill="#d65b44"/><path d="M99 56l-28-14 18 22-23 10 34-4 24 12-8-22 23-14-30 4-10-18z" fill="#52764d"/><path d="M63 88q5-17 23-18" fill="none" stroke="#f7b29a" stroke-width="6" stroke-linecap="round"/>',
+      lettuce:'<path d="M100 137C44 139 24 104 44 84 21 54 57 38 76 51 81 19 121 19 128 51 164 30 184 64 158 86 175 120 140 143 100 137" fill="#6b985d"/><path d="M100 131V44m0 39L69 60m31 40l36-36m-36 50L59 88" stroke="#d5e5b4" stroke-width="5" fill="none" stroke-linecap="round"/>',
+      carrot:'<path d="M69 58q22-14 44 4L90 144q-5 8-10-1L56 68q0-7 13-10" fill="#df8e38"/><path d="M83 58q-12-34-34-39 26-12 42 29 0-39 16-43 14 17-9 48 27-27 43-12-16 21-44 25" fill="#63894f"/><path d="M61 79l18 4m5 20l15 3" stroke="#b6642d" stroke-width="3"/>',
+      rice:'<path d="M57 24h86l11 116H46z" fill="#f7f0da" stroke="#a68768" stroke-width="2"/><rect x="55" y="54" width="90" height="60" rx="6" fill="#a73530"/><text x="100" y="81" text-anchor="middle" fill="white" font-size="17" font-weight="bold">ARROZ</text><text x="100" y="99" text-anchor="middle" fill="#f4d77d" font-size="12">TIPO 1</text>',
+      beans:'<path d="M55 29h90l10 111H45z" fill="#d9b68e" stroke="#a68768" stroke-width="2"/><rect x="53" y="54" width="94" height="55" rx="7" fill="#512a32"/><text x="100" y="86" text-anchor="middle" fill="white" font-size="17" font-weight="bold">FEIJÃO</text><ellipse cx="83" cy="125" rx="7" ry="5" fill="#8c5740"/><ellipse cx="104" cy="122" rx="7" ry="5" fill="#8c5740"/><ellipse cx="120" cy="127" rx="7" ry="5" fill="#8c5740"/>',
+      pasta:'<rect x="58" y="19" width="84" height="126" rx="5" fill="#d4ae5b"/><rect x="64" y="39" width="72" height="34" fill="#55764e"/><text x="100" y="60" text-anchor="middle" fill="white" font-size="14" font-weight="bold">MASSA</text><path d="M75 88v41m10-41v41m10-41v41m10-41v41m10-41v41m10-41v41" stroke="#fff0b4" stroke-width="5"/>',
+      milk:'<path d="M68 36l17-20h37l14 20v109H68z" fill="#f8f5e7" stroke="#a0a8a1" stroke-width="2"/><rect x="68" y="58" width="68" height="55" fill="#628b9b"/><text x="102" y="88" text-anchor="middle" fill="white" font-size="15" font-weight="bold">LEITE</text><path d="M85 16v20h51" fill="none" stroke="#a0a8a1" stroke-width="2"/>',
+      cheese:'<path d="M35 105l89-66 42 25v65H35z" fill="#e4b954"/><path d="M35 105l89-66 42 25-88 65z" fill="#f7d87c"/><ellipse cx="107" cy="76" rx="11" ry="7" fill="#cfa348"/><ellipse cx="135" cy="103" rx="9" ry="7" fill="#cfa348"/><ellipse cx="61" cy="118" rx="7" ry="5" fill="#cfa348"/>',
+      egg:'<path d="M36 103h128l-12 34H48z" fill="#b59f81"/><g fill="#e9d7b7"><ellipse cx="65" cy="84" rx="22" ry="32"/><ellipse cx="100" cy="77" rx="22" ry="34"/><ellipse cx="135" cy="84" rx="22" ry="32"/></g><path d="M38 103h124" stroke="#8e7c66" stroke-width="6"/>',
+      bread:'<path d="M35 97c-8-35 28-57 65-57s76 22 65 57l-9 34H44z" fill="#bd7e40"/><path d="M45 90c0-27 27-42 55-42s56 15 56 42l-8 31H52z" fill="#e9b974"/><path d="M70 56l-10 30m39-39L88 82m38-28l-9 30" stroke="#f9dfac" stroke-width="7" stroke-linecap="round"/>',
+      bottle:'<rect x="82" y="17" width="36" height="20" rx="4" fill="#512a32"/><path d="M85 35h30v19q23 14 23 34v52H62V88q0-20 23-34z" fill="#d9ad55" stroke="#b58b46" stroke-width="2"/><rect x="62" y="91" width="76" height="31" fill="#f5edcf"/><text x="100" y="111" text-anchor="middle" fill="#512a32" font-size="12" font-weight="bold">BEBIDA</text>',
+      soap:'<rect x="52" y="38" width="96" height="104" rx="15" fill="#8ea9a0"/><path d="M80 38V22h45" stroke="#466b64" stroke-width="9" fill="none"/><rect x="62" y="65" width="76" height="48" rx="6" fill="#f5f4e7"/><text x="100" y="93" text-anchor="middle" fill="#466b64" font-size="13" font-weight="bold">LIMPEZA</text>',
+      pack:'<rect x="48" y="27" width="104" height="116" rx="8" fill="#e3b878"/><rect x="57" y="54" width="86" height="59" rx="5" fill="#fff1d6"/><text x="100" y="88" text-anchor="middle" fill="#512a32" font-size="14" font-weight="bold">CESTA</text>'
+    };
+    // Cores de fundo por categoria e gerador de SVG seguro (somente chaves conhecidas).
+    const cats = [['Hortifruti','apple','#e9eacb'],['Mercearia','rice','#f0e3d0'],['Laticínios','milk','#e6e9e7'],['Padaria','bread','#f4e1c9'],['Bebidas','bottle','#f5e8c7'],['Higiene e limpeza','soap','#e0ebe4']];
+    const svg = (kind, bg='#f0e3d0') => `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="160" fill="${bg}"/><ellipse cx="100" cy="141" rx="68" ry="7" fill="#59442d" opacity=".09"/>${art[kind] || art.pack}</svg>`;
+    // CATÁLOGO INICIAL: nome, categoria, embalagem, preço em centavos, estoque, arte, preço anterior.
+    const seed = [
+      ['Maçã Fuji',0,'bandeja 1 kg',899,32,'apple',1099], ['Banana prata',0,'cacho 1 kg',599,28,'banana',749], ['Tomate italiano',0,'bandeja 1 kg',799,18,'tomato',0], ['Alface crespa',0,'unidade',349,20,'lettuce',0], ['Cenoura',0,'bandeja 500 g',399,22,'carrot',0],
+      ['Arroz tipo 1',1,'pacote 5 kg',2499,30,'rice',2799], ['Feijão carioca',1,'pacote 1 kg',749,28,'beans',899], ['Macarrão espaguete',1,'pacote 500 g',549,40,'pasta',0], ['Açúcar cristal',1,'pacote 1 kg',479,24,'pack',0], ['Café torrado',1,'pacote 500 g',2299,16,'pack',2699],
+      ['Leite integral',2,'caixa 1 L',549,40,'milk',629], ['Queijo minas',2,'peça 300 g',1899,12,'cheese',0], ['Ovos brancos',2,'dúzia',1299,22,'egg',1499], ['Iogurte natural',2,'pote 170 g',399,32,'milk',0],
+      ['Pão artesanal',3,'unidade 400 g',1299,14,'bread',1499], ['Pão de forma',3,'pacote 450 g',849,18,'bread',0], ['Biscoito amanteigado',3,'pacote 200 g',699,21,'pack',0],
+      ['Suco de maçã',4,'garrafa 1 L',1199,16,'bottle',1499], ['Água mineral',4,'garrafa 1,5 L',299,48,'bottle',0], ['Chá gelado',4,'garrafa 1 L',799,24,'bottle',0],
+      ['Sabonete líquido',5,'frasco 250 ml',999,16,'soap',1199], ['Detergente neutro',5,'frasco 500 ml',299,45,'soap',0], ['Limpador multiuso',5,'frasco 500 ml',699,20,'soap',849], ['Papel toalha',5,'pacote 2 rolos',899,20,'pack',0]
+    ];
+    // Cria uma cópia independente para que a restauração não altere o catálogo original.
+    const initial = () => ({products:seed.map((p,i)=>({id:'p'+i,title:p[0],cat:p[1],unit:p[2],price:p[3],stock:p[4],kind:p[5],old:p[6],active:true})),cart:{},favorites:[],list:[],orders:[]});
+    // PERSISTÊNCIA: alterações permanecem neste navegador, não em um servidor.
+    const KEY = 'moss-cesta-viva-v1';
+    let state = initial();
+    let storageOK = true;
+    try {
+      const raw = localStorage.getItem(KEY);
+      if(raw) {
+        const data = JSON.parse(raw);
+        if(Array.isArray(data.products) && Array.isArray(data.orders) && Array.isArray(data.favorites) && Array.isArray(data.list) && data.cart) state=data;
+      }
+    } catch (_) { storageOK=false; }
+    // Estado de navegação: filtros não são dados comerciais permanentes.
+    let role='buyer', view='home', category=-1, query='', sort='featured', deals=false, stockOnly=false, toastTimer;
+    const product = id => state.products.find(p=>p.id===id);
+    const statuses = ['Recebido','Em separação','Pronto','Saiu para entrega','Concluído'];
+    // Exibe retorno temporário após as ações do usuário.
+    function toast(message) {
+      $('toast').textContent=message;
+      $('toast').hidden=false;
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>$('toast').hidden=true,3000);
+    }
+    // Clona o estado e grava antes de confirmar a alteração; evita perda parcial por cota excedida.
+    function commit(change) {
+      const next=structuredClone(state);
+      change(next);
+      if(storageOK) {
+        try { localStorage.setItem(KEY,JSON.stringify(next)); }
+        catch (_) { toast('Não foi possível salvar. Verifique o armazenamento do navegador.'); return false; }
+      }
+      state=next;
+      return true;
+    }
+    // Janela nativa: acessível pelo teclado e fechada também pela tecla Escape.
+    function modal(title,content) {
+      $('dialog-title').textContent=title;
+      $('dialog-body').innerHTML=content;
+      if(!$('dialog').open) $('dialog').showModal();
+    }
+    function close(){ if($('dialog').open) $('dialog').close(); }
+    function resetFilters(){ category=-1; query=''; sort='featured'; deals=false; stockOnly=false; }
+    function go(target){ view=target; render(); window.scrollTo(0,0); }
+    // Contagem de itens e barra de navegação são atualizadas após cada alteração.
+    function nav(){
+      const count=Object.values(state.cart).reduce((a,b)=>a+b,0);
+      $('count').textContent=count;
+      // Sincroniza o seletor de perfil e esconde ações exclusivas do comprador.
+      $('role').value=role;
+      document.querySelector('.cart-head').hidden=role==='admin';
+      $('search-form').hidden=role==='admin';
+      $('search-form').style.display=role==='admin'?'none':'';
+      $('search').value=query;
+      const links=role==='buyer'?[['home','Início'],['catalog','Todos os produtos'],['offers','Ofertas'],['favorites','Favoritos'],['list','Minha lista'],['orders','Meus pedidos']]:[['home','Visão geral'],['inventory','Estoque'],['manage','Pedidos']];
+      $('nav').innerHTML=links.map(([id,label])=>`<button data-act="go" data-id="${id}" class="${view===id?'active':''}">${label}</button>`).join('')+(role==='buyer'?'<span class="right small muted">Entrega ou retirada · simulação</span>':'');
+      $('mobile').innerHTML=(role==='buyer'?[['home','Início'],['catalog','Mercado'],['list','Lista'],['orders','Pedidos'],['cart','Cesta '+count]]:links).map(([id,label])=>`<button data-act="${id==='cart'?'cart':'go'}" data-id="${id}">${label}</button>`).join('');
+    }
+    // Banner editorial com ilustração de cesta e alimentos, criado em SVG.
+    function hero(){return `<section class="hero"><div class="hero-copy"><div class="eyebrow">Frescor que cabe na rotina</div><h1>Sua feira,<br><em>seu tempo.</em></h1><p>Da fruta fresquinha ao básico da despensa, organize suas compras sem sair de casa.</p><button class="btn" data-act="go" data-id="catalog">Explorar mercado →</button></div><div class="hero-art"><svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="286" cy="155" r="140" fill="#e1bd72"/><ellipse cx="285" cy="289" rx="155" ry="20" fill="#512a32" opacity=".4"/><g transform="rotate(-15 203 140)"><rect x="174" y="61" width="62" height="145" rx="28" fill="#d29a4a"/><path d="M188 85l32 14m-36 17l32 14m-36 17l32 14" stroke="#f4d77d" stroke-width="7"/></g><path d="M320 190c-65-20-66-94-29-108 18-53 73-31 66 8 47-18 73 30 39 59 14 39-41 60-76 41" fill="#78985a"/><path d="M327 178l20-86m-20 47l-26-30m37 14l37-20" stroke="#dce5cb" stroke-width="6" fill="none"/><circle cx="256" cy="163" r="45" fill="#b94032"/><path d="M257 124q5-21 27-24" stroke="#3d6444" stroke-width="9" fill="none"/><circle cx="388" cy="180" r="36" fill="#d76a46"/><path d="M381 143l7-15 11 16 16 2-20 8-18-3z" fill="#3d6444"/><path d="M139 179h277l-34 106H175z" fill="#b98143"/><path d="M153 197h251M163 221h234m-225 24h216m-208 24h195" stroke="#f3d49b" stroke-width="6"/><path d="M171 179q8-121 107-121t106 121" fill="none" stroke="#f3d49b" stroke-width="13" stroke-linecap="round"/><circle cx="440" cy="68" r="35" fill="#f7e9cf"/><text x="440" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#512a32">DO SEU</text><text x="440" y="81" text-anchor="middle" font-size="13" font-weight="bold" fill="#512a32">JEITO</text></svg></div></section><div class="perks"><div class="perk"><b>01</b><div><strong>Compre por categoria</strong><p class="muted small">Encontre tudo rapidamente</p></div></div><div class="perk"><b>02</b><div><strong>Monte sua lista</strong><p class="muted small">Planeje a compra da semana</p></div></div><div class="perk"><b>03</b><div><strong>Receba ou retire</strong><p class="muted small">Escolha a modalidade de teste</p></div></div></div>`;}
+    function categoryBand(){return `<div class="section-head"><div><div class="eyebrow muted">Tudo no seu lugar</div><h2>Explore os corredores</h2></div></div><div class="categories">${cats.map((c,i)=>`<button class="cat ${category===i?'active':''}" data-act="cat" data-id="${i}">${svg(c[1],c[2])}${c[0]}</button>`).join('')}</div>`;}
+    // Filtra o catálogo sem modificar o estoque ou a ordem original do banco local.
+    function filtered(){
+      const items=state.products.filter(p=>p.active && (category===-1||p.cat===category) && (!query||norm(p.title+' '+p.unit+' '+cats[p.cat][0]).includes(norm(query))) && (!(deals||view==='offers')||p.old>p.price) && (!stockOnly||p.stock>0) && (view!=='favorites'||state.favorites.includes(p.id)));
+      if(sort==='low') items.sort((a,b)=>a.price-b.price);
+      if(sort==='high') items.sort((a,b)=>b.price-a.price);
+      if(sort==='name') items.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'));
+      return items;
+    }
+    // Cada cartão escapa textos editáveis e mantém preço unitário e embalagem explícitos.
+    function card(p){return `<article class="product"><div class="product-art">${svg(p.kind,cats[p.cat][2])}</div><button class="fav" data-act="fav" data-id="${esc(p.id)}" aria-label="${state.favorites.includes(p.id)?'Remover dos favoritos':'Adicionar aos favoritos'}" aria-pressed="${state.favorites.includes(p.id)}">${state.favorites.includes(p.id)?'♥':'♡'}</button><div class="product-body"><span class="small muted">${esc(cats[p.cat][0])}</span><h3>${esc(p.title)}</h3><span class="small muted">${esc(p.unit)}</span><div>${p.old>p.price?`<span class="old">${money(p.old)}</span> <span class="badge">-${Math.round((1-p.price/p.old)*100)}%</span>`:''}</div><div class="price">${money(p.price)}</div><span class="stock">${p.stock?'Em estoque':'Indisponível'}</span><button class="btn primary full" data-act="add" data-id="${esc(p.id)}" ${p.stock?'':'disabled'}>+ Adicionar</button><button class="btn quiet full" data-act="list-add" data-id="${esc(p.id)}">${state.list.includes(p.id)?'✓ Na lista':'+ Minha lista'}</button></div></article>`;}
+    function catalog(){
+      const items=filtered();
+      return `<div class="section-head" id="catalog-start"><div><div class="eyebrow muted">Mercado digital</div><h2>${view==='offers'?'Ofertas da semana':view==='favorites'?'Seus favoritos':'Compre o que você precisa'}</h2><p class="small muted">${items.length} produtos encontrados</p></div><select id="sort" aria-label="Ordenar produtos"><option value="featured">Destaques</option><option value="low" ${sort==='low'?'selected':''}>Menor preço</option><option value="high" ${sort==='high'?'selected':''}>Maior preço</option><option value="name" ${sort==='name'?'selected':''}>Nome</option></select></div><div class="layout"><aside class="panel stack filters"><h3>Filtros</h3><div class="field"><label for="cat-filter">Categoria</label><select id="cat-filter"><option value="-1">Todas</option>${cats.map((c,i)=>`<option value="${i}" ${category===i?'selected':''}>${c[0]}</option>`).join('')}</select></div><label class="check"><input type="checkbox" id="deals" ${deals?'checked':''}> Só ofertas</label><label class="check"><input type="checkbox" id="stock" ${stockOnly?'checked':''}> Em estoque</label><button class="btn secondary" data-act="clear">Limpar filtros</button></aside><div class="products">${items.length?items.map(card).join(''):'<p class="empty" style="grid-column:1/-1">Nenhum produto encontrado.</p>'}</div></div>`;
+    }
+    // Lista de compras é independente do carrinho: transfira somente itens disponíveis.
+    function shoppingList(){
+      const items=state.list.map(product).filter(Boolean);
+      return `<div class="section-head"><div><h2>Minha lista de compras</h2><p class="muted">Planeje sua semana e adicione os itens à cesta.</p></div><button class="btn primary" data-act="list-cart" ${items.length?'':'disabled'}>Adicionar disponíveis à cesta</button></div><div class="panel stack">${items.length?items.map(p=>`<div class="between"><div><strong>${esc(p.title)}</strong><p class="small muted">${esc(p.unit)} · ${money(p.price)}</p></div><button class="btn secondary" data-act="list-remove" data-id="${esc(p.id)}">Remover</button></div>`).join(''):'<p class="muted">Sua lista está vazia. Adicione produtos pelo catálogo.</p>'}</div>`;
+    }
+    // Carrinho: valores inteiros em centavos, sem arredondamento de ponto flutuante.
+    const cartLines = () => Object.entries(state.cart).map(([id,qty])=>({p:product(id),qty})).filter(x=>x.p&&x.qty>0);
+    // Soma o preço de cada embalagem multiplicado pela quantidade.
+    const subtotal = () => cartLines().reduce((sum,x)=>sum+x.p.price*x.qty,0);
+    // FRETE: 990 centavos; gratuidade a partir de 12000 centavos. Retirada é sempre gratuita.
+    const shipping = mode => mode==='delivery' && subtotal()<12000?990:0;
+    function add(id,delta=1){
+      const p=product(id);
+      // Calcula a quantidade pretendida antes de modificar os registros.
+      const qty=(state.cart[id]||0)+delta;
+      if(!p || (delta>0&&(!p.active||qty>p.stock))) return toast('Quantidade indisponível em estoque.');
+      if(commit(s=>{if(qty<=0) delete s.cart[id]; else s.cart[id]=qty;})) {nav();toast(delta>0?'Produto adicionado à cesta.':'Cesta atualizada.');}
+    }
+    function cart(){
+      const lines=cartLines();
+      modal('Sua cesta',lines.length?`<div class="stack">${lines.map(({p,qty})=>`<div class="cart-row"><div><strong>${esc(p.title)}</strong><p class="small muted">${esc(p.unit)} · ${money(p.price)}</p></div><div class="stack"><div class="qty"><button data-act="minus" data-id="${esc(p.id)}" aria-label="Diminuir quantidade">−</button><span>${qty}</span><button data-act="plus" data-id="${esc(p.id)}" aria-label="Aumentar quantidade">+</button></div><strong>${money(p.price*qty)}</strong></div></div>`).join('')}<div class="between total"><span>Subtotal</span><span>${money(subtotal())}</span></div><p class="notice">Entrega simulada: R$ 9,90; grátis a partir de R$ 120,00. Retirada grátis.</p><button class="btn primary full" data-act="checkout">Continuar compra de teste</button></div>`:'<p class="muted">Sua cesta ainda está vazia.</p>');
+    }
+    // Checkout não solicita cartão real, CPF ou endereço pessoal. Dados de exemplo apenas.
+    function checkout(){
+      if(!cartLines().length||cartLines().some(x=>!x.p.active||x.qty>x.p.stock)) return toast('Revise a disponibilidade dos itens.');
+      modal('Finalizar pedido de teste',`<form class="stack" id="checkout-form"><p class="notice">Simulação: nenhum pagamento, entrega ou retirada será realizado. Use somente dados fictícios.</p><div class="field"><label for="customer">Nome fictício</label><input id="customer" name="customer" required maxlength="70" value="Cliente de exemplo"></div><div class="field"><label for="mode">Recebimento</label><select id="mode" name="mode"><option value="delivery">Entrega simulada</option><option value="pickup">Retirada simulada</option></select></div><div class="field"><label for="slot">Período fictício</label><select id="slot" name="slot"><option>Manhã · 9h às 12h</option><option>Tarde · 14h às 17h</option></select></div><div class="field"><label for="payment">Pagamento de teste</label><select id="payment" name="payment"><option>Pix simulado</option><option>Cartão simulado</option><option>Na retirada/entrega (simulado)</option></select></div><div id="checkout-total" class="between total"><span>Total com entrega</span><strong>${money(subtotal()+shipping('delivery'))}</strong></div><button class="btn primary full" type="submit">Confirmar pedido fictício</button></form>`);
+    }
+    // Registra pedido com fotografia dos preços e decrementa estoque na mesma alteração local.
+    function placeOrder(form){
+      const lines=cartLines();
+      if(!lines.length||lines.some(x=>!x.p.active||x.qty>x.p.stock)) return toast('Estoque alterado. Revise sua cesta.');
+      const data=Object.fromEntries(new FormData(form));
+      if(!data.customer.trim()||!['delivery','pickup'].includes(data.mode)) return toast('Revise os dados.');
+      // Calcula o frete da modalidade escolhida antes de criar o pedido.
+      const freight=shipping(data.mode);
+      const order={id:uid(),name:data.customer.trim(),date:new Date().toLocaleString('pt-BR'),mode:data.mode,slot:data.slot,payment:data.payment,status:'Recebido',items:lines.map(({p,qty})=>({id:p.id,title:p.title,qty,price:p.price})),subtotal:subtotal(),freight,total:subtotal()+freight};
+      if(commit(s=>{for(const x of lines) s.products.find(p=>p.id===x.p.id).stock-=x.qty; s.orders.unshift(order); s.cart={};})) {close();go('orders');toast('Pedido fictício registrado!');}
+    }
+    // Históricos: cliente acompanha pedidos e gestor muda etapas de atendimento.
+    function orders(admin=false){
+      return `<div class="section-head"><div><h2>${admin?'Pedidos da loja':'Meus pedidos'}</h2><p class="muted">Registros de demonstração neste navegador.</p></div>${admin?'<button class="btn secondary" data-act="export">Exportar CSV</button>':''}</div><div class="stack">${state.orders.length?state.orders.map(o=>`<article class="panel stack"><div class="between"><div><strong>Pedido #${esc(o.id.slice(0,8))}</strong><p class="small muted">${esc(o.date)} · ${esc(o.name)}</p></div><span class="badge">${esc(o.status)}</span></div><p>${o.items.map(x=>esc(x.title)+' × '+x.qty).join(' · ')}</p><p class="small muted">${o.mode==='delivery'?'Entrega':'Retirada'} · ${esc(o.slot)} · ${esc(o.payment)}</p><div class="between"><strong>${money(o.total)}</strong>${admin?`<select data-order="${esc(o.id)}" aria-label="Etapa do pedido">${statuses.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select>`:''}</div></article>`).join(''):'<div class="empty">Nenhum pedido registrado. Faça uma compra demonstrativa.</div>'}</div>`;
+    }
+    // Gestão de estoque: operações do perfil são apenas controles de interface.
+    function inventory(){
+      return `<div class="section-head"><div><h2>Produtos e estoque</h2><p class="muted">Cadastre produtos ou altere preços e quantidades.</p></div><button class="btn primary" data-act="edit">+ Novo produto</button></div><div class="panel table-scroll"><table><thead><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Situação</th><th>Ações</th></tr></thead><tbody>${state.products.map(p=>`<tr><td><strong>${esc(p.title)}</strong><div class="small muted">${esc(p.unit)}</div></td><td>${money(p.price)}</td><td>${p.stock}${p.stock<=5?' · baixo':''}</td><td>${p.active?'Ativo':'Pausado'}</td><td><div class="row"><button class="btn secondary" data-act="edit" data-id="${esc(p.id)}">Editar</button><button class="btn secondary" data-act="toggle" data-id="${esc(p.id)}">${p.active?'Pausar':'Ativar'}</button></div></td></tr>`).join('')}</tbody></table></div>`;
+    }
+    function dashboard(){
+      const revenue=state.orders.reduce((sum,o)=>sum+o.subtotal,0);
+      const open=state.orders.filter(o=>o.status!=='Concluído').length;
+      // Estoque baixo: produtos ativos com até cinco unidades.
+      const low=state.products.filter(p=>p.active&&p.stock<=5);
+      return `<div class="section-head"><div><div class="eyebrow muted">Operação do supermercado</div><h2>Painel do gestor</h2><p class="muted">Acompanhe compras fictícias e estoque local.</p></div><button class="btn primary" data-act="go" data-id="inventory">Gerenciar estoque</button></div><div class="kpis"><div class="panel kpi"><span class="muted">Vendas de produtos</span><strong>${money(revenue)}</strong></div><div class="panel kpi"><span class="muted">Pedidos em andamento</span><strong>${open}</strong></div><div class="panel kpi"><span class="muted">Produtos com estoque baixo</span><strong>${low.length}</strong></div></div><div class="panel stack"><h3>Reposição de estoque</h3>${low.length?low.map(p=>`<div class="between"><span>${esc(p.title)} · ${p.stock} un.</span><button class="btn secondary" data-act="edit" data-id="${esc(p.id)}">Repor</button></div>`).join(''):'<p class="muted">Nenhum produto ativo com estoque igual ou menor que 5.</p>'}<div class="row"><button class="btn secondary" data-act="go" data-id="manage">Ver pedidos</button><button class="btn secondary" data-act="export">Relatório CSV</button><button class="btn secondary" data-act="backup">Backup JSON</button><button class="btn quiet" data-act="reset">Restaurar demonstração</button></div></div>`;
+    }
+    // Formulário de produto: aceita preço em reais, estoque inteiro e categoria conhecida.
+    function edit(id){
+      if(role!=='admin')return;
+      const p=product(id);
+      modal(p?'Editar produto':'Novo produto',`<form id="product-form" data-id="${esc(id||'')}" class="stack"><div class="field"><label for="p-title">Nome</label><input id="p-title" name="title" required maxlength="70" value="${esc(p?.title||'')}"></div><div class="field"><label for="p-unit">Embalagem / unidade</label><input id="p-unit" name="unit" required maxlength="50" value="${esc(p?.unit||'')}"></div><div class="field"><label for="p-cat">Categoria</label><select id="p-cat" name="cat">${cats.map((c,i)=>`<option value="${i}" ${p?.cat===i?'selected':''}>${c[0]}</option>`).join('')}</select></div><div class="two"><div class="field"><label for="p-price">Preço (R$)</label><input id="p-price" name="price" type="number" min="0.01" max="99999" step="0.01" required value="${p?p.price/100:''}"></div><div class="field"><label for="p-stock">Estoque</label><input id="p-stock" name="stock" type="number" min="0" max="99999" step="1" required value="${p?.stock??0}"></div></div><div class="field"><label for="p-old">Preço anterior (R$, opcional)</label><input id="p-old" name="old" type="number" min="0" max="99999" step="0.01" value="${p?.old?p.old/100:0}"></div><button class="btn primary" type="submit">Salvar produto</button></form>`);
+    }
+    // Arquivos locais para manutenção: CSV escapa células e neutraliza fórmulas de planilha.
+    function download(name,body,type){
+      const url=URL.createObjectURL(new Blob([body],{type}));
+      const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+    const csvCell=value=>`"${String(value).replace(/^[=+@\-\t\r\n]/,m=>"'"+m).replace(/"/g,'""')}"`;
+    function exportOrders(){
+      const rows=[['Pedido','Data','Cliente fictício','Situação','Subtotal (R$)','Frete (R$)','Total (R$)'],...state.orders.map(o=>[o.id,o.date,o.name,o.status,(o.subtotal/100).toFixed(2),(o.freight/100).toFixed(2),(o.total/100).toFixed(2)])];
+      download('cesta-viva-pedidos.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+    }
+    // Renderizador central: seleciona a tela sem recarregar a página.
+    function render(){
+      nav();
+      if(role==='admin'){$('main').innerHTML=view==='inventory'?inventory():view==='manage'?orders(true):dashboard();return;}
+      if(view==='orders'){$('main').innerHTML=orders();return;}
+      if(view==='list'){$('main').innerHTML=shoppingList();return;}
+      $('main').innerHTML=(view==='home'?hero()+categoryBand():'')+catalog();
+    }
+    // EVENTOS DE CLIQUE: data-act identifica a ação; data-id identifica o registro.
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-act]');
+      if(!b||b.disabled)return;
+      const a=b.dataset.act,id=b.dataset.id;
+      if(a==='close')return close();
+      if(a==='home'){resetFilters();return go('home');}
+      if(a==='go'){resetFilters();return go(id);}
+      if(role==='buyer'){
+        if(a==='cat'){resetFilters();category=Number(id);return go('catalog');}
+        if(a==='clear'){resetFilters();return render();}
+        if(a==='cart')return cart();
+        if(a==='add')return add(id);
+        if(a==='plus'||a==='minus'){add(id,a==='plus'?1:-1);return cart();}
+        if(a==='checkout')return checkout();
+        if(a==='fav'&&product(id)){if(commit(s=>s.favorites=s.favorites.includes(id)?s.favorites.filter(x=>x!==id):[...s.favorites,id]))render();return;}
+        if(a==='list-add'&&product(id)){if(commit(s=>{if(!s.list.includes(id))s.list.push(id);})) {render();toast('Produto na lista.');}return;}
+        if(a==='list-remove'){if(commit(s=>s.list=s.list.filter(x=>x!==id)))render();return;}
+        if(a==='list-cart'){
+          let added=0;
+          if(commit(s=>{for(const key of s.list){const p=s.products.find(x=>x.id===key);if(p?.active&&(s.cart[key]||0)<p.stock){s.cart[key]=(s.cart[key]||0)+1;added++;}}})) {nav();toast(added+' item(ns) adicionados; indisponíveis ignorados.');cart();}
+        }
+        return;
+      }
+      if(a==='edit')return edit(id);
+      if(a==='toggle'&&product(id)){if(commit(s=>s.products.find(p=>p.id===id).active=!product(id).active))render();return;}
+      if(a==='export')return exportOrders();
+      if(a==='backup')return download('cesta-viva-backup.json',JSON.stringify(state,null,2),'application/json');
+      if(a==='reset'&&confirm('Apagar alterações locais e restaurar os dados fictícios?')){if(commit(s=>Object.assign(s,initial())))render();}
+    });
+    // EVENTOS DE FORMULÁRIO: valida as entradas antes de salvar.
+    document.addEventListener('submit',e=>{
+      const f=e.target;
+      if(!['search-form','checkout-form','product-form'].includes(f.id))return;
+      e.preventDefault();
+      if(f.id==='search-form'&&role==='buyer'){const term=$('search').value;resetFilters();query=term;return go('catalog');}
+      if(f.id==='checkout-form'&&role==='buyer')return placeOrder(f);
+      if(f.id==='product-form'&&role==='admin'){
+        const d=Object.fromEntries(new FormData(f)),p=product(f.dataset.id);
+        const price=Math.round(Number(d.price)*100),old=Math.round(Number(d.old||0)*100),stock=Number(d.stock),cat=Number(d.cat);
+        if(!d.title.trim()||!d.unit.trim()||!cats[cat]||!Number.isSafeInteger(price)||price<=0||price>9999900||!Number.isSafeInteger(old)||old<0||old>9999900||!Number.isInteger(stock)||stock<0||stock>99999)return toast('Revise os dados do produto.');
+        const next={id:p?.id||uid(),title:d.title.trim(),unit:d.unit.trim(),cat,price,old:old>price?old:0,stock,kind:p?.cat===cat?p.kind:cats[cat][1],active:p?.active??true};
+        if(commit(s=>s.products=p?s.products.map(x=>x.id===p.id?next:x):[next,...s.products])){close();render();toast('Produto salvo.');}
+      }
+    });
+    // EVENTOS DE ALTERAÇÃO: filtros, perfis, modalidades de entrega e estados de pedidos.
+    document.addEventListener('change',e=>{
+      const t=e.target;
+      if(t.id==='role'){role=t.value==='admin'?'admin':'buyer';resetFilters();close();go('home');return;}
+      if(t.id==='sort'){sort=t.value;return render();}
+      if(t.id==='cat-filter'){category=Number(t.value);return render();}
+      if(t.id==='deals'){deals=t.checked;return render();}
+      if(t.id==='stock'){stockOnly=t.checked;return render();}
+      if(t.id==='mode'&&$('checkout-total')){$('checkout-total').innerHTML=`<span>Total com ${t.value==='delivery'?'entrega':'retirada'}</span><strong>${money(subtotal()+shipping(t.value))}</strong>`;return;}
+      if(t.dataset.order&&role==='admin'&&statuses.includes(t.value)&&state.orders.some(o=>o.id===t.dataset.order)){if(commit(s=>s.orders.find(o=>o.id===t.dataset.order).status=t.value)){render();toast('Etapa atualizada.');}}
+    });
+    // INICIALIZAÇÃO: desenha a primeira tela e informa eventual restrição de armazenamento.
+    render();
+    if(!storageOK)toast('Armazenamento bloqueado: alterações apenas nesta sessão.');
+  </script>
+</body>
+</html>
