@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados: nome da marca, descrição e adaptação à tela do visitante. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Clube Prime — demonstração de clube de assinaturas e mensalidades da MOSS Digital.">
+  <title>Clube Prime — Pertencer faz a diferença.</title>
+  <style>
+    /* 01 | IDENTIDADE VISUAL. Personalize a marca alterando estas variáveis. */
+    :root {
+      --ink: #202433; /* Azul-marinho quase grafite: textos e fundos escuros. */
+      --paper: #f9f8f3; /* Creme neutro para o fundo editorial. */
+      --white: #fff; /* Superfícies claras. */
+      --lilac: #e0d9fa; /* Lilás suave dos benefícios. */
+      --lime: #d9f45a; /* Amarelo-limão das ações principais. */
+      --muted: #646574; /* Texto secundário. */
+      --line: #dfded8; /* Divisórias e bordas. */
+      --green: #276347; /* Indicadores positivos. */
+      --red: #9a393b; /* Estados de atenção. */
+    }
+    /* 02 | BASE: dimensões, tipografia, foco e acessibilidade. */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #7251b5; outline-offset: 3px; }
+    a { color: inherit; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2 { line-height: 1.04; letter-spacing: -.065em; }
+    h1 { font-size: clamp(3rem, 6.7vw, 7.4rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3.9rem); }
+    h3 { font-size: 1.16rem; letter-spacing: -.025em; }
+    .wrap { width: min(1300px, calc(100% - 96px)); margin: auto; }
+    .eyebrow { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; }
+    .muted { color: var(--muted); }
+    .small { font-size: .84rem; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip { position: absolute; left: 12px; top: -80px; padding: 12px; background: white; z-index: 30; }
+    .skip:focus { top: 10px; }
+    /* 03 | CABEÇALHO: aviso, marca, menu e seletor de ambiente. */
+    .demo { background: var(--ink); color: #fff; text-align: center; padding: 7px 12px; font-size: .72rem; }
+    .demo a { color: var(--lime); }
+    .header { border-bottom: 1px solid var(--line); background: var(--paper); }
+    .head { min-height: 88px; display: flex; align-items: center; gap: 30px; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; padding: 0; border: 0; background: transparent; font-size: 1.75rem; letter-spacing: -.09em; font-weight: 900; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--lime); font-size: 1.45rem; }
+    .nav { display: flex; align-items: center; gap: 25px; }
+    .nav button { border: 0; background: none; padding: 7px 0; font-size: .88rem; font-weight: 700; }
+    .nav button:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .role { border: 1px solid var(--line); border-radius: 7px; background: var(--white); padding: 10px 12px; max-width: 180px; font-size: .83rem; }
+    /* 04 | COMPONENTES: botões, etiquetas, formulários, tabelas. */
+    .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 1px solid var(--ink); border-radius: 100px; background: var(--ink); color: white; font-size: .86rem; font-weight: 800; text-decoration: none; }
+    .btn:hover { filter: brightness(1.12); }
+    .btn.lime { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .btn.outline { background: transparent; color: var(--ink); }
+    .btn.light { background: white; color: var(--ink); border-color: white; }
+    .btn.danger { color: var(--red); border-color: #d3a5a7; background: #fff6f5; }
+    .btn.mini { padding: 7px 12px; min-height: 34px; font-size: .76rem; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .stack { display: grid; gap: 14px; }
+    .field { display: grid; gap: 5px; }
+    .field label { font-weight: 750; font-size: .83rem; }
+    .field input, .field select, .field textarea, .control { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid #d0cfd1; background: white; border-radius: 8px; }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .check { display: flex; align-items: flex-start; gap: 8px; font-size: .83rem; }
+    .check input { width: 18px; height: 18px; flex-shrink: 0; }
+    .badge { display: inline-block; padding: 5px 10px; font-size: .73rem; font-weight: 750; border-radius: 30px; background: #eeece8; color: var(--ink); }
+    .badge.active { background: #dceee0; color: var(--green); }
+    .badge.late { background: #f8e5d2; color: #814719; }
+    .badge.cancelled { background: #f3e1e1; color: var(--red); }
+    .notice { background: var(--lilac); border-radius: 10px; padding: 14px 17px; font-size: .85rem; }
+    .panel { border: 1px solid var(--line); background: var(--white); border-radius: 14px; padding: 23px; min-width: 0; }
+    .table-scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 620px; text-align: left; font-size: .85rem; }
+    th { font-size: .71rem; text-transform: uppercase; letter-spacing: .065em; color: var(--muted); }
+    td,th { padding: 13px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    /* 05 | PÁGINA EDITORIAL: abertura assimétrica e cartão de associação ilustrado. */
+    .hero { min-height: 520px; display: grid; grid-template-columns: 1.02fr .98fr; border-bottom: 1px solid var(--line); }
+    .hero-copy { padding: 75px 7% 62px max(48px, calc((100vw - 1300px)/2)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; }
+    .hero-copy h1 em { font: italic .92em/1 Georgia, serif; font-weight: 400; letter-spacing: -.075em; }
+    .hero-copy p { max-width: 465px; color: var(--muted); font-size: 1.06rem; }
+    .hero-art { min-height: 430px; overflow: hidden; background: var(--lilac); display: grid; place-items: center; position: relative; }
+    .hero-art svg { width: min(100%, 620px); height: auto; }
+    .art-label { position: absolute; top: 22px; right: 24px; font-size: .67rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; }
+    .art-caption { position: absolute; bottom: 20px; left: 24px; font-size: .75rem; }
+    .strip { background: var(--lime); padding: 18px 0; border-bottom: 1px solid var(--ink); }
+    .strip .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; font-weight: 750; font-size: .84rem; }
+    .section { padding: 62px 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+    .section-head h2 { margin-top: 8px; }
+    .section-head p { max-width: 360px; }
+    .switch { display: inline-flex; border: 1px solid var(--ink); border-radius: 40px; padding: 4px; gap: 3px; flex-shrink: 0; }
+    .switch button { border: 0; padding: 9px 15px; border-radius: 40px; background: transparent; font-weight: 750; font-size: .82rem; }
+    .switch button[aria-pressed=true] { color: white; background: var(--ink); }
+    .plans { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: 1px solid var(--ink); border-radius: 16px; overflow: hidden; }
+    .plan { min-width: 0; background: white; padding: 28px; display: flex; flex-direction: column; gap: 17px; border-right: 1px solid var(--ink); }
+    .plan:last-child { border-right: 0; }
+    .plan.featured { background: var(--lilac); }
+    .plan .number { font: italic 2rem Georgia,serif; }
+    .plan .price { font-size: clamp(2rem,3vw,3rem); font-weight: 850; letter-spacing: -.065em; }
+    .plan .price small { font-size: .78rem; letter-spacing: 0; font-weight: 500; }
+    .plan ul { list-style: none; padding: 0; margin: 0 0 5px; display: grid; gap: 10px; }
+    .plan li { border-top: 1px solid #20243324; padding-top: 9px; font-size: .86rem; }
+    .plan .btn { margin-top: auto; width: 100%; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: white; }
+    .benefit-intro { padding: 58px max(32px,7vw); background: var(--ink); }
+    .benefit-intro h2 { margin: 18px 0; }
+    .benefit-intro p { color: #d3d4db; }
+    .benefit-list { padding: 45px max(30px,6vw) 45px 30px; }
+    .benefit-line { border-top: 1px solid #ffffff38; padding: 17px 0; display: grid; grid-template-columns: 38px 1fr; gap: 14px; }
+    .benefit-line span { color: var(--lime); font: italic 1.3rem Georgia,serif; }
+    .benefit-line p { font-size: .84rem; color: #d3d4db; margin-top: 3px; }
+    .faq { max-width: 800px; margin: 0 auto; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    .faq summary { cursor: pointer; font-weight: 760; }
+    .faq p { margin-top: 10px; color: var(--muted); }
+    /* 06 | PAINEL: navegação horizontal, indicadores, cartões e relatórios. */
+    .dash { padding: 32px 0 68px; min-height: 70vh; }
+    .dash-title { margin-bottom: 25px; }
+    .dash-title h2 { margin: 8px 0; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--line); padding-bottom: 13px; margin-bottom: 22px; }
+    .tabs button { white-space: nowrap; border: 1px solid var(--line); background: white; border-radius: 30px; padding: 9px 15px; font-weight: 730; font-size: .85rem; }
+    .tabs button[aria-pressed=true] { background: var(--ink); color: white; border-color: var(--ink); }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .kpi:nth-child(2) { background: var(--lilac); }
+    .kpi:nth-child(4) { background: var(--lime); }
+    .kpi strong { display: block; font-size: clamp(1.5rem,3vw,2.4rem); letter-spacing: -.055em; margin: 8px 0 0; overflow-wrap: anywhere; }
+    .split { display: grid; grid-template-columns: 1.2fr .8fr; gap: 15px; }
+    .member-card { background: var(--ink); color: white; border-radius: 20px; padding: 32px; min-height: 255px; display: flex; flex-direction: column; justify-content: space-between; }
+    .member-card h2 { font-size: clamp(1.8rem,4vw,3.3rem); }
+    .member-card .eyebrow { color: var(--lime); }
+    .member-card .small { color: #d5d6df; }
+    .bar { height: 12px; border-radius: 30px; background: #eeece8; overflow: hidden; }
+    .bar div { height: 100%; background: #8973c5; border-radius: 30px; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .benefit-card { display: grid; gap: 12px; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+    .benefit-card:nth-child(2n) { background: var(--lilac); }
+    .benefit-card .btn { align-self: end; }
+    .empty { text-align: center; border: 1px dashed #bbb; border-radius: 12px; padding: 30px; }
+    .footer { border-top: 1px solid var(--line); padding: 24px 0; font-size: .8rem; color: var(--muted); }
+    /* 07 | JANELAS E MENSAGENS: diálogo nativo, feedback e confirmação. */
+    dialog { border: 0; border-radius: 18px; padding: 0; width: min(540px, calc(100% - 28px)); max-height: 90vh; background: var(--paper); color: var(--ink); }
+    dialog::backdrop { background: #202433a6; }
+    .dialog-head { display: flex; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--line); align-items: center; }
+    .dialog-head h2 { font-size: 1.7rem; }
+    .dialog-body { padding: 24px; }
+    .toast { position: fixed; z-index: 50; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; max-width: calc(100% - 28px); padding: 13px 20px; border-radius: 10px; box-shadow: 0 10px 30px #0003; font-size: .85rem; }
+    .toast[hidden] { display: none; }
+    /* 08 | RESPONSIVIDADE: reorganiza colunas e navegação em telas menores. */
+    @media (max-width: 1000px) {
+      .wrap { width: calc(100% - 48px); }
+      .hero-copy { padding-left: 24px; }
+      .nav { gap: 15px; }
+      .head { gap: 12px; }
+      .plan { padding: 20px; }
+      .kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 32px); }
+      .head { min-height: 0; padding: 12px 0; flex-wrap: wrap; }
+      .brand { font-size: 1.45rem; }
+      .brand-mark { width: 32px; height: 32px; font-size: 1.1rem; }
+      .role { max-width: 145px; }
+      .nav { width: 100%; justify-content: space-between; overflow: auto; gap: 8px; order: 3; border-top: 1px solid var(--line); padding-top: 6px; }
+      .nav button { white-space: nowrap; font-size: .73rem; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .hero-copy { padding: 38px 16px; gap: 17px; }
+      .hero-copy h1 { font-size: clamp(3.2rem,12vw,5rem); }
+      .hero-copy p { font-size: .96rem; }
+      .hero-art { min-height: 300px; }
+      .hero-art svg { max-width: 420px; }
+      .art-label { top: 10px; left: 16px; right: auto; font-size: .6rem; }
+      .art-caption { bottom: 8px; left: 16px; font-size: .68rem; }
+      .strip .wrap { font-size: .76rem; }
+      .section { padding: 40px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .plans { grid-template-columns: 1fr; }
+      .plan { border-right: 0; border-bottom: 1px solid var(--ink); }
+      .plan:last-child { border-bottom: 0; }
+      .benefits { grid-template-columns: 1fr; }
+      .benefit-intro { padding: 36px 20px 10px; }
+      .benefit-list { padding: 20px; }
+      .split, .benefit-grid { grid-template-columns: 1fr; }
+      .panel { padding: 16px; }
+      .kpi { padding: 14px; }
+      .dash { padding-top: 25px; }
+      .member-card { padding: 24px; }
+      .dialog-body { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Estrutura permanente. O JavaScript preenche o conteúdo e os menus conforme o perfil. -->
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="demo">DEMONSTRAÇÃO · Assinaturas, cobranças e benefícios fictícios · <a href="https://mossdigital.com.br/">MOSS Digital</a></div>
+  <header class="header">
+    <div class="wrap head">
+      <button class="brand" data-act="home" aria-label="Clube Prime, início"><span class="brand-mark" aria-hidden="true">✳</span> clubeprime<span style="color:#8271b5">.</span></button>
+      <nav class="nav" id="nav" aria-label="Menu principal"></nav>
+      <label class="sr" for="role">Ambiente demonstrativo</label>
+      <select class="role" id="role"><option value="visitor">Visitante</option><option value="member">Assinante</option><option value="admin">Administrador</option></select>
+    </div>
+  </header>
+  <main id="main"></main>
+  <footer class="footer"><div class="wrap between"><strong>clubeprime. — MOSS Digital</strong><span>Ambiente de demonstração. Nenhum pagamento real.</span><button class="btn outline mini" data-act="home">Voltar ao início ↑</button></div></footer>
+  <!-- Diálogo reutilizado pelos formulários e confirmação de ações. -->
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="btn outline mini" data-act="close" aria-label="Fechar janela">✕</button></div><div class="dialog-body" id="dialog-body"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>
+    'use strict';
+    // 01 | UTILITÁRIOS. Centraliza acesso ao HTML, segurança de texto e valores monetários.
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = cents => (Number(cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    const uid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2);
+    const iso = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+    const today = () => iso(new Date());
+    const dateBR = s => s ? s.split('-').reverse().join('/') : '—';
+    // Ajusta meses sem ultrapassar o último dia do mês de destino.
+    function plusMonths(value, count) {
+      const [y,m,d] = value.split('-').map(Number);
+      const first = new Date(y,m-1+count,1);
+      const last = new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+      first.setDate(Math.min(d,last));
+      return iso(first);
+    }
+    // 02 | DADOS INICIAIS. Preços em centavos; planos anuais são cobrados integralmente.
+    const seedPlans = [
+      {id:'essential',name:'Essencial',monthly:2990,annual:29900,desc:'Para começar a fazer parte.',features:['Conteúdo mensal selecionado','Ofertas dos parceiros','Comunidade de membros'],active:true},
+      {id:'plus',name:'Prime',monthly:5990,annual:59900,desc:'Mais possibilidades, todos os meses.',features:['Todos os benefícios Essencial','Encontros e oficinas exclusivas','Cupons premium','Acesso antecipado'],active:true},
+      {id:'black',name:'Signature',monthly:9990,annual:99900,desc:'Uma experiência de associação completa.',features:['Todos os benefícios Prime','Experiências especiais','Atendimento prioritário','Convites para eventos'],active:true}
+    ];
+    const seedBenefits = [
+      {id:'guide',name:'Guia exclusivo do mês',desc:'Um material de inspiração e organização para membros.',minimum:'essential',code:'GUIA-PRIME'},
+      {id:'partners',name:'Ofertas dos parceiros',desc:'Vantagens demonstrativas em estabelecimentos participantes.',minimum:'essential',code:'PARCEIRO10'},
+      {id:'workshop',name:'Oficina de criatividade',desc:'Encontro de aprendizagem com a comunidade.',minimum:'plus',code:'OFICINA-PRIME'},
+      {id:'early',name:'Acesso antecipado',desc:'Conheça novidades antes da abertura ao público.',minimum:'plus',code:'PRIME-ANTES'},
+      {id:'event',name:'Convite Signature',desc:'Uma experiência de evento para associados especiais.',minimum:'black',code:'SIGNATURE-VIP'},
+      {id:'priority',name:'Atendimento prioritário',desc:'Canal de suporte especial para membros Signature.',minimum:'black',code:'PRIORIDADE'}
+    ];
+    // O plano atual é registrado junto ao preço contratado, evitando alterações retroativas.
+    function initial() {
+      const now = today();
+      const members = [
+        {id:'m1',name:'Ana Martins',plan:'plus',cycle:'monthly',amount:5990,status:'active',due:plusMonths(now,1)},
+        {id:'m2',name:'Rafael Lima',plan:'essential',cycle:'monthly',amount:2990,status:'active',due:plusMonths(now,1)},
+        {id:'m3',name:'Camila Reis',plan:'black',cycle:'annual',amount:99900,status:'active',due:plusMonths(now,12)},
+        {id:'m4',name:'Bruno Costa',plan:'plus',cycle:'monthly',amount:5990,status:'late',due:plusMonths(now,-1)}
+      ];
+      return {plans:structuredClone(seedPlans),benefits:structuredClone(seedBenefits),members,payments:members.filter(m=>m.status==='active').map(m=>({id:'pay-'+m.id,member:m.id,name:m.name,plan:m.plan,amount:m.amount,date:now,kind:'Adesão inicial'})),claims:[],current:'m1'};
+    }
+    // 03 | ARMAZENAMENTO LOCAL. Nenhum dado é compartilhado entre aparelhos.
+    const KEY = 'moss-clube-prime-v1';
+    let state = initial();
+    let storageOK = true;
+    try {
+      const stored = localStorage.getItem(KEY);
+      if(stored) {
+        const parsed = JSON.parse(stored);
+        if(['plans','benefits','members','payments','claims'].every(k=>Array.isArray(parsed[k]))) state = parsed;
+      }
+    } catch (_) { storageOK = false; }
+    // Altera uma cópia do estado e confirma somente se o armazenamento aceitar os dados.
+    function commit(change) {
+      const next = structuredClone(state);
+      change(next);
+      try { if(storageOK) localStorage.setItem(KEY,JSON.stringify(next)); }
+      catch (_) { toast('Não foi possível salvar. Verifique o espaço do navegador.'); return false; }
+      state = next;
+      return true;
+    }
+    const plan = id => state.plans.find(p=>p.id===id);
+    const member = id => state.members.find(m=>m.id===id);
+    const current = () => member(state.current);
+    const effective = m => m.status==='active' && m.due<today() ? 'late' : m.status;
+    const statusName = s => ({active:'Ativa',late:'Vencida',cancelled:'Cancelada'})[s] || '—';
+    const cycleName = c => c==='annual' ? 'Anual' : 'Mensal';
+    const badge = m => `<span class="badge ${effective(m)}">${statusName(effective(m))}</span>`;
+    const planName = id => plan(id)?.name || 'Plano anterior';
+    // 04 | NAVEGAÇÃO E FEEDBACK. O seletor de perfil é somente uma simulação.
+    let role = 'visitor';
+    let tab = 'overview';
+    let billing = 'monthly';
+    let timer;
+    function toast(message) {
+      $('toast').textContent = message;
+      $('toast').hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(()=> $('toast').hidden=true,4000);
+    }
+    function dialog(title,html) {
+      $('dialog-title').textContent = title;
+      $('dialog-body').innerHTML = html;
+      if(!$('dialog').open) $('dialog').showModal();
+    }
+    function close() { if($('dialog').open) $('dialog').close(); }
+    function changeRole(value) {
+      role = ['visitor','member','admin'].includes(value) ? value : 'visitor';
+      tab = 'overview';
+      close();
+      render();
+      window.scrollTo(0,0);
+    }
+    // 05 | VITRINE. A ilustração SVG é autoral, não depende de imagens externas.
+    function art() {
+      return `<svg viewBox="0 0 600 500" role="img" aria-label="Ilustração de cartões de membro Clube Prime"><circle cx="300" cy="245" r="190" fill="none" stroke="#202433" stroke-opacity=".15"/><circle cx="300" cy="245" r="150" fill="none" stroke="#202433" stroke-opacity=".12"/><g transform="translate(127 100) rotate(-12 173 105)"><rect width="346" height="210" rx="23" fill="#f9f8f3" stroke="#202433" stroke-width="2"/><text x="24" y="40" font-family="Arial" font-size="19" font-weight="bold" fill="#202433">clubeprime.</text><text x="24" y="176" font-family="Arial" font-size="13" letter-spacing="3" fill="#202433">MEMBER / ESSENCIAL</text><circle cx="287" cy="59" r="25" fill="#d9f45a"/><path d="M287 42v34m-17-17h34m-29-12 24 24m0-24-24 24" stroke="#202433" stroke-width="3"/></g><g transform="translate(145 183) rotate(10 173 105)"><rect width="346" height="210" rx="23" fill="#202433"/><circle cx="275" cy="95" r="94" fill="none" stroke="#e0d9fa" stroke-opacity=".35"/><circle cx="275" cy="95" r="62" fill="none" stroke="#e0d9fa" stroke-opacity=".35"/><circle cx="275" cy="95" r="30" fill="#d9f45a"/><path d="M275 75v40m-20-20h40m-34-14 28 28m0-28-28 28" stroke="#202433" stroke-width="4"/><text x="26" y="43" font-family="Arial" font-size="24" font-weight="bold" fill="white">clubeprime.</text><text x="26" y="105" font-family="Georgia" font-size="31" font-style="italic" fill="#e0d9fa">Você faz</text><text x="26" y="140" font-family="Georgia" font-size="31" font-style="italic" fill="#e0d9fa">parte.</text><text x="26" y="181" font-family="Arial" font-size="12" letter-spacing="3" fill="#d9f45a">MEMBER / PRIME</text></g><g transform="translate(454 75)"><circle r="48" fill="#d9f45a" stroke="#202433" stroke-width="1.5"/><text x="0" y="-4" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#202433">MAIS</text><text x="0" y="13" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#202433">VALOR</text></g></svg>`;
+    }
+    // Mostra preços e periodicidade reais da simulação, sem confundir valor anual com parcela.
+    function planCards() {
+      return state.plans.filter(p=>p.active).map((p,i)=>`<article class="plan ${p.id==='plus'?'featured':''}"><div class="between"><span class="number">0${i+1}.</span>${p.id==='plus'?'<span class="badge">Plano destaque</span>':''}</div><h3>${esc(p.name)}</h3><p class="muted small">${esc(p.desc)}</p><div class="price">${money(p[billing])}<small> / ${billing==='annual'?'ano':'mês'}</small></div><p class="small muted">${billing==='annual'?'Cobrança anual integral simulada.':'Cobrança mensal simulada.'}</p><ul>${p.features.map(f=>`<li>✳ &nbsp; ${esc(f)}</li>`).join('')}</ul><button class="btn ${p.id==='plus'?'':'outline'}" data-act="subscribe" data-id="${esc(p.id)}">Escolher ${esc(p.name)} ↗</button></article>`).join('') || '<div class="empty">Nenhum plano disponível no momento.</div>';
+    }
+    function publicPage() {
+      return `<section class="hero"><div class="hero-copy"><span class="eyebrow">01 / Um clube feito para você</span><h1>Pertencer<br>faz a <em>diferença.</em></h1><p>Uma assinatura. Novas experiências, conteúdo selecionado e vantagens que acompanham o seu dia a dia.</p><div class="row"><button class="btn" data-act="plans">Descubra os planos ↗</button><button class="btn outline" data-act="member">Já sou membro</button></div><span class="small muted">Sem pagamento real • experiência demonstrativa</span></div><div class="hero-art"><span class="art-label">Clube Prime / edição 01</span>${art()}<span class="art-caption">Uma nova maneira de fazer parte.</span></div></section><div class="strip"><div class="wrap"><span>✳ &nbsp; BENEFÍCIOS EXCLUSIVOS</span><span>✳ &nbsp; PLANOS FLEXÍVEIS</span><span>✳ &nbsp; COMUNIDADE</span><span>✳ &nbsp; GESTÃO SIMPLES</span></div></div><section class="wrap section" id="plans"><div class="section-head"><div><span class="eyebrow muted">02 / Escolha seu jeito</span><h2>Um plano para cada fase.</h2></div><div class="switch" aria-label="Periodicidade"><button data-act="billing" data-id="monthly" aria-pressed="${billing==='monthly'}">Mensal</button><button data-act="billing" data-id="annual" aria-pressed="${billing==='annual'}">Anual</button></div></div><div class="plans">${planCards()}</div></section><section class="benefits" id="benefits"><div class="benefit-intro"><span class="eyebrow" style="color:var(--lime)">03 / Muito além de assinar</span><h2>Pequenos privilégios.<br>Grandes momentos.</h2><p>Experimente uma maneira mais organizada de receber conteúdo, vantagens e experiências.</p></div><div class="benefit-list">${state.benefits.map((b,i)=>`<div class="benefit-line"><span>${String(i+1).padStart(2,'0')}.</span><div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p></div></div>`).join('')}</div></section><section class="wrap section faq" id="faq"><span class="eyebrow muted">04 / Perguntas frequentes</span><h2>Antes de fazer parte.</h2><details><summary>Como funciona a assinatura?</summary><p>Escolha um plano e uma periodicidade. A demonstração cria um registro de associado e uma cobrança de teste.</p></details><details><summary>Posso cancelar ou trocar de plano?</summary><p>Sim, pelo painel do assinante. A troca de plano passa a valer na próxima renovação simulada. O cancelamento impede novas renovações e o acesso aos benefícios nesta demo.</p></details><details><summary>Os benefícios e pagamentos são reais?</summary><p>Não. Este modelo usa dados locais e códigos fictícios. Nenhuma cobrança, reserva ou oferta de parceiro é executada.</p></details></section>`;
+    }
+    // 06 | ASSINATURA. A adesão inicial exige confirmação explícita de simulação.
+    function subscribe(id) {
+      const p = plan(id);
+      if(!p?.active) return toast('Plano indisponível.');
+      dialog('Sua nova assinatura',`<form id="subscribe-form" data-id="${esc(id)}" class="stack"><div class="notice"><strong>${esc(p.name)} · ${money(p[billing])} / ${billing==='annual'?'ano':'mês'}</strong><p>Plano ${cycleName(billing).toLowerCase()} demonstrativo.</p></div><div class="field"><label for="join-name">Nome fictício</label><input id="join-name" name="name" maxlength="70" required placeholder="Ex.: João Exemplo"></div><div class="field"><label for="join-method">Forma simulada</label><select id="join-method" name="method"><option>Pix simulado</option><option>Cartão simulado</option></select></div><label class="check"><input type="checkbox" required name="accept"> Entendo que esta adesão é fictícia, sem cobrança ou dados financeiros reais.</label><button class="btn" type="submit">Confirmar assinatura de teste</button></form>`);
+    }
+    function createMember(form) {
+      const p = plan(form.dataset.id);
+      const d = new FormData(form);
+      const name = String(d.get('name')||'').trim();
+      if(!p?.active||!name||!d.has('accept')) return toast('Revise os dados da adesão.');
+      const m = {id:uid(),name,plan:p.id,cycle:billing,amount:p[billing],status:'active',due:plusMonths(today(),billing==='annual'?12:1)};
+      if(commit(s=>{s.members.unshift(m);s.current=m.id;s.payments.unshift({id:uid(),member:m.id,name:m.name,plan:m.plan,amount:m.amount,date:today(),kind:'Adesão simulada'});})) {
+        changeRole('member');
+        toast('Assinatura demonstrativa criada.');
+      }
+    }
+    // 07 | ÁREA DO ASSINANTE. Controle de plano, vencimento, histórico e benefícios.
+    function tabs(items) { return `<nav class="tabs" aria-label="Seções do painel">${items.map(([id,label])=>`<button data-act="tab" data-id="${id}" aria-pressed="${tab===id}">${label}</button>`).join('')}</nav>`; }
+    function memberPage() {
+      const m = current();
+      const picker = `<div class="field"><label for="member-select">Associado de demonstração</label><select id="member-select">${state.members.map(x=>`<option value="${esc(x.id)}" ${x.id===state.current?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`;
+      if(!m) return `<div class="wrap dash"><div class="empty">Nenhuma assinatura selecionada. <button class="btn" data-act="home">Conhecer planos</button></div></div>`;
+      let content;
+      if(tab==='benefits') content=memberBenefits(m);
+      else if(tab==='history') content=paymentTable(state.payments.filter(p=>p.member===m.id));
+      else if(tab==='subscription') content=subscriptionPanel(m);
+      else content=`<div class="split"><div class="member-card"><div class="between"><strong style="font-size:1.3rem">clubeprime. ✳</strong>${badge(m)}</div><div><p class="eyebrow">Membro / ${esc(planName(m.plan))}</p><h2>${esc(m.name)}</h2></div><div class="between"><span class="small">Próximo vencimento<br><strong>${dateBR(m.due)}</strong></span><span class="small">${cycleName(m.cycle)}<br><strong>${money(m.amount)}</strong></span></div></div><div class="panel stack"><span class="eyebrow muted">Sua experiência</span><h3>Gerencie sua associação</h3><p class="muted">Consulte benefícios, acompanhe pagamentos de teste e ajuste o plano.</p><button class="btn" data-act="tab" data-id="benefits">Explorar benefícios ↗</button><button class="btn outline" data-act="tab" data-id="subscription">Minha assinatura</button></div></div><div class="panel" style="margin-top:15px"><div class="between"><h3>Últimas movimentações</h3><button class="btn outline mini" data-act="tab" data-id="history">Ver histórico</button></div>${paymentTable(state.payments.filter(p=>p.member===m.id).slice(0,3))}</div>`;
+      return `<div class="wrap dash"><div class="between dash-title"><div><span class="eyebrow muted">Área do associado</span><h2>Olá, ${esc(m.name.split(' ')[0])}.</h2><p class="muted">Seu clube, em um só lugar.</p></div>${picker}</div>${tabs([['overview','Visão geral'],['benefits','Benefícios'],['subscription','Minha assinatura'],['history','Pagamentos']])}${content}</div>`;
+    }
+    // Cada benefício tem um nível mínimo; planos superiores herdam os níveis anteriores.
+    function eligible(m,b) {
+      const rank = {essential:0,plus:1,black:2};
+      return effective(m)==='active' && (rank[m.plan]??-1)>=(rank[b.minimum]??99);
+    }
+    function memberBenefits(m) {
+      return `<div class="benefit-grid">${state.benefits.map(b=>{const claimed=state.claims.find(c=>c.member===m.id&&c.benefit===b.id);const ok=eligible(m,b);return `<article class="benefit-card"><span class="eyebrow">${esc(planName(b.minimum))}+</span><h3>${esc(b.name)}</h3><p class="muted small">${esc(b.desc)}</p>${ok?`<button class="btn ${claimed?'outline':''}" data-act="claim" data-id="${esc(b.id)}">${claimed?'Ver código de teste':'Resgatar benefício'} ↗</button>`:'<span class="badge">Indisponível no seu plano ou situação</span>'}</article>`;}).join('')}</div>`;
+    }
+    function subscriptionPanel(m) {
+      return `<div class="panel stack"><div class="between"><h3>Plano ${esc(planName(m.plan))}</h3>${badge(m)}</div><p>${money(m.amount)} por ${m.cycle==='annual'?'ano':'mês'} · Vencimento: ${dateBR(m.due)}</p>${m.pending?`<div class="notice">Troca agendada para ${esc(planName(m.pending.plan))}, ${cycleName(m.pending.cycle).toLowerCase()}, na próxima renovação.</div>`:''}<div class="row">${effective(m)!=='cancelled'?`<button class="btn" data-act="renew" data-id="${esc(m.id)}">Simular renovação</button><button class="btn outline" data-act="change-plan">Trocar plano</button><button class="btn danger" data-act="cancel" data-id="${esc(m.id)}">Cancelar assinatura</button>`:'<button class="btn" data-act="home">Escolher nova assinatura</button>'}</div><p class="small muted">Renovação manual de teste. Nenhum valor será debitado. Cancelamento imediato na demonstração, sem estorno.</p></div>`;
+    }
+    // Renova a partir do vencimento ou de hoje se já estiver vencido; troca agendada só vale nesse momento.
+    function renew(id) {
+      const m=member(id);
+      if(!m||effective(m)==='cancelled'||(role==='member'&&state.current!==id)||!['member','admin'].includes(role)) return;
+      const pending=m.pending;
+      const nextPlan=pending?plan(pending.plan):plan(m.plan);
+      if(pending&&!nextPlan?.active) return toast('O plano agendado está indisponível. Altere a escolha antes de renovar.');
+      const cycle=pending?.cycle||m.cycle;
+      const amount=pending?nextPlan[cycle]:m.amount;
+      dialog('Renovação de teste',`<form class="stack" id="renew-form" data-id="${esc(id)}"><p><strong>${esc(m.name)}</strong> · ${money(amount)} / ${cycle==='annual'?'ano':'mês'}</p><p class="muted">A simulação registra um novo pagamento e prolonga a validade. Nenhuma cobrança será feita.</p><label class="check"><input name="accept" type="checkbox" required> Confirmo a renovação simulada.</label><button class="btn" type="submit">Registrar renovação</button></form>`);
+    }
+    function applyRenew(form) {
+      const m=member(form.dataset.id);
+      if(!m||effective(m)==='cancelled'||!['member','admin'].includes(role)||(role==='member'&&state.current!==m.id)||!new FormData(form).has('accept')) return;
+      const p=m.pending?plan(m.pending.plan):null;
+      if(m.pending&&!p?.active) return toast('Plano agendado indisponível.');
+      const cycle=m.pending?.cycle||m.cycle;
+      const amount=p?p[cycle]:m.amount;
+      const nextDue=plusMonths(m.due>today()?m.due:today(),cycle==='annual'?12:1);
+      if(commit(s=>{const x=s.members.find(a=>a.id===m.id);if(p)x.plan=p.id;x.cycle=cycle;x.amount=amount;x.due=nextDue;x.status='active';delete x.pending;s.payments.unshift({id:uid(),member:x.id,name:x.name,plan:x.plan,amount,date:today(),kind:'Renovação simulada'});})) {close();render();toast('Renovação registrada.');}
+    }
+    function paymentTable(list) {
+      if(!list.length) return '<div class="empty">Nenhum pagamento demonstrativo registrado.</div>';
+      return `<div class="table-scroll"><table><thead><tr><th>Data</th><th>Associado</th><th>Movimentação</th><th>Plano</th><th>Valor</th></tr></thead><tbody>${list.map(p=>`<tr><td>${dateBR(p.date)}</td><td>${esc(p.name)}</td><td>${esc(p.kind)}</td><td>${esc(planName(p.plan))}</td><td><strong>${money(p.amount)}</strong></td></tr>`).join('')}</tbody></table></div>`;
+    }
+    // 08 | ADMINISTRAÇÃO. Receita registrada e recorrência estimada são indicadores diferentes.
+    function metrics() {
+      const active=state.members.filter(m=>effective(m)==='active');
+      const late=state.members.filter(m=>effective(m)==='late');
+      const mrr=Math.round(active.reduce((sum,m)=>sum+m.amount/(m.cycle==='annual'?12:1),0));
+      const month=today().slice(0,7);
+      const revenue=state.payments.filter(p=>p.date.startsWith(month)).reduce((sum,p)=>sum+p.amount,0);
+      return {active,late,mrr,revenue};
+    }
+    function kpi(label,value,desc) { return `<div class="kpi"><span class="eyebrow">${label}</span><strong>${value}</strong><span class="small muted">${desc}</span></div>`; }
+    function memberTable(list) {
+      return `<div class="table-scroll"><table><thead><tr><th>Associado</th><th>Plano</th><th>Vencimento</th><th>Situação</th><th>Ações</th></tr></thead><tbody>${list.map(m=>`<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(planName(m.plan))}<br><span class="small muted">${cycleName(m.cycle)} · ${money(m.amount)}</span></td><td>${dateBR(m.due)}</td><td>${badge(m)}</td><td><div class="row">${effective(m)!=='cancelled'?`<button class="btn outline mini" data-act="renew" data-id="${esc(m.id)}">Renovar</button><button class="btn danger mini" data-act="cancel" data-id="${esc(m.id)}">Cancelar</button>`:'—'}</div></td></tr>`).join('')}</tbody></table></div>`;
+    }
+    function adminPage() {
+      const m=metrics();
+      let body;
+      if(tab==='members') body=`<div class="panel stack"><div class="between"><h3>Associados cadastrados</h3><button class="btn" data-act="new-member">+ Novo associado</button></div><div class="field"><label for="member-search">Pesquisar nome ou situação</label><input id="member-search" placeholder="Ex.: Ana ou vencida"></div><div id="members-table">${memberTable(state.members)}</div></div>`;
+      else if(tab==='plans') body=`<div class="panel stack"><h3>Planos e preços</h3><p class="small muted">Preços atualizados valem para novas adesões ou trocas de plano. Contratos existentes mantêm seu valor.</p><div class="table-scroll"><table><thead><tr><th>Plano</th><th>Mensal</th><th>Anual</th><th>Disponível</th><th>Ação</th></tr></thead><tbody>${state.plans.map(p=>`<tr><td><strong>${esc(p.name)}</strong></td><td>${money(p.monthly)}</td><td>${money(p.annual)}</td><td>${p.active?'Sim':'Não'}</td><td><button class="btn outline mini" data-act="edit-plan" data-id="${esc(p.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></div>`;
+      else if(tab==='benefits') body=`<div class="panel stack"><div class="between"><h3>Benefícios do clube</h3><button class="btn" data-act="new-benefit">+ Novo benefício</button></div><div class="table-scroll"><table><thead><tr><th>Benefício</th><th>Plano mínimo</th><th>Resgates</th><th>Ação</th></tr></thead><tbody>${state.benefits.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(planName(b.minimum))}</td><td>${state.claims.filter(c=>c.benefit===b.id).length}</td><td><button class="btn outline mini" data-act="edit-benefit" data-id="${esc(b.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></div>`;
+      else if(tab==='finance') body=`<div class="panel stack"><div class="between"><h3>Pagamentos registrados</h3><button class="btn outline" data-act="export-payments">Exportar CSV</button></div>${paymentTable(state.payments)}</div>`;
+      else if(tab==='reports') body=`<div class="panel stack"><h3>Relatórios e cópias</h3><p class="muted">Arquivos locais com dados fictícios. A cópia JSON não é uma sincronização com servidor.</p><div class="row"><button class="btn" data-act="export-members">Associados CSV</button><button class="btn outline" data-act="export-payments">Pagamentos CSV</button><button class="btn outline" data-act="backup">Backup JSON</button><button class="btn danger" data-act="reset">Restaurar demonstração</button></div></div>`;
+      else body=`<div class="kpis">${kpi('Associados ativos',m.active.length,'Assinaturas em dia')}${kpi('Recorrência mensal',money(m.mrr),'Estimativa de receita ativa')}${kpi('Vencidas',m.late.length,'Precisam de renovação')}${kpi('Recebimentos do mês',money(m.revenue),'Registros de teste, não caixa real')}</div><div class="split"><div class="panel stack"><h3>Distribuição de planos ativos</h3>${state.plans.map(p=>{const n=m.active.filter(x=>x.plan===p.id).length;return `<div><div class="between small"><strong>${esc(p.name)}</strong><span>${n} associado(s)</span></div><div class="bar"><div style="width:${m.active.length?n/m.active.length*100:0}%"></div></div></div>`;}).join('')}</div><div class="panel stack"><span class="eyebrow muted">Acompanhamento</span><h3>Renovações pendentes</h3>${m.late.length?m.late.map(x=>`<div class="between"><span>${esc(x.name)}<br><span class="small muted">${dateBR(x.due)}</span></span><button class="btn outline mini" data-act="renew" data-id="${esc(x.id)}">Renovar</button></div>`).join(''):'<p class="muted">Todos os associados ativos estão em dia.</p>'}</div></div><div class="panel" style="margin-top:15px"><div class="between"><h3>Associados recentes</h3><button class="btn outline mini" data-act="tab" data-id="members">Ver todos</button></div>${memberTable(state.members.slice(0,5))}</div>`;
+      return `<div class="wrap dash"><div class="dash-title"><span class="eyebrow muted">Administração / operações</span><h2>O clube em números.</h2><p class="muted">Controle de mensalidades, associados e benefícios.</p></div>${tabs([['overview','Visão geral'],['members','Associados'],['plans','Planos'],['benefits','Benefícios'],['finance','Financeiro'],['reports','Relatórios']])}${body}</div>`;
+    }
+    // 09 | FORMULÁRIOS ADMINISTRATIVOS. Validações também são executadas no envio.
+    function planOptions(selected='') { return state.plans.filter(p=>p.active||p.id===selected).map(p=>`<option value="${esc(p.id)}" ${p.id===selected?'selected':''}>${esc(p.name)}</option>`).join(''); }
+    function editPlan(id) {
+      const p=plan(id); if(!p||role!=='admin')return;
+      dialog('Editar plano',`<form id="plan-form" data-id="${esc(id)}" class="stack"><div class="field"><label for="plan-name">Nome</label><input id="plan-name" name="name" required maxlength="40" value="${esc(p.name)}"></div><div class="field"><label for="plan-month">Valor mensal (R$)</label><input id="plan-month" name="monthly" type="number" min="1" max="100000" step=".01" value="${p.monthly/100}" required></div><div class="field"><label for="plan-year">Valor anual integral (R$)</label><input id="plan-year" name="annual" type="number" min="1" max="100000" step=".01" value="${p.annual/100}" required></div><div class="field"><label for="plan-desc">Descrição</label><textarea id="plan-desc" name="desc" required maxlength="150">${esc(p.desc)}</textarea></div><label class="check"><input type="checkbox" name="active" ${p.active?'checked':''}> Disponível para novas assinaturas</label><button class="btn" type="submit">Salvar plano</button></form>`);
+    }
+    function benefitForm(id='') {
+      if(role!=='admin')return;const b=state.benefits.find(x=>x.id===id);
+      dialog(b?'Editar benefício':'Novo benefício',`<form id="benefit-form" data-id="${esc(id)}" class="stack"><div class="field"><label for="b-name">Nome</label><input id="b-name" name="name" required maxlength="80" value="${esc(b?.name||'')}"></div><div class="field"><label for="b-desc">Descrição</label><textarea id="b-desc" name="desc" required maxlength="240">${esc(b?.desc||'')}</textarea></div><div class="field"><label for="b-plan">Plano mínimo</label><select id="b-plan" name="minimum">${state.plans.map(p=>`<option value="${esc(p.id)}" ${p.id===b?.minimum?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div><div class="field"><label for="b-code">Código de resgate fictício</label><input id="b-code" name="code" required maxlength="32" pattern="[A-Za-z0-9-]+" value="${esc(b?.code||'')}"></div><button class="btn" type="submit">Salvar benefício</button></form>`);
+    }
+    function newMember() {
+      if(role!=='admin')return;
+      dialog('Cadastrar associado',`<form id="admin-member-form" class="stack"><div class="field"><label for="a-name">Nome fictício</label><input id="a-name" name="name" maxlength="70" required></div><div class="field"><label for="a-plan">Plano</label><select id="a-plan" name="plan" required>${planOptions()}</select></div><div class="field"><label for="a-cycle">Periodicidade</label><select id="a-cycle" name="cycle"><option value="monthly">Mensal</option><option value="annual">Anual</option></select></div><button class="btn" type="submit">Cadastrar e registrar adesão simulada</button></form>`);
+    }
+    // 10 | EXPORTAÇÃO. Protege células de planilha contra interpretação de fórmulas.
+    function download(name,content,type) {
+      const url=URL.createObjectURL(new Blob([content],{type}));
+      const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+    function csv(name,rows) {
+      const cell=value=>{let s=String(value??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+      download(name,'\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+    }
+    // 11 | RENDERIZAÇÃO. Mantém os menus sincronizados com o ambiente selecionado.
+    function render() {
+      $('role').value=role;
+      $('nav').innerHTML=role==='visitor'?'<button data-act="plans">Planos</button><button data-act="benefits">Benefícios</button><button data-act="faq">Como funciona</button><button data-act="member">Área do membro ↗</button>':'<button data-act="home">Site público</button><button data-act="tab" data-id="overview">Visão geral</button><button data-act="'+(role==='member'?'admin':'member')+'">'+(role==='member'?'Gestão demo':'Área do membro')+' ↗</button>';
+      $('main').innerHTML=role==='visitor'?publicPage():role==='member'?memberPage():adminPage();
+    }
+    // 12 | EVENTOS DE CLIQUE. Cada data-act aponta para uma operação neste bloco.
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+      const action=b.dataset.act,id=b.dataset.id;
+      if(action==='close')return close();
+      if(action==='home')return changeRole('visitor');
+      if(action==='member')return changeRole('member');
+      if(action==='admin')return changeRole('admin');
+      if(['plans','benefits','faq'].includes(action)){if(role!=='visitor')changeRole('visitor');return $(action)?.scrollIntoView({block:'start'});}
+      if(action==='billing'&&role==='visitor'&&['monthly','annual'].includes(id)){billing=id;const y=window.scrollY;render();window.scrollTo(0,y);return;}
+      if(action==='subscribe'&&role==='visitor')return subscribe(id);
+      if(action==='tab'&&role!=='visitor'){tab=id;render();window.scrollTo(0,0);return;}
+      if(action==='renew')return renew(id);
+      if(action==='cancel'&&['member','admin'].includes(role)){
+        const m=member(id);if(!m||effective(m)==='cancelled'||(role==='member'&&m.id!==state.current))return;
+        if(confirm('Cancelar esta assinatura demonstrativa imediatamente? Não haverá estorno nem nova renovação.'))if(commit(s=>{const x=s.members.find(a=>a.id===id);x.status='cancelled';delete x.pending;})){render();toast('Assinatura cancelada.');}return;
+      }
+      if(action==='change-plan'&&role==='member'){
+        const m=current();if(!m||effective(m)==='cancelled')return;
+        return dialog('Trocar na próxima renovação',`<form id="change-plan-form" class="stack"><p class="muted">A alteração será aplicada e cobrada apenas na próxima renovação de teste.</p><div class="field"><label for="new-plan">Novo plano</label><select id="new-plan" name="plan">${planOptions(m.pending?.plan||m.plan)}</select></div><div class="field"><label for="new-cycle">Periodicidade</label><select id="new-cycle" name="cycle"><option value="monthly" ${m.cycle==='monthly'?'selected':''}>Mensal</option><option value="annual" ${m.cycle==='annual'?'selected':''}>Anual</option></select></div><button class="btn" type="submit">Agendar alteração</button></form>`);
+      }
+      if(action==='claim'&&role==='member'){
+        const m=current(),benefit=state.benefits.find(x=>x.id===id);if(!m||!benefit||!eligible(m,benefit))return toast('Benefício indisponível.');
+        if(!state.claims.some(c=>c.member===m.id&&c.benefit===id))if(!commit(s=>s.claims.push({member:m.id,benefit:id,date:today()})))return;
+        render();return dialog('Seu benefício de teste',`<div class="stack"><h3>${esc(benefit.name)}</h3><div class="notice"><strong>${esc(benefit.code)}</strong></div><p>Este código é apenas ilustrativo e não poderá ser usado em lojas ou eventos reais.</p></div>`);
+      }
+      if(role!=='admin')return;
+      if(action==='new-member')return newMember();
+      if(action==='edit-plan')return editPlan(id);
+      if(action==='new-benefit')return benefitForm();
+      if(action==='edit-benefit')return benefitForm(id);
+      if(action==='export-members')return csv('clube-associados.csv',[['Nome','Plano','Periodicidade','Valor em reais','Vencimento','Situação'],...state.members.map(m=>[m.name,planName(m.plan),cycleName(m.cycle),(m.amount/100).toFixed(2),m.due,statusName(effective(m))])]);
+      if(action==='export-payments')return csv('clube-pagamentos.csv',[['Data','Associado','Movimentação','Valor em reais'],...state.payments.map(p=>[p.date,p.name,p.kind,(p.amount/100).toFixed(2)])]);
+      if(action==='backup')return download('clube-prime-demo.json',JSON.stringify(state,null,2),'application/json');
+      if(action==='reset'&&confirm('Apagar os registros locais e restaurar os dados de exemplo?'))if(commit(s=>Object.assign(s,initial()))){render();toast('Demonstração restaurada.');}
+    });
+    // 13 | EVENTOS DE ENVIO. Valida entradas e preserva valores contratados anteriormente.
+    document.addEventListener('submit',e=>{
+      const f=e.target;if(!f.id)return;e.preventDefault();
+      const d=new FormData(f),v=n=>String(d.get(n)||'').trim();
+      if(f.id==='subscribe-form'&&role==='visitor')return createMember(f);
+      if(f.id==='renew-form')return applyRenew(f);
+      if(f.id==='change-plan-form'&&role==='member'){
+        const m=current(),p=plan(v('plan')),cycle=v('cycle');
+        if(!m||effective(m)==='cancelled'||!p?.active||!['monthly','annual'].includes(cycle))return toast('Selecione um plano válido.');
+        if(commit(s=>s.members.find(x=>x.id===m.id).pending={plan:p.id,cycle})){close();render();toast('Troca agendada para a renovação.');}return;
+      }
+      if(role!=='admin')return;
+      if(f.id==='plan-form'){
+        const p=plan(f.dataset.id),monthly=Math.round(Number(v('monthly'))*100),annual=Math.round(Number(v('annual'))*100);
+        if(!p||!v('name')||!v('desc')||!Number.isFinite(monthly)||!Number.isFinite(annual)||monthly<100||annual<100||monthly>10000000||annual>10000000)return toast('Revise os valores.');
+        if(commit(s=>Object.assign(s.plans.find(x=>x.id===p.id),{name:v('name'),desc:v('desc'),monthly,annual,active:d.has('active')}))){close();render();toast('Plano atualizado.');}return;
+      }
+      if(f.id==='benefit-form'){
+        const old=state.benefits.find(x=>x.id===f.dataset.id),name=v('name'),desc=v('desc'),minimum=v('minimum'),code=v('code').toUpperCase();
+        if(!name||!desc||!plan(minimum)||!/^[A-Z0-9-]{1,32}$/.test(code))return toast('Revise o benefício.');
+        const b={id:old?.id||uid(),name,desc,minimum,code};
+        if(commit(s=>s.benefits=old?s.benefits.map(x=>x.id===b.id?b:x):[...s.benefits,b])){close();render();toast('Benefício salvo.');}return;
+      }
+      if(f.id==='admin-member-form'){
+        const p=plan(v('plan')),cycle=v('cycle'),name=v('name');
+        if(!p?.active||!name||!['monthly','annual'].includes(cycle))return toast('Revise o cadastro.');
+        const m={id:uid(),name,plan:p.id,cycle,amount:p[cycle],status:'active',due:plusMonths(today(),cycle==='annual'?12:1)};
+        if(commit(s=>{s.members.unshift(m);s.payments.unshift({id:uid(),member:m.id,name:m.name,plan:m.plan,amount:m.amount,date:today(),kind:'Adesão simulada'});})){close();render();toast('Associado cadastrado.');}
+      }
+    });
+    // 14 | CAMPOS DE SELEÇÃO E BUSCA. Filtra associados sem modificar registros.
+    document.addEventListener('change',e=>{
+      const t=e.target;
+      if(t.id==='role')return changeRole(t.value);
+      if(t.id==='member-select'&&role==='member'&&member(t.value)&&commit(s=>s.current=t.value))render();
+    });
+    document.addEventListener('input',e=>{
+      if(e.target.id!=='member-search'||role!=='admin')return;
+      const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      const q=norm(e.target.value.trim());
+      $('members-table').innerHTML=memberTable(state.members.filter(m=>norm(m.name+' '+planName(m.plan)+' '+statusName(effective(m))).includes(q)));
+    });
+    // 15 | INICIALIZAÇÃO. Desenha a página e informa eventual restrição do navegador.
+    render();
+    if(!storageOK)toast('Armazenamento bloqueado: alterações apenas nesta sessão.');
+  </script>
+</body>
+</html>
