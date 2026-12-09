@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- 01 | Metadados, acessibilidade e identidade da demonstração. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="MetalForma — modelo de site para serralheria e estruturas metálicas, desenvolvido pela MOSS Digital.">
+  <title>MetalForma — O aço toma forma.</title>
+  <style>
+    /* 02 | PALETA: personalize a identidade visual nestas variáveis. */
+    :root {
+      --navy:#14232d; /* Azul-aço principal. */
+      --deep:#0b1821; /* Fundo do hero e da calculadora. */
+      --copper:#c65d32; /* Cobre queimado, detalhe industrial. */
+      --bright:#f5a77d; /* Cobre claro para texto em fundo escuro. */
+      --steel:#8c969d; /* Titânio. */
+      --paper:#e8e4dd; /* Concreto claro. */
+      --white:#fff; /* Superfícies de leitura. */
+      --muted:#53646e; /* Texto secundário claro. */
+      --line:#c9c9c2; /* Divisórias. */
+      --max:1240px; /* Limite horizontal das seções. */
+    }
+    /* 03 | BASE: normalização, tipografia e foco visível. */
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:84px; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--paper); color:var(--navy); line-height:1.6; }
+    h1,h2,h3,p,figure { margin:0; }
+    h1,h2,h3 { line-height:1.06; letter-spacing:-.045em; }
+    a { color:inherit; text-decoration:none; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    img { display:block; width:100%; }
+    [hidden] { display:none!important; }
+    :focus-visible { outline:3px solid #ea8c5b; outline-offset:4px; }
+    .wrap { width:min(var(--max),calc(100% - 64px)); margin-inline:auto; }
+    .micro { font:700 11px/1.5 ui-monospace,Consolas,monospace; text-transform:uppercase; letter-spacing:.15em; }
+    .muted { color:var(--muted); }
+    .skip { position:fixed; top:-100px; left:12px; z-index:100; padding:12px; background:white; }
+    .skip:focus { top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:49px; padding:12px 20px; border:1px solid transparent; background:#ad4927; color:#fff; font-weight:700; text-align:center; transition:transform .18s,background .18s; }
+    .btn:hover { background:#a84624; transform:translateY(-2px); }
+    .btn.light { background:var(--white); color:var(--navy); border-color:var(--line); }
+    .btn.light:hover { background:#f1ede7; }
+    .btn.outline { background:transparent; border-color:#8b9aa3; color:white; }
+    .btn.outline:hover { background:#31424e; }
+    .btn:disabled,.btn[aria-disabled="true"] { opacity:.5; pointer-events:none; transform:none; }
+    .section { padding:90px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:28px; margin-bottom:34px; }
+    .section-head h2 { font-size:clamp(34px,5vw,65px); max-width:750px; }
+    .section-head p { max-width:360px; color:var(--muted); }
+    .eyebrow { color:#9a4424; margin-bottom:12px; }
+    /* 04 | NAVEGAÇÃO: barra técnica e menu móvel. */
+    .notice { background:#09151d; color:#c9d1d5; text-align:center; padding:7px 16px; font-size:11px; }
+    header { position:sticky; top:0; z-index:20; background:var(--navy); color:white; border-bottom:1px solid #ffffff25; }
+    .nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; font-size:25px; font-weight:900; letter-spacing:-.06em; white-space:nowrap; }
+    .brand b { color:var(--bright); }
+    .brand-icon { width:39px; height:39px; flex:none; }
+    nav { display:flex; gap:23px; align-items:center; font-size:13px; font-weight:700; }
+    nav a:not(.btn):hover { color:var(--bright); }
+    .menu-toggle { display:none; border:1px solid #82939e; background:transparent; color:white; padding:8px 12px; }
+    /* 05 | HERO: composição dividida com diagonal e fotografia de referência. */
+    .hero { background:var(--deep); color:white; overflow:hidden; position:relative; }
+    .hero-grid { display:grid; grid-template-columns:1.03fr .97fr; min-height:550px; align-items:stretch; }
+    .hero-copy { padding:80px 36px 68px 0; display:flex; flex-direction:column; justify-content:center; }
+    .hero-copy .micro { color:var(--bright); margin-bottom:22px; }
+    .hero h1 { font-size:clamp(55px,8vw,108px); line-height:.93; text-transform:uppercase; letter-spacing:-.085em; }
+    .hero h1 span { display:block; color:var(--bright); }
+    .hero-copy p:not(.micro) { max-width:490px; margin:25px 0 30px; color:#d3dce0; font-size:17px; }
+    .actions { display:flex; flex-wrap:wrap; gap:11px; }
+    .hero-photo { position:relative; min-height:420px; background:#253843; overflow:hidden; clip-path:polygon(12% 0,100% 0,100% 100%,0 100%); }
+    .hero-photo img { position:absolute; inset:0; height:100%; object-fit:cover; }
+    .hero-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,#08141dd9); pointer-events:none; }
+    .photo-label { position:absolute; left:24px; right:18px; bottom:18px; z-index:2; font-size:11px; color:white; background:#0b1821d9; padding:8px 11px; }
+    .blueprint { position:absolute; inset:0; width:100%; height:100%; color:#91abb9; background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 30px); }
+    .blueprint text { fill:currentColor; font:12px monospace; }
+    .hero-bar { background:var(--navy); color:#d2d9dc; border-top:1px solid #ffffff25; }
+    .hero-bar .wrap { display:grid; grid-template-columns:repeat(3,1fr); }
+    .hero-bar span { padding:19px 12px; border-right:1px solid #ffffff25; text-align:center; font-size:12px; font-weight:700; }
+    .hero-bar span:last-child { border:0; }
+    .hero-bar b { color:var(--bright); margin-right:8px; }
+    /* 06 | GALERIA: mosaico editorial assimétrico e filtros. */
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+    .filter { background:transparent; border:1px solid #929b9e; padding:9px 15px; color:var(--navy); font-weight:700; }
+    .filter[aria-pressed="true"] { color:white; background:var(--navy); border-color:var(--navy); }
+    .gallery { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; }
+    .project { grid-column:span 5; background:white; border:1px solid var(--line); min-width:0; }
+    .project:nth-child(1),.project:nth-child(4) { grid-column:span 7; }
+    .project-media { height:260px; overflow:hidden; position:relative; background:#263944; }
+    .project-media img { position:absolute; inset:0; height:100%; object-fit:cover; }
+    .project-media .photo-label { left:12px; bottom:10px; right:auto; max-width:calc(100% - 24px); }
+    .project-body { padding:23px; display:grid; gap:12px; }
+    .project-body h3 { font-size:30px; }
+    .project-body p { color:var(--muted); font-size:14px; }
+    .project-body .btn { justify-self:start; }
+    .project-number { color:#9a4424; }
+    /* 07 | PROCESSO: linha visual de etapas. */
+    .process { background:white; border-block:1px solid var(--line); }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
+    .step { padding:26px; border-right:1px solid var(--line); }
+    .step:last-child { border:0; }
+    .step strong { font-size:42px; color:#a34d2c; font-weight:400; }
+    .step h3 { font-size:22px; margin:14px 0 9px; }
+    .step p { font-size:14px; color:var(--muted); }
+    /* 08 | ORÇAMENTO: formulário e resultado em painéis contrastantes. */
+    .quote { background:var(--deep); color:white; }
+    .quote .eyebrow { color:var(--bright); }
+    .quote-result .eyebrow { color:#9a4424; } /* Contraste no painel claro. */
+    .quote .section-head p { color:#c6d0d6; }
+    .quote-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:0; border:1px solid #536471; }
+    .quote-form { padding:32px; background:#152630; min-width:0; }
+    .quote-form h3,.quote-result h3 { font-size:27px; margin-bottom:22px; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .field { display:grid; gap:7px; min-width:0; }
+    .field.full { grid-column:1/-1; }
+    .field label,.field legend { color:#e4e9eb; font-size:13px; font-weight:700; }
+    .field input,.field select,.field textarea { width:100%; background:#0b1821; border:1px solid #71838e; color:white; border-radius:0; min-height:45px; padding:10px 11px; }
+    .field textarea { min-height:78px; resize:vertical; }
+    .field small { color:#c2cdd3; font-size:12px; }
+    .form-note { font-size:12px; color:#bfcbd1; margin-top:19px; }
+    .quote-result { background:#e8e4dd; color:var(--navy); padding:32px; display:flex; flex-direction:column; gap:15px; min-width:0; }
+    .quote-result h3 { margin:0; }
+    .diagram { background:#f8f7f4; border:1px solid #b8bfc0; min-height:180px; display:grid; place-items:center; }
+    .diagram svg { width:100%; height:180px; max-width:420px; }
+    .result-meta { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .result-meta div { border-top:1px solid #a5b0b5; padding-top:10px; min-width:0; }
+    .result-meta span { display:block; color:var(--muted); font-size:12px; }
+    .result-meta b { font-size:20px; overflow-wrap:anywhere; }
+    .amount { font-size:clamp(31px,4.6vw,52px); font-weight:900; line-height:1.02; letter-spacing:-.055em; overflow-wrap:anywhere; }
+    .result-caption { color:var(--muted); font-size:12px; }
+    .error { color:#a33318; font-weight:700; font-size:14px; }
+    .quote-result .actions { margin-top:auto; }
+    /* 09 | PERGUNTAS, CONTATO E CRÉDITOS. */
+    .faq-grid { display:grid; grid-template-columns:.75fr 1.25fr; gap:60px; }
+    .faq-grid h2 { font-size:clamp(36px,4.5vw,58px); }
+    details { border-bottom:1px solid var(--line); padding:14px 0; }
+    summary { cursor:pointer; font-weight:700; }
+    details p { color:var(--muted); margin:10px 0; font-size:14px; }
+    .final-cta { background:#ad4927; color:#fff; padding:46px 0; }
+    .final-cta .wrap { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+    .final-cta h2 { font-size:clamp(30px,4vw,52px); }
+    .final-cta p { margin-top:10px; }
+    footer { background:var(--navy); color:#d4dce0; padding:35px 0; font-size:13px; }
+    footer .foot-grid { display:flex; align-items:start; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+    footer details { border-color:#60727c; }
+    footer details p,footer li { color:#c5d0d6; }
+    footer a:not(.brand) { text-decoration:underline; text-underline-offset:3px; }
+    footer li { margin:8px 0; overflow-wrap:anywhere; }
+    /* 10 | RESPONSIVIDADE: tablets e celulares, sem rolagem lateral. */
+    @media(max-width:950px) {
+      .wrap { width:calc(100% - 40px); }
+      nav { gap:13px; }
+      .hero-grid { grid-template-columns:1fr 1fr; min-height:480px; }
+      .hero-copy { padding:55px 20px 55px 0; }
+      .hero h1 { font-size:clamp(47px,8.2vw,80px); }
+      .project-media { height:220px; }
+      .step { padding:20px; }
+    }
+    @media(max-width:740px) {
+      .wrap { width:calc(100% - 32px); }
+      .nav { min-height:63px; }
+      .brand { font-size:23px; }
+      .menu-toggle { display:block; }
+      nav { display:none; position:absolute; top:100%; inset-inline:0; background:var(--navy); padding:18px; border-top:1px solid #70818d; align-items:stretch; flex-direction:column; }
+      nav.open { display:flex; }
+      nav a { padding:8px; }
+      .hero-grid,.quote-grid,.faq-grid { grid-template-columns:1fr; }
+      .hero-copy { padding:43px 0 28px; }
+      .hero h1 { font-size:clamp(48px,12vw,75px); }
+      .hero-copy p:not(.micro) { font-size:15px; }
+      .hero-photo { clip-path:none; min-height:300px; margin-bottom:18px; }
+      .hero-bar span { font-size:10px; padding:14px 6px; }
+      .section { padding:54px 0; }
+      .section-head { display:grid; gap:13px; margin-bottom:22px; }
+      .section-head p { font-size:14px; }
+      .project,.project:nth-child(1),.project:nth-child(4) { grid-column:span 12; }
+      .project-media { height:220px; }
+      .steps { grid-template-columns:1fr 1fr; }
+      .step { border-bottom:1px solid var(--line); }
+      .step:nth-child(2) { border-right:0; }
+      .step:nth-child(3),.step:nth-child(4) { border-bottom:0; }
+      .quote-form,.quote-result { padding:22px; }
+      .faq-grid { gap:22px; }
+      .final-cta .wrap { flex-direction:column; align-items:start; }
+    }
+    @media(max-width:420px) {
+      .fields { grid-template-columns:1fr; gap:13px; }
+      .actions .btn { width:100%; }
+      .hero-photo { min-height:245px; }
+      .step { padding:14px; }
+      .step h3 { font-size:19px; }
+      .quote-form,.quote-result { padding:17px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <div class="notice">MODELO DEMONSTRATIVO MOSS DIGITAL · Fotografias de referência, não obras próprias · Valores ilustrativos</div>
+  <!-- 11 | CABEÇALHO: links internos e botão de orçamento. -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="MetalForma, início">
+        <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true"><path fill="#c65d32" d="M0 0h40v40H0z"/><path d="M8 30V10l12 14 12-14v20M8 10l12 6 12-6" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="bevel"/></svg>
+        Metal<b>Forma.</b>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-controls="menu" aria-expanded="false">Menu ☰</button>
+      <nav id="menu" aria-label="Navegação principal">
+        <a href="#solucoes">Soluções</a><a href="#processo">Como funciona</a><a href="#faq">Dúvidas</a><a class="btn" href="#orcamento">Simular orçamento ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="principal">
+    <!-- 12 | HERO: fotografia real e desenho de contingência. -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="micro">MF / 001 — Serralheria & estruturas</p>
+          <h1>O aço toma <span>forma.</span></h1>
+          <p>Portões, grades, escadas e estruturas metálicas sob medida. Do primeiro esboço à instalação, transforme sua ideia em um projeto.</p>
+          <div class="actions"><a class="btn" href="#orcamento">Configurar meu projeto ↗</a><a class="btn outline" href="#solucoes">Explorar soluções</a></div>
+        </div>
+        <figure class="hero-photo" data-photo>
+          <svg class="blueprint" viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M75 395V190l175-100 175 100v205M75 190h350M250 90v305M75 395h350M75 190l175 205 175-205M75 395l175-205 175 205"/><path d="M50 420h400M50 410v20m400-20v20M450 90v305m-10-305h20m-20 305h20" stroke="#f5a77d"/></g><text x="170" y="447">ESQUEMA CONCEITUAL</text></svg>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Shower_of_Sparks.jpg/500px-Shower_of_Sparks.jpg" alt="Faíscas durante o corte de uma peça de aço" fetchpriority="high" referrerpolicy="no-referrer">
+          <figcaption class="photo-label">Foto de referência · Colowokanga / CC BY-SA 4.0</figcaption>
+        </figure>
+      </div>
+      <div class="hero-bar"><div class="wrap"><span><b>01</b> Projetos sob medida</span><span><b>02</b> Fabricação e acabamento</span><span><b>03</b> Instalação sob consulta</span></div></div>
+    </section>
+    <!-- 13 | SERVIÇOS: cards filtráveis, sem alegar obras executadas. -->
+    <section class="section" id="solucoes">
+      <div class="wrap">
+        <div class="section-head"><div><p class="micro eyebrow">01 / Soluções metálicas</p><h2>Do acesso à arquitetura.</h2></div><p>Referências para entender possibilidades de fabricação. Cada projeto exige medidas, materiais e avaliação técnica próprios.</p></div>
+        <div class="filters" aria-label="Filtrar soluções">
+          <button class="filter" data-filter="all" aria-pressed="true">Todos</button><button class="filter" data-filter="acesso" aria-pressed="false">Portões e grades</button><button class="filter" data-filter="arquitetura" aria-pressed="false">Escadas</button><button class="filter" data-filter="industrial" aria-pressed="false">Estruturas</button>
+        </div>
+        <div class="gallery" id="gallery"></div>
+        <p id="gallery-status" class="micro muted" role="status" style="margin-top:15px"></p>
+      </div>
+    </section>
+    <!-- 14 | ETAPAS de atendimento. -->
+    <section class="section process" id="processo"><div class="wrap">
+      <div class="section-head"><div><p class="micro eyebrow">02 / Nosso processo</p><h2>Da ideia à montagem.</h2></div><p>Um fluxo de atendimento que pode ser adaptado à serralheria contratante.</p></div>
+      <div class="steps"><article class="step"><strong>01</strong><h3>Briefing</h3><p>Entender a necessidade, o local e as medidas iniciais.</p></article><article class="step"><strong>02</strong><h3>Projeto</h3><p>Definir especificações e proposta técnica com o responsável.</p></article><article class="step"><strong>03</strong><h3>Fabricação</h3><p>Produzir e finalizar as peças conforme o projeto aprovado.</p></article><article class="step"><strong>04</strong><h3>Instalação</h3><p>Combinar entrega, montagem e conferência no local.</p></article></div>
+    </div></section>
+    <!-- 15 | CONFIGURADOR: estimativa comercial, não dimensionamento estrutural. -->
+    <section class="section quote" id="orcamento"><div class="wrap">
+      <div class="section-head"><div><p class="micro eyebrow">03 / Configurador de projetos</p><h2>Transforme medidas em uma estimativa.</h2></div><p>Simulação de valores fictícios para demonstrar a ferramenta. Estruturas e escadas precisam de avaliação técnica, sem preço automático.</p></div>
+      <div class="quote-grid">
+        <form class="quote-form" id="quote-form" novalidate>
+          <h3>01. Dados do projeto</h3>
+          <div class="fields">
+            <div class="field full"><label for="service">Tipo de serviço</label><select id="service"><option value="gate">Portão metálico</option><option value="fence">Grade / fechamento</option><option value="rail">Corrimão / guarda-corpo</option><option value="stairs">Escada metálica</option><option value="structure">Estrutura metálica / mezanino</option></select></div>
+            <div class="field"><label for="width" id="width-label">Largura (m)</label><input id="width" type="number" min="0.1" max="30" step="0.1" value="3" inputmode="decimal" required></div>
+            <div class="field" id="height-field"><label for="height" id="height-label">Altura (m)</label><input id="height" type="number" min="0.1" max="15" step="0.1" value="2" inputmode="decimal" required></div>
+            <div class="field"><label for="quantity">Quantidade</label><input id="quantity" type="number" min="1" max="100" step="1" value="1" required></div>
+            <div class="field"><label for="finish">Acabamento</label><select id="finish"><option value="raw">Pintura básica</option><option value="powder">Pintura eletrostática</option><option value="galv">Galvanização (sob avaliação)</option></select></div>
+            <div class="field"><label for="install">Montagem</label><select id="install"><option value="no">Somente fabricação</option><option value="yes">Incluir instalação estimada</option></select></div>
+            <div class="field" id="motor-field"><label for="motor">Automação de portão</label><select id="motor"><option value="no">Sem automação</option><option value="yes">Incluir motor estimado</option></select></div>
+            <div class="field full"><label for="notes">Detalhes do projeto (opcional)</label><textarea id="notes" maxlength="350" placeholder="Ex.: portão de correr, acesso lateral, preferência de cor. Não informe dados pessoais."></textarea></div>
+          </div>
+          <p class="form-note">Dimensões entre 0,1 e 30 m de largura e 0,1 e 15 m de altura. Medidas e compatibilidade devem ser confirmadas por profissional habilitado. Não há envio automático dos dados.</p>
+          <button type="button" class="btn outline" id="reset-demo" style="margin-top:17px">Restaurar exemplo</button>
+        </form>
+        <aside class="quote-result" aria-labelledby="result-heading">
+          <p class="micro eyebrow">MF / Pré-orçamento</p><h3 id="result-heading">02. Resumo do projeto</h3>
+          <div class="diagram" id="diagram"></div>
+          <div class="result-meta"><div><span>Serviço</span><b id="result-service">—</b></div><div><span id="measure-label">Área estimada</span><b id="measure">—</b></div></div>
+          <p class="result-caption">Estimativa comercial demonstrativa</p><p class="amount" id="amount" aria-live="polite">—</p>
+          <p class="error" id="error" role="status" hidden></p>
+          <p class="result-caption" id="breakdown">—</p>
+          <p class="result-caption">Não constitui proposta, cálculo estrutural ou garantia de preço. Frete, impostos, reforços, ferragens especiais e visita técnica não incluídos.</p>
+          <div class="actions"><button type="button" class="btn" id="download">Baixar resumo TXT</button><a class="btn light" id="whatsapp" target="_blank" rel="noopener noreferrer">Solicitar adaptação ↗</a></div>
+        </aside>
+      </div>
+    </div></section>
+    <!-- 16 | FAQ e chamada comercial. -->
+    <section class="section" id="faq"><div class="wrap faq-grid"><div><p class="micro eyebrow">04 / Perguntas frequentes</p><h2>Antes de começar.</h2></div><div>
+      <details><summary>O valor do simulador é definitivo?</summary><p>Não. Os valores são fictícios para demonstração do site. O orçamento definitivo depende de medição, materiais, acabamento, mão de obra e avaliação local.</p></details>
+      <details><summary>É possível solicitar uma escada ou mezanino?</summary><p>Sim, é possível preparar o resumo para avaliação. Não há estimativa automática de preço ou dimensionamento para esses serviços.</p></details>
+      <details><summary>Posso escolher cores e acabamentos?</summary><p>O formulário permite selecionar opções iniciais. O fornecedor deverá confirmar compatibilidade, disponibilidade e especificações.</p></details>
+      <details><summary>As fotografias são de obras da MetalForma?</summary><p>Não. São fotografias reais licenciadas de terceiros, utilizadas como referências visuais. A MetalForma é uma marca fictícia.</p></details>
+      <details><summary>Como comprar um site semelhante?</summary><p>Use o botão de contato da MOSS Digital para solicitar a adaptação do modelo à sua empresa.</p></details>
+    </div></div></section>
+    <section class="final-cta"><div class="wrap"><div><h2>Seu próximo projeto começa aqui.</h2><p>Quer este modelo personalizado para sua serralheria?</p></div><a class="btn light" href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Gostei%20do%20MetalForma%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Conversar com a MOSS ↗</a></div></section>
+  </main>
+  <footer><div class="wrap"><div class="foot-grid"><div><a class="brand" href="#inicio">Metal<b>Forma.</b></a><p>Demonstração de serralheria industrial.</p></div><p>Desenvolvido por <a href="https://mossdigital.com.br/">MOSS Digital</a> · Projeto 186.</p></div>
+    <details><summary>Créditos das fotografias e licenças</summary><p>Fotografias reais de terceiros, com miniaturas redimensionadas pela fonte e recorte apenas de exibição CSS; nenhuma obra é atribuída à MetalForma. Sem endosso dos autores. As imagens continuam sob suas licenças respectivas.</p><ul id="credits"></ul></details>
+  </div></footer>
+  <script>
+    'use strict';
+    // 17 | FOTOGRAFIAS: URLs conferidas na fonte; use caminhos locais quando houver cópias licenciadas.
+    const photoBase = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+    const commons = 'https://commons.wikimedia.org/wiki/File:';
+    const photos = [
+      {file:'Shower_of_Sparks.jpg',path:'9/91/Shower_of_Sparks.jpg/500px-Shower_of_Sparks.jpg',author:'Colowokanga',license:'CC BY-SA 4.0',lic:'https://creativecommons.org/licenses/by-sa/4.0/'},
+      {file:'Metal_Workshop_Production.jpg',path:'3/37/Metal_Workshop_Production.jpg/960px-Metal_Workshop_Production.jpg',author:'Johnnybam',license:'CC BY-SA 4.0',lic:'https://creativecommons.org/licenses/by-sa/4.0/'},
+      {file:'Stairs-6304.jpg',path:'e/e4/Stairs-6304.jpg/960px-Stairs-6304.jpg',author:'Loadmaster (David R. Tribble)',license:'CC BY-SA 3.0',lic:'https://creativecommons.org/licenses/by-sa/3.0/'},
+      {file:'Steel_frame_structure.jpg',path:'https://upload.wikimedia.org/wikipedia/commons/4/47/Steel_frame_structure.jpg',author:'Wikideas1',license:'CC0 1.0',lic:'https://creativecommons.org/publicdomain/zero/1.0/'},
+      {file:'Boundary_gate_and_fence.jpg',path:'8/86/Boundary_gate_and_fence.jpg/960px-Boundary_gate_and_fence.jpg',author:'Acabashi',license:'CC BY-SA 4.0',lic:'https://creativecommons.org/licenses/by-sa/4.0/'}
+    ];
+    // 18 | CATÁLOGO: cada cartão aponta para a categoria correspondente no orçamento.
+    const projects = [
+      {title:'Portões sob medida',cat:'acesso',service:'gate',photo:1,alt:'Fabricação de quadros e portões de ferro em oficina',desc:'Portões de correr ou de abrir, fechamentos e opções de automação sob consulta.'},
+      {title:'Escadas e guarda-corpos',cat:'arquitetura',service:'stairs',photo:2,alt:'Escadas industriais de aço com guarda-corpos',desc:'Escadas, corrimãos e soluções de acesso com avaliação técnica e especificação responsável.'},
+      {title:'Grades e fechamentos',cat:'acesso',service:'fence',photo:4,alt:'Portão e grade metálica em área verde',desc:'Fechamentos para residências, condomínios, empresas e áreas externas.'},
+      {title:'Estruturas e mezaninos',cat:'industrial',service:'structure',photo:3,alt:'Estrutura metálica de construção vista de cima',desc:'Estruturas industriais, coberturas e mezaninos mediante projeto e análise técnica.'}
+    ];
+    // 19 | TABELA COMERCIAL: todos os preços são fictícios e não são cotações de mercado.
+    const services = {
+      gate:{name:'Portão metálico',rate:650,unit:'m²'},
+      fence:{name:'Grade / fechamento',rate:390,unit:'m²'},
+      rail:{name:'Corrimão / guarda-corpo',rate:340,unit:'m linear'},
+      stairs:{name:'Escada metálica',rate:null,unit:'m²'},
+      structure:{name:'Estrutura / mezanino',rate:null,unit:'m²'}
+    };
+    const finishes = {raw:{name:'Pintura básica',factor:1},powder:{name:'Pintura eletrostática',factor:1.18},galv:{name:'Galvanização',factor:1.28}};
+    const installFactor = .18; // Acréscimo ilustrativo de instalação sobre fabricação.
+    const motorCost = 1200; // Valor fictício por portão automatizado.
+    const $ = id => document.getElementById(id); // Atalho para localizar elementos.
+    const money = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); // Formato monetário.
+    const num = n => n.toLocaleString('pt-BR',{maximumFractionDigits:2}); // Medidas legíveis.
+    const contact = 'https://wa.me/5511942038103?text='; // Contato autorizado da MOSS.
+    // 20 | DESENHOS DE CONTINGÊNCIA: esquemas próprios, sem valor de engenharia.
+    function sketch(kind) {
+      const drawings = {
+        gate:'<path d="M65 150V50h170v100M65 65h170M85 65v85m24-85v85m24-85v85m24-85v85m24-85v85m24-85v85"/>',
+        fence:'<path d="M50 150V48m50 0v102m50-102v102m50-102v102m50-102v102M50 65h200M50 135h200"/>',
+        rail:'<path d="M55 145V65m65 80V65m65 80V65m60 80V65M55 65h190M55 110h190"/>',
+        stairs:'<path d="M48 145h38v-20h38v-20h38V85h38V65h48M48 100l200-90M48 145L248 65M48 100v45m50-67v49m50-72v50m50-73v53m50-75v55"/>',
+        structure:'<path d="M60 150V55l90-40 90 40v95M60 55h180M150 15v135M60 150h180M60 55l90 95 90-95M60 150l90-95 90 95"/>'
+      };
+      return drawings[kind] || drawings.gate;
+    }
+    // 21 | GALERIA: conteúdo fixo, filtros e preenchimento do formulário.
+    $('gallery').innerHTML = projects.map((p,i) => {
+      const photo = photos[p.photo];
+      return `<article class="project" data-category="${p.cat}"><figure class="project-media" data-photo><svg class="blueprint" viewBox="0 0 300 180" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2">${sketch(p.service)}</g></svg><img src="${photo.path.startsWith('https://') ? photo.path : photoBase+photo.path}" alt="${p.alt}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption class="photo-label">Referência · ${photo.author} / ${photo.license}</figcaption></figure><div class="project-body"><span class="micro project-number">MF / 0${i+1}</span><h3>${p.title}</h3><p>${p.desc}</p><button type="button" class="btn light" data-quote="${p.service}">Configurar projeto ↗</button></div></article>`;
+    }).join('');
+    $('credits').innerHTML = photos.map(p=>`<li>${p.author} — <a href="${commons+p.file}" target="_blank" rel="noopener noreferrer">${p.file.replaceAll('_',' ')}</a> · <a href="${p.lic}" target="_blank" rel="noopener noreferrer">${p.license}</a></li>`).join('');
+    function filterGallery(category) {
+      let visible = 0; // Contador de resultados exibidos.
+      document.querySelectorAll('.project').forEach(card => {
+        card.hidden = category !== 'all' && card.dataset.category !== category;
+        if (!card.hidden) visible++;
+      });
+      document.querySelectorAll('.filter').forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.filter===category)));
+      $('gallery-status').textContent = `${visible} solução(ões) exibida(s)`;
+    }
+    filterGallery('all');
+    // 22 | TRATAMENTO DE FALHA: mantém o esquema e informa a falta da imagem.
+    document.querySelectorAll('[data-photo] img').forEach(img => {
+      const fail = () => {
+        img.hidden = true;
+        img.parentElement.querySelector('.photo-label').textContent = 'Foto indisponível · esquema ilustrativo de contingência';
+      };
+      img.addEventListener('error',fail);
+      if (img.complete && !img.naturalWidth) fail();
+    });
+    // 23 | ESTIMATIVA: valida entradas, distingue área e metro linear e impede falsa cotação estrutural.
+    let latest = null;
+    function estimate() {
+      const key = $('service').value;
+      const service = services[key];
+      const linear = key === 'rail';
+      const width = $('width').valueAsNumber;
+      const height = linear ? 1 : $('height').valueAsNumber;
+      const quantity = $('quantity').valueAsNumber;
+      const finish = finishes[$('finish').value];
+      const install = $('install').value === 'yes';
+      const motor = key === 'gate' && $('motor').value === 'yes';
+      $('height-field').hidden = linear;
+      $('height').disabled = linear;
+      $('motor-field').hidden = key !== 'gate';
+      $('motor').disabled = key !== 'gate';
+      $('width-label').textContent = linear ? 'Comprimento (m)' : 'Largura (m)';
+      $('height-label').textContent = key === 'structure' ? 'Profundidade (m)' : 'Altura (m)';
+      const valid = service && finish && Number.isFinite(width) && width>=.1 && width<=30 && Number.isFinite(height) && height>=.1 && height<=15 && Number.isInteger(quantity) && quantity>=1 && quantity<=100;
+      if (!valid) return {valid:false,key,service,linear};
+      const measure = width*height*quantity;
+      const base = service.rate===null ? null : Math.round(measure*service.rate*finish.factor*100)/100;
+      const mounting = base===null ? null : Math.round(base*(install?installFactor:0)*100)/100;
+      const automation = base===null ? null : (motor?motorCost*quantity:0);
+      const total = base===null ? null : Math.round((base+mounting+automation)*100)/100;
+      return {valid:true,key,service,linear,width,height,quantity,finish,install,motor,measure,base,mounting,automation,total,notes:$('notes').value.trim()};
+    }
+    // 24 | RESUMO: somente texto, sem dados pessoais ou envio automático.
+    function summary(r) {
+      return ['METALFORMA — SIMULAÇÃO MOSS DIGITAL','Serviço: '+r.service.name,'Dimensões: '+num(r.width)+' m'+(r.linear?'':' × '+num(r.height)+' m'),'Quantidade: '+r.quantity,'Medida total: '+num(r.measure)+' '+r.service.unit,'Acabamento: '+r.finish.name,'Instalação: '+(r.install?'Sim':'Não'),'Automação: '+(r.motor?'Sim':'Não'),'Estimativa fictícia: '+(r.total===null?'Sob avaliação técnica':money(r.total)),'Detalhes: '+(r.notes||'Não informado'),'Apenas demonstração; sem proposta comercial ou dimensionamento estrutural.','Contato para adaptação do site: MOSS Digital'].join('\n');
+    }
+    // 25 | RENDERIZAÇÃO: atualiza resultados a cada mudança do formulário.
+    function render() {
+      const r = estimate();
+      latest = r;
+      $('result-service').textContent = r.service?.name || '—';
+      $('measure-label').textContent = r.linear ? 'Comprimento total' : 'Área geométrica total';
+      $('diagram').innerHTML = `<svg viewBox="0 0 300 190" role="img" aria-label="Esquema conceitual, não desenho técnico"><g fill="none" stroke="#314855" stroke-width="2">${sketch(r.key)}</g><path d="M45 164h210m-210-6v12m210-12v12" stroke="#b7552b" fill="none"/><text x="150" y="181" text-anchor="middle" fill="#53646e" font-size="10">${r.valid?num(r.width)+' m · esquema sem escala':'Medidas inválidas'}</text></svg>`;
+      $('error').hidden = r.valid;
+      $('error').textContent = r.valid?'':'Revise as medidas e a quantidade: campos válidos e dentro dos limites são obrigatórios.';
+      $('download').disabled = !r.valid;
+      $('whatsapp').setAttribute('aria-disabled',String(!r.valid));
+      if (!r.valid) {
+        $('measure').textContent = '—';
+        $('amount').textContent = '—';
+        $('breakdown').textContent = 'Estimativa indisponível.';
+        $('whatsapp').removeAttribute('href');
+        $('whatsapp').tabIndex = -1;
+        return;
+      }
+      $('measure').textContent = num(r.measure)+' '+r.service.unit;
+      $('amount').textContent = r.total===null?'Sob avaliação':money(r.total);
+      $('breakdown').textContent = r.total===null?'Escadas e estruturas exigem avaliação técnica. Baixe os dados para análise, sem preço automático.':`Fabricação ${money(r.base)} · Instalação ${money(r.mounting)} · Automação ${money(r.automation)}.`;
+      $('whatsapp').href = contact+encodeURIComponent('Olá! Gostei do modelo MetalForma e quero informações sobre adaptação do site. Testei esta simulação:\n'+summary(r));
+      $('whatsapp').tabIndex = 0;
+    }
+    // 26 | EVENTOS: filtros, seleção de serviço, menu e controles do formulário.
+    document.addEventListener('click',event => {
+      const filter = event.target.closest('[data-filter]');
+      if (filter) filterGallery(filter.dataset.filter);
+      const quote = event.target.closest('[data-quote]');
+      if (quote && services[quote.dataset.quote]) {
+        $('service').value = quote.dataset.quote;
+        render();
+        $('orcamento').scrollIntoView({block:'start'});
+        $('service').focus({preventScroll:true});
+      }
+    });
+    $('quote-form').addEventListener('input',render);
+    $('quote-form').addEventListener('change',render);
+    $('quote-form').addEventListener('submit',e=>e.preventDefault());
+    $('reset-demo').addEventListener('click',()=>{ $('quote-form').reset(); render(); });
+    $('menu-toggle').addEventListener('click',()=>{
+      const open = $('menu').classList.toggle('open');
+      $('menu-toggle').setAttribute('aria-expanded',String(open));
+    });
+    $('menu').addEventListener('click',e=>{
+      if(e.target.closest('a')) { $('menu').classList.remove('open'); $('menu-toggle').setAttribute('aria-expanded','false'); }
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&$('menu').classList.contains('open')) { $('menu').classList.remove('open'); $('menu-toggle').setAttribute('aria-expanded','false'); $('menu-toggle').focus(); }
+    });
+    // 27 | DOWNLOAD: gera um arquivo de texto local; nenhuma rede ou servidor necessário.
+    $('download').addEventListener('click',()=>{
+      if(!latest?.valid) return;
+      const blob = new Blob([summary(latest)],{type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'metalforma-pre-orcamento.txt';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    });
+    render(); // Inicialização da primeira estimativa.
+  </script>
+</body>
+</html>
