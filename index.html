@@ -123,6 +123,13 @@
       #depoimentos .depoimentos-acoes .button { max-width:none; }
     }
   </style>
+
+  <!-- MOSS | Marca de autoria experimental, restrita à capa GuardaBox. -->
+  <style>
+    /* A sobreposição não captura cliques e não altera as dimensões da capa. */
+    .demo-cover.moss-teste-marca { position:relative; }
+    .demo-cover.moss-teste-marca::after { content:"MOSS DIGITAL · DEMONSTRAÇÃO"; position:absolute; inset:auto .5rem .5rem auto; max-width:calc(100% - 1rem); padding:.28rem .5rem; border-radius:4px; background:rgba(8,61,70,.88); color:#fff; font:600 clamp(.55rem,1.2vw,.72rem)/1.4 system-ui,sans-serif; pointer-events:none; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -234,7 +241,7 @@
   <div class="demo-actions"><a href="/demos/jb-nail-studio/" target="_blank" rel="noopener noreferrer">Ver site <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostei%20da%20agenda%20JB%20Nail%20Studio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div>
 </article>
 <article class="demo-card" data-category="Serviços">
-  <a class="demo-cover" href="/demos/guardabox/" target="_blank" rel="noopener noreferrer" aria-label="Ver site: GuardaBox — Guarda-móveis e Self Storage"><img src="/demos/guardabox/capa.svg" width="1200" height="750" alt="Capa ilustrativa do GuardaBox em grafite e amarelo industrial" loading="lazy" decoding="async"></a>
+  <a class="demo-cover moss-teste-marca" href="/demos/guardabox/" target="_blank" rel="noopener noreferrer" aria-label="Ver site: GuardaBox — Guarda-móveis e Self Storage"><img src="/demos/guardabox/capa.svg" width="1200" height="750" alt="Capa ilustrativa do GuardaBox em grafite e amarelo industrial" loading="lazy" decoding="async"></a>
   <div class="demo-body"><span class="demo-category">Serviços</span><h3>GuardaBox — Guarda-móveis e Self Storage</h3>
   <details class="demo-details"><summary>Sobre este site</summary><p>Site responsivo de armazenagem com fotografias reais de referência licenciadas, quatro tamanhos fictícios de depósitos, simulador de volume, estimativa de orçamento por período, comparação de unidades e download do resumo. Demonstração sem disponibilidade, contratação ou pagamento reais. Fotografias externas com créditos.</p></details>
   <div class="demo-actions"><a href="/demos/guardabox/" target="_blank" rel="noopener noreferrer">Ver site <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostei%20do%20modelo%20GuardaBox%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div>
