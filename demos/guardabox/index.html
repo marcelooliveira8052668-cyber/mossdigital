@@ -224,6 +224,14 @@
     @media(max-width: 580px) { .photo-hero { margin: 12px 0 0; } .unit .unit-art { height: 88px; } .photo-hero .photo-caption { font-size: 10px; } }
 
   </style>
+
+  <!-- MOSS | Identificação comercial isolada, sem alterar os componentes da demo. -->
+  <style>
+    /* Selo discreto em fluxo normal, sem sobrepor botões ou conteúdo. */
+    .moss-demo-identidade { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.35rem .7rem; padding:.55rem 1rem; background:#083d46; color:#fff; font:600 .75rem/1.5 system-ui,sans-serif; text-align:center; }
+    /* Contraste e quebra de linha para telas pequenas. */
+    .moss-demo-identidade small { font-size:.72rem; font-weight:400; color:#e0eeee; }
+  </style>
 </head>
 <body>
   <!-- 10 | NAVEGAÇÃO. A marca é fictícia e o contato leva à MOSS Digital. -->
@@ -551,5 +559,8 @@
       if (img.complete && !img.naturalWidth) fallback();
     });
   </script>
+
+  <!-- MOSS | Aviso de autoria e licenciamento da versão demonstrativa. -->
+  <aside class="moss-demo-identidade" aria-label="Identificação da demonstração"><strong>MOSS DIGITAL · VERSÃO DEMONSTRATIVA</strong><small>Reprodução e uso comercial somente mediante autorização.</small></aside>
 </body>
 </html>
