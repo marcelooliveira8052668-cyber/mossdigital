@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!-- Define o documento como HTML5. -->
+<html lang="pt-BR">
+<head>
+  <!-- Configura caracteres acentuados e adaptação ao celular. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Raízes: organize sua história familiar em uma árvore genealógica interativa.">
+  <title>Raízes — Memórias que nos unem</title>
+  <style>
+    /* Aplica dimensões previsíveis a todos os elementos. */
+    * { box-sizing: border-box; }
+    /* Define as cores e a tipografia editorial do projeto. */
+    :root { --paper:#f8f3e9; --ink:#302a24; --green:#354d3e; --line:#d7cbb8; --accent:#945438; --white:#fffdf8; }
+    /* Remove a margem padrão e define o fundo. */
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+    /* Cria uma área centralizada e responsiva. */
+    .wrap { max-width:1260px; margin:auto; padding:24px clamp(16px,4vw,56px); }
+    /* Diferencia o cabeçalho da área de conteúdo. */
+    header { background:var(--white); border-bottom:1px solid var(--line); }
+    /* Alinha marca e navegação. */
+    header .wrap, .row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    /* Formata a marca com uma tipografia clássica. */
+    .brand { font: bold 36px Georgia,serif; color:var(--green); text-decoration:none; }
+    /* Organiza links e botões em linha. */
+    nav,.actions { display:flex; flex-wrap:wrap; gap:9px; align-items:center; }
+    /* Mantém a cor de texto nos links. */
+    a { color:inherit; }
+    /* Padroniza a aparência dos controles. */
+    button,input,select,textarea { font:inherit; }
+    /* Cria botões com uma área de toque confortável. */
+    button { min-height:44px; background:var(--green); color:white; border:0; border-radius:8px; padding:10px 15px; cursor:pointer; }
+    /* Define botões secundários e destrutivos. */
+    .secondary { background:#e8e1d3; color:var(--ink); }
+    .danger { background:#923e32; }
+    /* Exibe foco visível para navegação por teclado. */
+    :focus-visible { outline:3px solid #bd7039; outline-offset:4px; }
+    /* Cria o painel editorial de abertura. */
+    .hero { display:grid; grid-template-columns:1.3fr 1fr; align-items:center; gap:25px; background:var(--green); color:#fff9e9; border-radius:20px; padding:clamp(25px,5vw,65px); }
+    /* Define títulos com aparência de livro. */
+    h1,h2,h3 { font-family:Georgia,serif; line-height:1.15; }
+    h1 { font-size:clamp(40px,6vw,76px); margin:14px 0; letter-spacing:-2px; }
+    h2 { font-size:clamp(26px,4vw,38px); }
+    /* Destaca o botão principal na abertura. */
+    .hero button { background:#efd5a3; color:#302a24; }
+    /* Ajusta a ilustração vetorial à largura disponível. */
+    .hero svg { width:100%; max-height:280px; }
+    /* Formata os rótulos e textos auxiliares. */
+    .eyebrow { font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:700; }
+    .muted { color:#665e52; font-size:14px; }
+    /* Destaca o aviso de privacidade. */
+    .notice { background:#efe4d0; border-left:4px solid var(--accent); padding:12px 16px; }
+    /* Organiza os indicadores em uma grade flexível. */
+    .stats,.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:14px; margin:20px 0; }
+    /* Cria os cartões de indicadores e familiares. */
+    .stat,.person,.panel { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .stat strong { display:block; font-size:30px; color:var(--green); }
+    /* Permite a rolagem horizontal da árvore familiar. */
+    .tree-scroll { overflow:auto; padding:16px; background:#ede7d9; border-radius:12px; min-height:180px; }
+    /* Organiza os níveis da árvore. */
+    .tree,.tree ul { display:flex; justify-content:center; gap:14px; list-style:none; margin:0; padding:0; }
+    .tree { width:max-content; min-width:100%; }
+    /* Cria conectores entre pais e descendentes. */
+    .tree li { position:relative; text-align:center; padding:16px 5px 0; }
+    .tree ul { position:relative; padding-top:18px; }
+    .tree ul:before { content:''; position:absolute; top:0; left:50%; height:18px; border-left:1px solid #93816a; }
+    .tree ul>li:before { content:''; position:absolute; top:0; left:50%; height:16px; border-left:1px solid #93816a; }
+    .tree ul>li:after { content:''; position:absolute; top:0; left:0; right:0; border-top:1px solid #93816a; }
+    .tree ul>li:first-child:after { left:50%; }
+    .tree ul>li:last-child:after { right:50%; }
+    /* Cria os nós clicáveis da árvore. */
+    .node { display:inline-flex; flex-direction:column; align-items:center; width:145px; min-height:100px; background:var(--white); color:var(--ink); border:1px solid var(--line); box-shadow:0 3px 8px #302a240d; }
+    /* Padroniza fotos e iniciais dos familiares. */
+    .avatar { width:58px; height:58px; border-radius:50%; object-fit:cover; display:inline-grid; place-items:center; background:#dce4d6; color:var(--green); font: bold 23px Georgia,serif; overflow:hidden; }
+    .node .avatar { width:36px; height:36px; font-size:16px; }
+    /* Formata a lista de memórias cronológicas. */
+    .event { border-left:2px solid var(--accent); padding:4px 18px 18px; margin-left:10px; }
+    /* Mantém espaçamento entre os painéis. */
+    .panel { margin-top:24px; }
+    /* Ajusta os campos de formulário. */
+    input,select,textarea { width:100%; padding:10px; background:white; color:var(--ink); border:1px solid #ab9e8c; border-radius:7px; }
+    label { display:block; margin:12px 0 5px; font-weight:600; }
+    .search { max-width:340px; }
+    /* Cria a janela modal nativa do navegador. */
+    dialog { border:0; border-radius:18px; width:min(620px,94vw); max-height:90vh; overflow:auto; padding:24px; background:var(--white); color:var(--ink); }
+    dialog::backdrop { background:#242a23b5; }
+    /* Define mensagens de erro e rodapé. */
+    .error { color:#923e32; }
+    footer { background:var(--green); color:white; margin-top:30px; }
+    /* Oferece atalho acessível para o conteúdo. */
+    .skip { position:absolute; top:-100px; left:10px; background:white; padding:10px; }
+    .skip:focus { top:10px; z-index:10; }
+    /* Adapta a abertura para dispositivos móveis. */
+    @media(max-width:700px) { .hero { grid-template-columns:1fr; } .hero svg { max-height:170px; } header .wrap { align-items:flex-start; } }
+    /* Remove elementos interativos na impressão. */
+    @media print { header,footer,.hero,.notice,.actions,dialog,.search,button:not(.node) { display:none!important; } .tree-scroll { overflow:visible; } .tree { width:auto; min-width:0; } .node { width:100px; } body { background:white; } }
+  </style>
+</head>
+<body>
+  <!-- Atalho de acessibilidade para o conteúdo principal. -->
+  <a href="#familia" class="skip">Ir para minha família</a>
+  <!-- Navegação principal do sistema. -->
+  <header><div class="wrap">
+    <a class="brand" href="#">raízes.</a>
+    <nav aria-label="Navegação principal">
+      <a href="#familia">Árvore</a>
+      <a href="#pessoas">Familiares</a>
+      <a href="#memorias">Memórias</a>
+      <button id="add">+ Familiar</button>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <!-- Apresentação visual com uma ilustração original em SVG. -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Seu passado. Seu presente. Seu legado.</span>
+        <h1>Histórias que criam raízes.</h1>
+        <p>Preserve as lembranças, conheça suas origens e construa uma árvore familiar que atravessa gerações.</p>
+        <button id="start">Explorar minha árvore</button>
+      </div>
+      <svg viewBox="0 0 360 280" role="img" aria-label="Ilustração de uma árvore com raízes e folhas douradas">
+        <circle cx="180" cy="130" r="110" fill="#45604b"/>
+        <g stroke="#ddc59c" stroke-width="7" fill="none" stroke-linecap="round">
+          <path d="M180 225V105M180 155L100 85M180 137L255 65M180 183L275 125M180 190L90 148M180 225L125 255M180 225L235 255M180 225L180 265"/>
+        </g>
+        <g fill="#e8cb91"><ellipse cx="92" cy="76" rx="23" ry="13" transform="rotate(30 92 76)"/><ellipse cx="255" cy="62" rx="24" ry="14" transform="rotate(-30 255 62)"/><ellipse cx="280" cy="123" rx="24" ry="12"/><ellipse cx="85" cy="146" rx="22" ry="12"/><ellipse cx="180" cy="89" rx="15" ry="24"/><ellipse cx="135" cy="52" rx="17" ry="12"/><ellipse cx="224" cy="101" rx="17" ry="12"/></g>
+      </svg>
+    </section>
+    <!-- Explica os limites de privacidade do armazenamento local. -->
+    <p class="notice"><strong>Modo demonstrativo.</strong> A família inicial é fictícia. Seus registros ficam neste navegador, sem conta ou sincronização. Não cadastre informações sensíveis de outras pessoas sem autorização. Faça cópias de segurança regularmente.</p>
+    <!-- Indicadores calculados a partir dos registros atuais. -->
+    <section class="stats" aria-label="Indicadores da família">
+      <div class="stat"><span class="muted">Familiares</span><strong id="count">0</strong></div>
+      <div class="stat"><span class="muted">Gerações registradas</span><strong id="generations">0</strong></div>
+      <div class="stat"><span class="muted">Memórias preservadas</span><strong id="memoryCount">0</strong></div>
+    </section>
+    <!-- Árvore navegável e representação das relações familiares. -->
+    <section class="panel" id="familia">
+      <div class="row"><h2>Minha árvore familiar</h2><div class="actions"><button class="secondary" id="print">Imprimir</button><button id="backup">Exportar backup</button></div></div>
+      <p class="muted">Selecione um familiar para consultar sua história. Linhas representam um vínculo parental principal; o segundo vínculo e os parceiros aparecem nas fichas.</p>
+      <div class="tree-scroll" tabindex="0" aria-label="Árvore genealógica com rolagem horizontal"><ul id="tree" class="tree"></ul></div>
+    </section>
+    <!-- Busca de familiares e cartões de perfil. -->
+    <section class="panel" id="pessoas">
+      <div class="row"><h2>Álbum de familiares</h2><input class="search" id="search" type="search" placeholder="Buscar pelo nome ou local" aria-label="Buscar familiares"></div>
+      <div class="cards" id="people"></div>
+    </section>
+    <!-- Linha do tempo das memórias cadastradas. -->
+    <section class="panel" id="memorias"><div class="row"><h2>Memórias da família</h2><button id="addMemory">+ Memória</button></div><div id="timeline"></div></section>
+    <!-- Ferramentas para importação e limpeza do ambiente. -->
+    <section class="panel">
+      <h2>Seus dados, suas escolhas</h2>
+      <p>Exporte um arquivo JSON para guardar sua árvore e importar em outro dispositivo. O arquivo pode conter informações pessoais: mantenha-o em local seguro.</p>
+      <div class="actions"><button class="secondary" id="import">Importar backup</button><button class="secondary" id="restore">Restaurar demonstração</button><button class="danger" id="clear">Apagar todos os dados</button></div>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <!-- Janela reutilizada para cadastro, edição e consulta. -->
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <div id="content"></div>
+    <p class="error" id="error" role="alert"></p>
+    <button class="secondary" id="close">Fechar</button>
+  </dialog>
+  <!-- Créditos institucionais. -->
+  <footer><div class="wrap"><strong>RAÍZES — Memórias que nos unem</strong><p>Uma demonstração desenvolvida pela <a href="https://mossdigital.com.br/">MOSS Digital</a>.</p></div></footer>
+  <script>
+    // Ativa verificações mais rigorosas do JavaScript.
+    'use strict';
+    // Simplifica a seleção de elementos pelo identificador.
+    const $ = id => document.getElementById(id);
+    // Escapa texto inserido no HTML para impedir injeção de código.
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    // Normaliza acentos e maiúsculas para facilitar a pesquisa.
+    const norm = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    // Gera um identificador independente para cada novo registro.
+    const uid = () => window.crypto?.randomUUID?.() || Date.now()+'-'+Math.random().toString(36).slice(2);
+    // Define uma data no formato brasileiro sem deslocamento de fuso horário.
+    const dateBR = value => value ? value.split('-').reverse().join('/') : 'Não informado';
+    // Cria uma família fictícia de quatro gerações para a demonstração.
+    function seed(){
+      // Cada vetor contém nome, nascimento, local, primeiro pai/mãe e segundo pai/mãe.
+      const rows = [
+        ['Antônio Ribeiro','1928-05-12','Minas Gerais','',''],
+        ['Helena Ribeiro','1932-08-21','Minas Gerais','',''],
+        ['João Ribeiro','1955-03-08','São Paulo','p0','p1'],
+        ['Lúcia Ribeiro','1958-10-19','São Paulo','',''],
+        ['Paulo Ribeiro','1982-06-15','Osasco','p2','p3'],
+        ['Clara Ribeiro','1985-11-02','Osasco','',''],
+        ['Mariana Ribeiro','2010-04-20','Osasco','p4','p5'],
+        ['Lucas Ribeiro','2014-09-04','Osasco','p4','p5']
+      ];
+      // Converte os vetores em objetos utilizados pelo sistema.
+      const people = rows.map((r,i)=>({id:'p'+i,name:r[0],birth:r[1],death:'',place:r[2],parent:r[3],parent2:r[4],partner:['p1','p0','p3','p2','p5','p4','',''][i],bio:'Perfil fictício da família Ribeiro, criado para demonstrar a plataforma.',photo:''}));
+      // Entrega a família e as memórias iniciais.
+      return {people,memories:[{id:'m0',date:'1955-03-08',title:'Uma nova geração',text:'Nascimento de João, marco fictício da história familiar.',person:'p2'},{id:'m1',date:'2010-04-20',title:'A família cresceu',text:'Chegada de Mariana à família demonstrativa.',person:'p6'}]};
+    }
+    // Verifica o formato de datas recebidas do formulário ou backup.
+    function validDate(v){return typeof v==='string' && (v==='' || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v));}
+    // Aceita somente imagens locais codificadas em formatos raster.
+    function validPhoto(v){return typeof v==='string' && (v==='' || (v.length<1500000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)));}
+    // Confere os dados e impede referências inválidas ou ciclos de ancestralidade.
+    function validate(data){
+      // Limita o tamanho dos conjuntos importados para preservar desempenho.
+      if(!data || !Array.isArray(data.people) || !Array.isArray(data.memories) || data.people.length>300 || data.memories.length>1000) return false;
+      // Cria um conjunto de identificadores únicos.
+      const ids = new Set(data.people.map(p=>p?.id));
+      if(ids.size!==data.people.length) return false;
+      // Valida todos os campos e vínculos de cada familiar.
+      for(const p of data.people){
+        if(!p || typeof p.id!=='string' || !p.id || typeof p.name!=='string' || !p.name.trim() || p.name.length>100 || !validDate(p.birth) || !validDate(p.death) || (p.birth&&p.death&&p.death<p.birth) || typeof p.place!=='string' || p.place.length>150 || typeof p.bio!=='string' || p.bio.length>2000 || !validPhoto(p.photo)) return false;
+        if(!['parent','parent2','partner'].every(k=>typeof p[k]==='string' && (!p[k] || (ids.has(p[k])&&p[k]!==p.id)))) return false;
+        if(p.parent && p.parent===p.parent2) return false;
+      }
+      // Constrói um mapa para percorrer a ascendência.
+      const map = new Map(data.people.map(p=>[p.id,p]));
+      const done = new Set();
+      // Percorre cada ramo e detecta referências circulares.
+      function visit(id,path=new Set()){
+        if(!id || done.has(id)) return true;
+        if(path.has(id)) return false;
+        const next = new Set(path).add(id);
+        const p = map.get(id);
+        if(!visit(p.parent,next)||!visit(p.parent2,next)) return false;
+        done.add(id);
+        return true;
+      }
+      // Verifica todos os familiares e a validade das memórias.
+      return data.people.every(p=>visit(p.id)) && new Set(data.memories.map(m=>m?.id)).size===data.memories.length && data.memories.every(m=>m && typeof m.id==='string' && m.id && validDate(m.date) && m.date && typeof m.title==='string' && m.title.trim() && m.title.length<=120 && typeof m.text==='string' && m.text.length<=2000 && typeof m.person==='string' && (!m.person || ids.has(m.person)));
+    }
+    // Inicializa o sistema com a família fictícia.
+    let state = seed();
+    // Recupera um registro anterior somente quando ele for válido.
+    try { const saved = JSON.parse(localStorage.getItem('raizes-v1')); if(validate(saved)) state=saved; } catch {}
+    // Mantém o registro persistente no dispositivo.
+    function save(message){
+      try { localStorage.setItem('raizes-v1',JSON.stringify(state)); $('status').textContent=message; }
+      catch { $('status').textContent='Dados mantidos nesta sessão. Espaço local indisponível; exporte um backup antes de sair.'; }
+    }
+    // Localiza um familiar pelo identificador.
+    const person = id => state.people.find(p=>p.id===id);
+    // Obtém o nome de um vínculo familiar.
+    const name = id => person(id)?.name || 'Não informado';
+    // Mostra foto válida ou iniciais do nome.
+    function avatar(p){
+      return p.photo && validPhoto(p.photo) ? '<img class="avatar" alt="Foto de '+esc(p.name)+'" src="'+esc(p.photo)+'">' : '<span class="avatar" aria-hidden="true">'+esc(p.name.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase())+'</span>';
+    }
+    // Calcula a geração mais longa entre os dois vínculos parentais.
+    function generation(p,memo=new Map()){
+      if(memo.has(p.id)) return memo.get(p.id);
+      const parents=[p.parent,p.parent2].filter(Boolean).map(person).filter(Boolean);
+      const n=parents.length ? 1+Math.max(...parents.map(x=>generation(x,memo))) : 1;
+      memo.set(p.id,n);
+      return n;
+    }
+    // Define o vínculo principal usado para desenhar a árvore.
+    const primary = p => p.parent || p.parent2;
+    // Gera os nós da árvore de forma recursiva.
+    function branch(p){
+      const children=state.people.filter(c=>primary(c)===p.id);
+      return '<li><button class="node" data-person="'+esc(p.id)+'">'+avatar(p)+'<strong>'+esc(p.name)+'</strong><small>'+esc(p.birth.slice(0,4)||'Ano desconhecido')+'</small></button>'+(children.length?'<ul>'+children.map(branch).join('')+'</ul>':'')+'</li>';
+    }
+    // Atualiza os indicadores, a árvore, os cartões e as memórias.
+    function render(){
+      // Recalcula os três indicadores a partir do estado atual.
+      $('count').textContent=state.people.length;
+      const memo=new Map();
+      $('generations').textContent=state.people.length?Math.max(...state.people.map(p=>generation(p,memo))):0;
+      $('memoryCount').textContent=state.memories.length;
+      // Exibe os membros sem ascendentes cadastrados como raízes.
+      $('tree').innerHTML=state.people.filter(p=>!primary(p)).map(branch).join('')||'<li>Nenhum familiar cadastrado.</li>';
+      // Filtra os cartões de acordo com a pesquisa.
+      const q=norm($('search').value.trim());
+      $('people').innerHTML=state.people.filter(p=>norm(p.name+' '+p.place).includes(q)).map(p=>'<article class="person">'+avatar(p)+'<h3>'+esc(p.name)+'</h3><p class="muted">'+esc(p.place||'Local não informado')+' · '+esc(p.birth.slice(0,4)||'Ano desconhecido')+'</p><p>Geração '+generation(p,memo)+'</p><button class="secondary" data-person="'+esc(p.id)+'">Ver história</button></article>').join('')||'<p>Nenhum familiar encontrado.</p>';
+      // Ordena memórias pela data, sem modificar a coleção original.
+      $('timeline').innerHTML=state.memories.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(m=>'<article class="event"><span class="eyebrow">'+esc(dateBR(m.date))+'</span><h3>'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p><p class="muted">'+esc(m.person?name(m.person):'Memória geral da família')+'</p><div class="actions"><button class="secondary" data-memory="'+esc(m.id)+'">Editar</button><button class="danger" data-remove-memory="'+esc(m.id)+'">Excluir</button></div></article>').join('')||'<p>Nenhuma memória registrada.</p>';
+    }
+    // Abre uma janela de diálogo com conteúdo previamente escapado.
+    function show(title,content){
+      $('modalTitle').textContent=title;
+      $('content').innerHTML=content;
+      $('error').textContent='';
+      if(!$('modal').open) $('modal').showModal();
+    }
+    // Gera opções de vínculo e exclui o próprio familiar.
+    function options(current='',exclude=''){
+      return '<option value="">Não informado</option>'+state.people.filter(p=>p.id!==exclude).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===current?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+    }
+    // Exibe a ficha de um familiar com seus relacionamentos e biografia.
+    function detail(id){
+      const p=person(id);
+      if(!p) return;
+      const children=state.people.filter(c=>c.parent===id||c.parent2===id).map(c=>c.name).join(', ');
+      show(p.name,avatar(p)+'<p><strong>Nascimento:</strong> '+esc(dateBR(p.birth))+'</p><p><strong>Falecimento:</strong> '+esc(dateBR(p.death))+'</p><p><strong>Local:</strong> '+esc(p.place||'Não informado')+'</p><p><strong>Vínculos parentais:</strong> '+esc(name(p.parent))+' / '+esc(name(p.parent2))+'</p><p><strong>Parceiro(a):</strong> '+esc(name(p.partner))+'</p><p><strong>Descendentes diretos:</strong> '+esc(children||'Não cadastrados')+'</p><h3>História de vida</h3><p style="white-space:pre-wrap">'+esc(p.bio||'Nenhuma história cadastrada.')+'</p><div class="actions"><button id="editPerson">Editar familiar</button><button class="danger" id="deletePerson">Excluir familiar</button></div>');
+      // Associa o botão de edição ao formulário.
+      $('editPerson').onclick=()=>edit(p);
+      // Confirma a exclusão e limpa vínculos pendentes.
+      $('deletePerson').onclick=()=>{
+        if(!confirm('Excluir este familiar e remover seus vínculos? As memórias associadas serão mantidas sem vínculo.')) return;
+        state.people=state.people.filter(x=>x.id!==id).map(x=>({...x,parent:x.parent===id?'':x.parent,parent2:x.parent2===id?'':x.parent2,partner:x.partner===id?'':x.partner}));
+        state.memories=state.memories.map(m=>({...m,person:m.person===id?'':m.person}));
+        $('modal').close();
+        save('Familiar excluído.');
+        render();
+      };
+    }
+    // Abre o formulário de cadastro ou edição.
+    function edit(p={id:'',name:'',birth:'',death:'',place:'',parent:'',parent2:'',partner:'',bio:'',photo:''}){
+      show(p.id?'Editar familiar':'Cadastrar familiar','<form id="personForm"><label for="name">Nome completo</label><input id="name" required maxlength="100" value="'+esc(p.name)+'"><label for="birth">Nascimento</label><input id="birth" type="date" value="'+esc(p.birth)+'"><label for="death">Falecimento (opcional)</label><input id="death" type="date" value="'+esc(p.death)+'"><label for="place">Local de origem</label><input id="place" maxlength="150" value="'+esc(p.place)+'"><label for="parent">Primeiro vínculo parental</label><select id="parent">'+options(p.parent,p.id)+'</select><label for="parent2">Segundo vínculo parental</label><select id="parent2">'+options(p.parent2,p.id)+'</select><label for="partner">Parceiro(a)</label><select id="partner">'+options(p.partner,p.id)+'</select><label for="bio">História de vida</label><textarea id="bio" rows="5" maxlength="2000">'+esc(p.bio)+'</textarea><label for="photo">Foto opcional (JPEG, PNG ou WebP, até 1 MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><label><input style="width:auto" type="checkbox" id="removePhoto"> Remover foto anterior</label><div class="actions"><button type="submit">Salvar familiar</button></div></form>');
+      // Processa o formulário sem enviar dados a um servidor.
+      $('personForm').onsubmit=async e=>{
+        e.preventDefault();
+        const submit=e.target.querySelector('[type=submit]');
+        submit.disabled=true;
+        try{
+          // Mantém a foto anterior, exceto quando houver solicitação de remoção.
+          let photo=$('removePhoto').checked?'':p.photo;
+          const file=$('photo').files[0];
+          // Converte uma imagem escolhida em dados locais.
+          if(file){
+            if(file.size>1000000||!['image/jpeg','image/png','image/webp'].includes(file.type)) throw Error('Escolha uma imagem JPEG, PNG ou WebP de até 1 MB.');
+            photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Não foi possível ler a foto.'));reader.readAsDataURL(file);});
+          }
+          // Monta uma cópia do novo registro.
+          const next={id:p.id||uid(),name:$('name').value.trim(),birth:$('birth').value,death:$('death').value,place:$('place').value.trim(),parent:$('parent').value,parent2:$('parent2').value,partner:$('partner').value,bio:$('bio').value.trim(),photo};
+          // Valida a árvore antes de substituir o estado anterior.
+          const candidate={...state,people:p.id?state.people.map(x=>x.id===p.id?next:x):[...state.people,next]};
+          if(!validate(candidate)) throw Error('Confira os campos, as datas e os vínculos. Um familiar não pode ser seu próprio ancestral.');
+          // Atualiza o estado e salva os dados.
+          state=candidate;
+          $('modal').close();
+          save('Familiar salvo.');
+          render();
+        }catch(error){$('error').textContent=error.message;}
+        finally{submit.disabled=false;}
+      };
+    }
+    // Abre o formulário de memórias.
+    function memoryForm(m={id:'',date:'',title:'',text:'',person:''}){
+      show(m.id?'Editar memória':'Nova memória','<form id="memoryForm"><label for="memoryTitle">Título</label><input id="memoryTitle" maxlength="120" required value="'+esc(m.title)+'"><label for="memoryDate">Data</label><input id="memoryDate" type="date" required value="'+esc(m.date)+'"><label for="memoryPerson">Familiar relacionado</label><select id="memoryPerson">'+options(m.person)+'</select><label for="memoryText">Relato</label><textarea id="memoryText" rows="6" maxlength="2000" required>'+esc(m.text)+'</textarea><div class="actions"><button type="submit">Salvar memória</button></div></form>');
+      // Valida e registra a nova memória.
+      $('memoryForm').onsubmit=e=>{
+        e.preventDefault();
+        const next={id:m.id||uid(),date:$('memoryDate').value,title:$('memoryTitle').value.trim(),text:$('memoryText').value.trim(),person:$('memoryPerson').value};
+        const candidate={...state,memories:m.id?state.memories.map(x=>x.id===m.id?next:x):[...state.memories,next]};
+        if(!next.text||!validate(candidate)){ $('error').textContent='Confira os campos da memória.';return; }
+        state=candidate;
+        $('modal').close();
+        save('Memória preservada.');
+        render();
+      };
+    }
+    // Usa delegação de eventos para os botões gerados dinamicamente.
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      if(b.dataset.person!==undefined)detail(b.dataset.person);
+      if(b.dataset.memory!==undefined){const m=state.memories.find(x=>x.id===b.dataset.memory);if(m)memoryForm(m);}
+      if(b.dataset.removeMemory!==undefined&&confirm('Excluir esta memória?')){
+        state.memories=state.memories.filter(m=>m.id!==b.dataset.removeMemory);
+        save('Memória excluída.');
+        render();
+      }
+    });
+    // Associa os controles fixos a suas funcionalidades.
+    $('add').onclick=()=>edit();
+    $('addMemory').onclick=()=>memoryForm();
+    $('close').onclick=()=>$('modal').close();
+    $('search').oninput=render;
+    $('start').onclick=()=>$('familia').scrollIntoView();
+    $('print').onclick=()=>window.print();
+    // Exporta um backup JSON por meio de um arquivo temporário do navegador.
+    $('backup').onclick=()=>{
+      const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+      const a=document.createElement('a');
+      a.href=url;
+      a.download='raizes-backup.json';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      $('status').textContent='Backup solicitado ao navegador. Confira sua pasta de downloads.';
+    };
+    // Aciona o seletor de arquivos para importação.
+    $('import').onclick=()=>$('file').click();
+    // Valida o backup antes de substituir a família atual.
+    $('file').onchange=async()=>{
+      const file=$('file').files[0];
+      if(!file)return;
+      try{
+        if(file.size>15000000)throw Error('Arquivo acima de 15 MB.');
+        const candidate=JSON.parse(await file.text());
+        if(!validate(candidate))throw Error('Backup incompatível ou árvore com vínculos inválidos.');
+        if(confirm('Substituir os registros atuais pelos dados deste backup?')){
+          state=candidate;
+          save('Backup importado.');
+          render();
+        }
+      }catch(error){$('status').textContent='Importação cancelada: '+error.message;}
+      finally{$('file').value='';}
+    };
+    // Restaura os exemplos fictícios após confirmação.
+    $('restore').onclick=()=>{if(confirm('Substituir todos os dados pela família fictícia original?')){state=seed();save('Demonstração restaurada.');render();}};
+    // Limpa todos os registros após confirmação explícita.
+    $('clear').onclick=()=>{if(confirm('Apagar todos os familiares e memórias deste navegador?')){state={people:[],memories:[]};save('Todos os registros foram apagados.');render();}};
+    // Exibe a interface inicial.
+    render();
+  </script>
+</body>
+</html>
