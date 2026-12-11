@@ -1,0 +1,311 @@
+<!DOCTYPE html> <!-- Documento HTML5 -->
+<html lang="pt-BR" data-theme="dark"> <!-- Idioma e tema inicial -->
+<head> <!-- Configurações da página -->
+<meta charset="UTF-8"> <!-- Acentuação portuguesa -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adaptação ao celular -->
+<meta name="description" content="Cinema Prime: demonstração de bilheteria digital da MOSS Digital."> <!-- Descrição -->
+<title>CINEMA PRIME | Sua próxima grande história</title> <!-- Título da aba -->
+<style>
+/* Paleta cinematográfica: preto, dourado e vermelho. */
+:root{--bg:#101016;--panel:#1b1b24;--ink:#f7f3ed;--muted:#bcb9c4;--line:#3c3946;--gold:#f2ca79;--red:#ba3045;--shadow:0 18px 45px #0004;color-scheme:dark}
+/* Tema claro alternativo, preservando contraste. */
+[data-theme=light]{--bg:#f6f3ee;--panel:#fff;--ink:#221e26;--muted:#615966;--line:#d9d3d9;--gold:#9b651a;--red:#a5293d;--shadow:0 12px 32px #30201015;color-scheme:light}
+*{box-sizing:border-box} /* Inclui bordas e margens internas na largura. */
+html{scroll-behavior:smooth} /* Navegação suave. */
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif} /* Base tipográfica. */
+a{color:inherit;text-decoration:none} /* Links integrados ao visual. */
+button,input,select{font:inherit} /* Controles usam a mesma fonte. */
+button{cursor:pointer} /* Indica interação. */
+button:disabled{cursor:not-allowed;opacity:.45} /* Estado indisponível. */
+:focus-visible{outline:3px solid #48aef3;outline-offset:4px} /* Foco visível para teclado. */
+.shell{max-width:1250px;margin:auto;padding:0 28px} /* Container responsivo. */
+.notice{background:#761f30;color:#fff;text-align:center;padding:7px;font-size:11px;letter-spacing:.09em} /* Aviso da demo. */
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5} /* Menu fixo. */
+.header-inner{min-height:88px;display:flex;align-items:center;gap:20px} /* Alinhamento do cabeçalho. */
+.logo{font-size:24px;font-weight:950;letter-spacing:-1.5px;line-height:1;white-space:nowrap} /* Marca. */
+.logo span{color:var(--gold);margin-left:4px} /* Destaque dourado. */
+.logo small{display:block;font-size:8px;letter-spacing:2px;margin-top:7px} /* Assinatura. */
+nav{display:flex;gap:22px;margin-left:auto;font-weight:650} /* Menu horizontal. */
+nav a:hover{color:var(--gold)} /* Realce dos links. */
+.gold,.outline{border-radius:7px;padding:11px 16px;font-weight:750;white-space:nowrap} /* Botões. */
+.gold{background:#eac16c;color:#211707;border:1px solid #eac16c} /* Ação principal. */
+.gold:hover{background:#ffdc94} /* Efeito do botão. */
+.outline{background:transparent;color:var(--ink);border:1px solid var(--line)} /* Ação secundária. */
+.hero{background:radial-gradient(ellipse at 80% 45%,#682b39,#211723 55%,#0c0c13);color:#fff;overflow:hidden} /* Fundo dramático. */
+.hero-inner{min-height:450px;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;padding-top:38px;padding-bottom:38px} /* Banner dividido. */
+.eyebrow{color:var(--gold);font-weight:850;letter-spacing:.17em;font-size:11px} /* Sobretítulos. */
+.hero .eyebrow{color:#f2ca79} /* Contraste no banner. */
+h1,h2,h3,p{margin-top:0} /* Espaçamento consistente. */
+h1{font-family:Georgia,serif;font-size:clamp(40px,6vw,78px);line-height:1.02;letter-spacing:-.045em;margin-bottom:22px} /* Título editorial. */
+h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,45px);line-height:1.1;margin-bottom:16px} /* Títulos. */
+.hero p:not(.eyebrow){color:#e5d9df;max-width:480px;font-size:18px} /* Texto do banner. */
+.hero-art{display:flex;justify-content:center;align-items:center;min-height:260px} /* Espaço de arte. */
+.hero-art .poster{width:min(320px,80%);aspect-ratio:3/4;transform:rotate(5deg);box-shadow:0 30px 70px #0008} /* Cartaz inclinado. */
+.dots{display:flex;gap:10px;margin-top:22px} /* Controles. */
+.dots button{border:1px solid #fff8;border-radius:50%;background:transparent;width:16px;height:16px;padding:0} /* Indicador. */
+.dots button[aria-pressed=true]{background:#f2ca79} /* Destaque ativo. */
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:22px;padding-bottom:22px} /* Faixa de vantagens. */
+.perks div{border-bottom:1px solid var(--line);padding:15px 0;color:var(--gold)} /* Divisórias. */
+.perks strong{color:var(--ink);margin-left:8px} /* Texto principal. */
+.perks small{display:block;color:var(--muted);margin-left:26px} /* Texto secundário. */
+.section{padding-top:45px;padding-bottom:45px;scroll-margin-top:95px} /* Seções. */
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px} /* Título e contagem. */
+.muted,#results{color:var(--muted)} /* Informação secundária. */
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:22px 0} /* Filtros lado a lado. */
+.filters label{font-size:13px;color:var(--muted);font-weight:650} /* Rótulos. */
+input,select{display:block;width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:5px} /* Campos. */
+.movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px} /* Grade de filmes. */
+.movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)} /* Card. */
+.poster{aspect-ratio:2/3;position:relative;overflow:hidden;background:#24223b;display:flex;align-items:flex-end;padding:15px;color:#fff;isolation:isolate} /* Cartaz gráfico. */
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#090910dd);z-index:-1} /* Gradiente de legibilidade. */
+.poster svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2} /* Arte vetorial. */
+.poster strong{font-family:Georgia,serif;font-size:clamp(19px,2.3vw,29px);line-height:1.04;text-transform:uppercase;text-shadow:0 2px 12px #0008} /* Título do cartaz. */
+.movie-info{padding:13px;display:flex;flex-direction:column;flex:1} /* Informações. */
+.movie h3{font-size:16px;margin:7px 0;line-height:1.3} /* Título. */
+.meta{font-size:12px;color:var(--muted);margin-bottom:12px} /* Gênero e duração. */
+.rating{display:inline-block;border:1px solid var(--line);padding:2px 7px;border-radius:4px;font-weight:750;font-size:12px;align-self:flex-start} /* Classificação. */
+.movie .gold{margin-top:auto;width:100%;padding:10px 5px;font-size:13px} /* Botão do card. */
+.more{display:block;margin:24px auto 0} /* Paginação. */
+.snacks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px} /* Bomboniere. */
+.snack{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:12px} /* Card de alimento. */
+.snack .symbol{font-size:45px;display:block;background:#b389441c;text-align:center;border-radius:8px;padding:15px;margin-bottom:14px} /* Símbolo ilustrativo. */
+.snack strong{display:block;font-size:21px;margin-bottom:12px} /* Preço. */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line)} /* Apresentação. */
+.about p{color:var(--muted)} /* Texto institucional. */
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)} /* Rodapé. */
+footer a{color:var(--gold)} /* Link institucional. */
+dialog{width:min(760px,94vw);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:24px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)} /* Janelas. */
+dialog::backdrop{background:#000b} /* Fundo modal. */
+.dialog-head,.dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:15px} /* Cabeçalho e rodapé modal. */
+.dialog-head h2{font-size:29px;margin:0} /* Título modal. */
+.dialog-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:18px} /* Total. */
+.dialog-foot strong{font-size:24px} /* Valor. */
+.screen{border-top:5px solid #eac16c;border-radius:50%;text-align:center;padding:14px 0;color:var(--muted);letter-spacing:.3em;font-size:11px;margin:25px auto 12px;width:85%} /* Tela do cinema. */
+.seats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:550px;margin:auto} /* Mapa de 60 lugares. */
+.seat{border:1px solid var(--line);border-radius:8px 8px 3px 3px;background:var(--bg);color:var(--ink);padding:9px 0;font-size:12px} /* Poltrona livre. */
+.seat:nth-child(10n+5){margin-right:6px} /* Corredor central. */
+.seat[aria-pressed=true]{background:#eac16c;color:#211707;border-color:#eac16c} /* Poltrona escolhida. */
+.seat:disabled{background:#6663;text-decoration:line-through} /* Poltrona indisponível. */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:12px;color:var(--muted);margin-top:15px} /* Legenda. */
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:15px 0} /* Linha da sacola. */
+.cart-row small{display:block;color:var(--muted)} /* Detalhes. */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99;background:#eac16c;color:#221707;padding:12px 20px;border-radius:9px;font-weight:750;max-width:90vw} /* Mensagem flutuante. */
+.skip{position:absolute;left:-9999px} /* Atalho oculto. */
+.skip:focus{left:8px;top:8px;background:#fff;color:#000;z-index:100;padding:12px} /* Atalho em foco. */
+[hidden]{display:none!important} /* Respeita elementos ocultos. */
+@media(max-width:1000px){.movies{grid-template-columns:repeat(3,1fr)}.snacks{grid-template-columns:repeat(2,1fr)}nav{gap:12px}} /* Tablet. */
+@media(max-width:650px){.shell{padding-left:14px;padding-right:14px}.header-inner{flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:10px}.logo{font-size:19px;margin-right:auto}nav{order:3;width:100%;margin:0;justify-content:space-between;font-size:13px}.header-inner button{padding:8px;font-size:12px}.hero-inner{grid-template-columns:1fr;gap:12px;min-height:0;padding-top:32px;padding-bottom:32px}.hero-art{min-height:0}.hero-art .poster{width:170px}.perks{grid-template-columns:1fr;gap:0}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.movie-info{padding:10px}.snack{padding:12px}.about{grid-template-columns:1fr;gap:10px}.section{padding-top:30px;padding-bottom:30px;scroll-margin-top:130px}dialog{padding:14px}.seats{gap:3px}.seat{font-size:10px}.dialog-foot strong{font-size:19px}.dialog-foot button{font-size:12px}} /* Celular. */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}} /* Preferência de movimento. */
+@media print{body>*{visibility:hidden}#receipt[open],#receipt[open] *{visibility:visible}#receipt[open]{position:absolute;inset:0;width:100%;max-height:none;background:white;color:black;border:0}#receipt button{display:none}} /* Imprime só o comprovante. */
+
+</style> <!-- Folha de estilos -->
+ <!-- Executa depois de carregar o HTML -->
+</head>
+<body> <!-- Conteúdo visível -->
+<a class="skip" href="#filmes">Pular para os filmes</a> <!-- Atalho acessível -->
+<div class="notice">MOSS DIGITAL • EXPERIÊNCIA DEMONSTRATIVA • SEM VENDAS REAIS</div> <!-- Aviso permanente -->
+<header> <!-- Cabeçalho principal -->
+  <div class="shell header-inner"> <!-- Limita largura -->
+    <a class="logo" href="#inicio">CINEMA<span>PRIME</span><small>UMA EXPERIÊNCIA ALÉM DA TELA</small></a> <!-- Marca -->
+    <nav aria-label="Menu principal"> <!-- Navegação -->
+      <a href="#filmes">Em cartaz</a> <!-- Catálogo -->
+      <a href="#bomboniere">Bomboniere</a> <!-- Alimentos -->
+      <a href="#sobre">Sobre</a> <!-- Informações -->
+    </nav>
+    <button id="theme" class="outline" aria-label="Alternar tema">☀ Tema</button> <!-- Tema claro/escuro -->
+    <button id="cart-open" class="gold">Sacola <span id="count">0</span></button> <!-- Abre o carrinho -->
+  </div>
+</header>
+<main id="inicio"> <!-- Conteúdo principal -->
+  <section class="hero" aria-label="Filmes em destaque"> <!-- Banner de cinema -->
+    <div class="shell hero-inner"> <!-- Conteúdo do banner -->
+      <div> <!-- Texto do destaque -->
+        <p class="eyebrow">CINEMA PRIME APRESENTA</p> <!-- Sobretítulo -->
+        <h1 id="hero-title">Sua próxima grande história.</h1> <!-- Título dinâmico -->
+        <p id="hero-desc">Escolha seu filme, encontre a melhor sessão e viva o cinema do seu jeito.</p> <!-- Descrição dinâmica -->
+        <button class="gold" id="hero-book">Escolher sessão</button> <!-- Inicia reserva -->
+        <div id="hero-dots" class="dots" aria-label="Selecionar destaque"></div> <!-- Controles de destaque -->
+      </div>
+      <div id="hero-art" class="hero-art" aria-hidden="true"></div> <!-- Arte gráfica original -->
+    </div>
+  </section>
+  <section class="shell perks" aria-label="Diferenciais"> <!-- Destaques do cinema fictício -->
+    <div>✦ <strong>Experiência premium</strong><small>Salas confortáveis</small></div> <!-- Benefício -->
+    <div>◉ <strong>Escolha seu lugar</strong><small>Mapa de poltronas</small></div> <!-- Benefício -->
+    <div>▣ <strong>Bilheteria digital</strong><small>Simulação de compra</small></div> <!-- Benefício -->
+  </section>
+  <section id="filmes" class="shell section"> <!-- Catálogo -->
+    <p class="eyebrow">A TELONA ESPERA POR VOCÊ</p> <!-- Sobretítulo -->
+    <div class="section-head"><h2>Em cartaz</h2><span id="results" aria-live="polite"></span></div> <!-- Contagem -->
+    <p class="muted">Programação e filmes fictícios, criados exclusivamente para esta demonstração.</p> <!-- Transparência -->
+    <div class="filters"> <!-- Ferramentas de busca -->
+      <label>Buscar filme<input id="search" type="search" placeholder="Digite o título..."></label> <!-- Busca -->
+      <label>Gênero<select id="genre"><option value="">Todos</option></select></label> <!-- Filtro -->
+      <label>Classificação<select id="rating"><option value="">Todas</option><option>Livre</option><option>10</option><option>12</option><option>14</option><option>16</option></select></label> <!-- Filtro etário -->
+    </div>
+    <div id="movies" class="movies"></div> <!-- Cards gerados por JavaScript -->
+    <button id="more" class="outline more">Ver mais filmes</button> <!-- Paginação -->
+  </section>
+  <section id="bomboniere" class="shell section"> <!-- Produtos de alimentação -->
+    <p class="eyebrow">O SABOR DA SESSÃO</p> <!-- Sobretítulo -->
+    <h2>Bomboniere</h2> <!-- Título -->
+    <div id="snacks" class="snacks"></div> <!-- Combos dinâmicos -->
+  </section>
+  <section id="sobre" class="shell section about"> <!-- Apresentação -->
+    <div><p class="eyebrow">SOBRE O PROJETO</p><h2>Mais que um filme. Uma experiência.</h2></div> <!-- Mensagem institucional -->
+    <p>O Cinema Prime é uma demonstração independente desenvolvida pela MOSS Digital. Explore a jornada completa de uma bilheteria, da escolha do filme até o comprovante fictício. Não há reservas, cobranças ou sessões reais.</p> <!-- Limites do sistema -->
+  </section>
+</main>
+<footer><div class="shell">CINEMA PRIME • Projeto demonstrativo da <a href="https://mossdigital.com.br/">MOSS Digital</a></div></footer> <!-- Rodapé -->
+<dialog id="booking" aria-labelledby="booking-title"> <!-- Janela de reserva -->
+  <div class="dialog-head"><h2 id="booking-title">Sua sessão</h2><button class="outline" data-close="booking" aria-label="Fechar reserva">✕</button></div> <!-- Cabeçalho -->
+  <p id="booking-info" class="muted"></p> <!-- Sinopse e classificação -->
+  <div class="filters"> <!-- Opções de sessão -->
+    <label>Data<select id="date"></select></label> <!-- Data -->
+    <label>Horário<select id="time"></select></label> <!-- Horário -->
+    <label>Ingresso<select id="ticket"><option value="32">Inteira — R$ 32,00</option><option value="16">Meia — R$ 16,00</option></select></label> <!-- Tipo -->
+  </div>
+  <div class="screen">TELA</div> <!-- Orientação espacial -->
+  <div id="seats" class="seats" aria-label="Mapa de poltronas"></div> <!-- Mapa interativo -->
+  <p class="legend"><span>□ Livre</span><span>■ Selecionada</span><span>× Ocupada (simulação)</span></p> <!-- Legenda -->
+  <div class="dialog-foot"><strong id="seat-total" aria-live="polite">R$ 0,00</strong><button id="book-add" class="gold">Adicionar ingressos</button></div> <!-- Confirma seleção -->
+</dialog>
+<dialog id="cart" aria-labelledby="cart-title"> <!-- Sacola -->
+  <div class="dialog-head"><h2 id="cart-title">Sua sacola</h2><button class="outline" data-close="cart" aria-label="Fechar sacola">✕</button></div> <!-- Cabeçalho -->
+  <div id="cart-items"></div> <!-- Itens -->
+  <div class="dialog-foot"><strong id="cart-total">R$ 0,00</strong><button class="gold" id="checkout">Simular compra</button></div> <!-- Finalização -->
+  <p class="muted">Nenhum pagamento será solicitado.</p> <!-- Segurança -->
+</dialog>
+<dialog id="receipt" aria-labelledby="receipt-title"> <!-- Comprovante fictício -->
+  <div class="dialog-head"><h2 id="receipt-title">Comprovante demonstrativo</h2><button class="outline" data-close="receipt" aria-label="Fechar comprovante">✕</button></div> <!-- Cabeçalho -->
+  <div id="receipt-body"></div> <!-- Dados da simulação -->
+  <p class="muted">SEM VALIDADE COMERCIAL • NÃO É INGRESSO REAL</p> <!-- Aviso -->
+  <button class="gold" onclick="window.print()">Imprimir comprovante</button> <!-- Impressão -->
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div> <!-- Mensagens de interação -->
+<script>
+// Atalho para localizar elementos HTML pelo identificador.
+const $ = id => document.getElementById(id);
+// Formata valores monetários em reais brasileiros.
+const money = value => value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+// Catálogo fictício: título, gênero, duração, classificação e sinopse original.
+const entries = [
+ ['Além de Órion','Ficção científica',128,'12','Uma equipe encontra um sinal misterioso na fronteira do universo.'],
+ ['A Última Aurora','Aventura',112,'10','Dois exploradores atravessam montanhas em busca de uma cidade esquecida.'],
+ ['O Código da Meia-Noite','Suspense',115,'14','Uma investigadora tenta decifrar uma mensagem que chega todas as noites.'],
+ ['Pequenos Gigantes','Animação',92,'Livre','Amigos diminutos embarcam em uma aventura em um jardim gigantesco.'],
+ ['Cartas para o Amanhã','Romance',104,'12','Duas pessoas descobrem uma conexão por meio de cartas antigas.'],
+ ['Rota 77','Ação',119,'14','Um piloto precisa atravessar o deserto para entregar uma encomenda decisiva.'],
+ ['O Jardim das Estrelas','Fantasia',108,'Livre','Uma menina encontra flores capazes de iluminar o céu.'],
+ ['Cidade em Silêncio','Suspense',110,'16','Um repórter investiga o desaparecimento de sons em uma cidade.'],
+ ['Um Verão Inesquecível','Comédia',95,'10','Uma família improvisa férias em uma pequena vila costeira.'],
+ ['Marés de Esperança','Drama',120,'12','Uma comunidade pesqueira se une para reconstruir seu porto.'],
+ ['Projeto Eclipse','Ficção científica',130,'14','Cientistas enfrentam um fenômeno que altera a passagem do tempo.'],
+ ['A Floresta de Cristal','Fantasia',106,'10','Um guardião procura a origem de cristais que guardam memórias.'],
+ ['O Grande Concerto','Drama',114,'Livre','Uma jovem musicista reúne uma orquestra de talentos improváveis.'],
+ ['Missão Horizonte','Ação',122,'14','Uma equipe de resgate enfrenta uma tempestade no alto mar.'],
+ ['Pinguins em Férias','Animação',88,'Livre','Um grupo de pinguins descobre um mundo muito diferente do gelo.'],
+ ['Café com Destino','Romance',99,'10','Uma cafeteria aproxima duas pessoas com sonhos opostos.'],
+ ['A Casa das Sombras','Suspense',103,'16','Uma restauradora descobre segredos atrás das paredes de uma mansão.'],
+ ['O Mapa Perdido','Aventura',116,'12','Irmãos seguem pistas deixadas por um antigo cartógrafo.'],
+ ['Tudo Fora do Plano','Comédia',97,'12','Uma festa cuidadosamente planejada vira uma sequência de surpresas.'],
+ ['Planeta Azul 9','Ficção científica',124,'12','Astronautas descobrem um oceano vivo em um planeta distante.'],
+ ['Ventos do Norte','Drama',109,'12','Uma família reencontra suas raízes em uma aldeia nas montanhas.'],
+ ['A Chave de Âmbar','Fantasia',111,'10','Um aprendiz precisa devolver uma chave ao reino das estações.'],
+ ['Velocidade Máxima','Ação',118,'14','Uma mecânica e sua equipe disputam uma corrida de resistência.'],
+ ['O Pequeno Inventor','Animação',94,'Livre','Um menino cria máquinas que ajudam os moradores de seu bairro.'],
+ ['Dois Bilhetes','Romance',100,'12','Uma viagem de trem muda os planos de dois desconhecidos.'],
+ ['Sinal Vermelho','Suspense',107,'16','Uma operadora de rádio percebe um padrão em transmissões interrompidas.'],
+ ['Ilha dos Ventos','Aventura',113,'10','Um grupo de amigos procura uma passagem escondida em uma ilha.'],
+ ['O Vizinho Improvável','Comédia',96,'10','Dois vizinhos rivais precisam organizar juntos uma feira comunitária.'],
+ ['Memórias do Sol','Drama',117,'12','Uma fotógrafa revisita lugares marcantes de sua infância.'],
+ ['Estação Infinita','Ficção científica',125,'14','Uma viajante chega a uma estação orbital que guarda futuros possíveis.']
+];
+// Transforma as linhas do catálogo em objetos com identificadores exclusivos.
+const movies = entries.map(([name,genre,duration,rating,synopsis],id)=>({id,name,genre,duration,rating,synopsis}));
+// Define as cores e símbolos dos cartazes gráficos por gênero.
+const looks = {'Ficção científica':['#1b2356','#26c7d6','planet'],'Aventura':['#244739','#edb765','mountain'],'Suspense':['#24152a','#c54c64','door'],'Animação':['#305b8d','#f0a950','stars'],'Romance':['#74334f','#f6adad','heart'],'Ação':['#282e38','#ed703b','bolt'],'Fantasia':['#40245d','#c59df8','stars'],'Comédia':['#80501d','#ffdb70','sun'],'Drama':['#273d4b','#9dc8c6','mountain']};
+// Cria uma composição vetorial original, sem baixar cartazes de terceiros.
+function poster(m){
+ const [bg,accent,kind]=looks[m.genre]; // Escolhe a identidade visual.
+ const shapes={planet:`<circle cx="100" cy="108" r="65" fill="${accent}" opacity=".8"/><ellipse cx="100" cy="108" rx="97" ry="24" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-24 100 108)"/>`,mountain:`<path d="M0 240L72 65 118 155 158 95 200 240Z" fill="${accent}"/><path d="M0 240L58 135 100 195 145 130 200 240Z" fill="#17232d"/>`,door:`<rect x="58" y="55" width="84" height="177" fill="${accent}"/><rect x="70" y="68" width="60" height="155" fill="${bg}"/><circle cx="119" cy="145" r="4" fill="white"/>`,stars:`<path d="M100 35L119 91 177 110 119 129 100 185 81 129 23 110 81 91Z" fill="${accent}"/><circle cx="100" cy="110" r="70" fill="none" stroke="white" opacity=".5"/>`,heart:`<path d="M100 175L40 110C-5 54 72 32 100 83 128 32 205 54 160 110Z" fill="${accent}"/>`,bolt:`<path d="M116 25L35 145H88L74 225 169 101H112Z" fill="${accent}"/>`,sun:`<circle cx="100" cy="108" r="58" fill="${accent}"/><path d="M0 210Q100 120 200 210V300H0Z" fill="#a6603b"/>`}; // Formas temáticas.
+ const dots=Array.from({length:18},(_,i)=>`<circle cx="${(i*47+m.id*13)%200}" cy="${(i*71+m.id*7)%240}" r="${i%3+1}" fill="white" opacity=".35"/>`).join(''); // Varia a textura por filme.
+ return `<div class="poster"><svg viewBox="0 0 200 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="${bg}"/>${dots}${shapes[kind]}</svg><strong>${m.name}</strong></div>`; // Monta o cartaz.
+}
+// Armazena a posição do destaque, a paginação e as poltronas selecionadas.
+let slide=0, limit=10, activeMovie=null, selected=new Set(), cart=[];
+// Recupera o tema sem depender de armazenamento disponível em todos os navegadores.
+try{document.documentElement.dataset.theme=localStorage.getItem('cinema-theme')==='light'?'light':'dark'}catch{}
+$('theme').onclick=()=>{ // Alterna entre claro e escuro.
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark'; // Calcula novo tema.
+ document.documentElement.dataset.theme=next; // Atualiza CSS.
+ try{localStorage.setItem('cinema-theme',next)}catch{} // Guarda preferência.
+};
+// Exibe um dos três filmes do carrossel, controlado manualmente.
+function showSlide(i){slide=i;const m=movies[i];$('hero-title').textContent=m.name;$('hero-desc').textContent=m.synopsis;$('hero-art').innerHTML=poster(m);$('hero-dots').innerHTML=[0,1,2].map(n=>`<button data-slide="${n}" aria-label="Destaque ${n+1}" aria-pressed="${n===i}"></button>`).join('')}
+$('hero-dots').onclick=e=>{const b=e.target.closest('[data-slide]');if(b)showSlide(Number(b.dataset.slide))}; // Escolhe destaque.
+$('hero-book').onclick=()=>openBooking(movies[slide]); // Abre reserva do destaque.
+$('genre').innerHTML+=[...new Set(movies.map(m=>m.genre))].sort().map(g=>`<option>${g}</option>`).join(''); // Preenche gêneros.
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); // Busca sem acentos.
+function renderMovies(){ // Atualiza catálogo de acordo com filtros.
+ const q=normalize($('search').value.trim()),g=$('genre').value,r=$('rating').value; // Lê filtros.
+ const list=movies.filter(m=>(!q||normalize(m.name).includes(q))&&(!g||m.genre===g)&&(!r||m.rating===r)); // Aplica filtros.
+ $('results').textContent=`${list.length} filmes`; // Informa quantidade.
+ $('movies').innerHTML=list.slice(0,limit).map(m=>`<article class="movie">${poster(m)}<div class="movie-info"><span class="rating" aria-label="Classificação indicativa ${m.rating}">${m.rating}</span><h3>${m.name}</h3><p class="meta">${m.genre} · ${m.duration} min</p><button class="gold" data-book="${m.id}">Escolher sessão</button></div></article>`).join('')||'<p>Nenhum filme encontrado.</p>'; // Gera cards.
+ $('more').hidden=list.length<=limit; // Oculta botão quando não há mais filmes.
+}
+for(const id of ['search','genre','rating'])$(id).addEventListener(id==='search'?'input':'change',()=>{limit=10;renderMovies()}); // Reage a filtros.
+$('more').onclick=()=>{limit+=10;renderMovies()}; // Carrega mais dez.
+$('movies').onclick=e=>{const b=e.target.closest('[data-book]');if(b)openBooking(movies[Number(b.dataset.book)])}; // Abre filme escolhido.
+// Calcula sete datas locais, sem conversão UTC que poderia mudar o dia.
+for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('date').add(new Option(d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}),key))}
+$('time').innerHTML=['14:00','16:30','19:00','21:30'].map(t=>`<option>${t}</option>`).join(''); // Horários fictícios.
+function sessionKey(){return `${activeMovie.id}|${$('date').value}|${$('time').value}`} // Identifica sessão.
+function occupiedSeats(){ // Simula lugares ocupados e respeita itens já na sacola.
+ const key=sessionKey(), seed=[...key].reduce((a,c)=>a+c.charCodeAt(0),0); // Semente estável por sessão.
+ const unavailable=new Set(Array.from({length:8},(_,i)=>(seed+i*17)%60)); // Oito lugares fictícios ocupados.
+ for(const item of cart)if(item.session===key)for(const seat of item.seats)unavailable.add(seat); // Evita duplicidade local.
+ return unavailable; // Devolve lugares bloqueados.
+}
+const seatLabel=n=>`${String.fromCharCode(65+Math.floor(n/10))}${n%10+1}`; // Converte índice em A1, B2 etc.
+function renderSeats(){ // Monta mapa com 60 lugares.
+ const blocked=occupiedSeats(); // Recupera ocupações.
+ $('seats').innerHTML=Array.from({length:60},(_,n)=>`<button class="seat" data-seat="${n}" aria-label="Poltrona ${seatLabel(n)}${blocked.has(n)?', ocupada':''}" aria-pressed="${selected.has(n)}" ${blocked.has(n)?'disabled':''}>${seatLabel(n)}</button>`).join(''); // Botões acessíveis.
+ $('seat-total').textContent=`${selected.size} lugar(es) · ${money(selected.size*Number($('ticket').value))}`; // Calcula subtotal.
+ $('book-add').disabled=!selected.size; // Exige seleção.
+}
+function openBooking(m){activeMovie=m;selected.clear();$('booking-title').textContent=m.name;$('booking-info').textContent=`${m.genre} · ${m.duration} min · Classificação ${m.rating}. ${m.synopsis}`;renderSeats();$('booking').showModal()} // Abre reserva.
+for(const id of ['date','time'])$(id).onchange=()=>{selected.clear();renderSeats()}; // Trocar sessão limpa seleção.
+$('ticket').onchange=renderSeats; // Atualiza preço.
+$('seats').onclick=e=>{const b=e.target.closest('[data-seat]');if(!b||b.disabled)return;const n=Number(b.dataset.seat);if(selected.has(n))selected.delete(n);else selected.add(n);renderSeats();$('seats').querySelector(`[data-seat="${n}"]`)?.focus()}; // Alterna lugar e mantém foco.
+let timer; // Controla duração da mensagem.
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2400)} // Mensagem temporária.
+$('book-add').onclick=()=>{ // Adiciona ingressos escolhidos.
+ if(!selected.size)return; // Protege contra pedido vazio.
+ const seats=[...selected],price=Number($('ticket').value); // Copia seleção atual.
+ cart.push({name:activeMovie.name,detail:`${$('date').selectedOptions[0].text} • ${$('time').value} • ${price===16?'Meia':'Inteira'} • ${seats.map(seatLabel).join(', ')}`,qty:seats.length,price,session:sessionKey(),seats}); // Registra ingressos.
+ $('booking').close();selected.clear();renderCart();toast('Ingressos adicionados à sacola!'); // Atualiza interface.
+};
+// Combos fictícios da bomboniere.
+const snacks=[['🍿','Pipoca clássica','Pipoca média salgada',18],['🥤','Combo individual','Pipoca média + refrigerante',29],['🍿','Combo duplo','Pipoca grande + 2 refrigerantes',49],['🍫','Kit doce','Chocolate + bebida',22]];
+$('snacks').innerHTML=snacks.map(([icon,name,desc,price],i)=>`<article class="snack"><span class="symbol" aria-hidden="true">${icon}</span><h3>${name}</h3><p class="muted">${desc}</p><strong>${money(price)}</strong><button class="gold" data-snack="${i}">Adicionar</button></article>`).join(''); // Gera combos.
+$('snacks').onclick=e=>{const b=e.target.closest('[data-snack]');if(!b)return;const [,name,detail,price]=snacks[Number(b.dataset.snack)];const existing=cart.find(x=>!x.session&&x.name===name);if(existing)existing.qty++;else cart.push({name,detail,price,qty:1});renderCart();toast('Combo adicionado!')}; // Adiciona ou aumenta quantidade.
+const total=()=>cart.reduce((sum,item)=>sum+item.qty*item.price,0); // Soma a sacola.
+function renderCart(){ // Atualiza itens e total.
+ $('count').textContent=cart.reduce((sum,item)=>sum+item.qty,0); // Contagem de unidades.
+ $('cart-items').innerHTML=cart.map((item,i)=>`<div class="cart-row"><div><strong>${item.qty} × ${item.name}</strong><small>${item.detail}</small><span>${money(item.qty*item.price)}</span></div><button class="outline" data-remove="${i}" aria-label="Remover ${item.name}">Remover</button></div>`).join('')||'<p class="muted">Sua sacola está vazia.</p>'; // Lista itens.
+ $('cart-total').textContent=money(total());$('checkout').disabled=!cart.length; // Total e estado do botão.
+}
+$('cart-open').onclick=()=>{$('cart').showModal();renderCart()}; // Abre sacola.
+$('cart-items').onclick=e=>{const b=e.target.closest('[data-remove]');if(b){cart.splice(Number(b.dataset.remove),1);renderCart()}}; // Remove item inteiro e libera poltronas.
+$('checkout').onclick=()=>{ // Emite somente comprovante demonstrativo.
+ if(!cart.length)return; // Evita compra vazia.
+ $('receipt-body').innerHTML=`<p>Simulação ${new Date().toLocaleString('pt-BR')}</p>${cart.map(i=>`<p>${i.qty} × ${i.name}<br><small>${i.detail}</small></p>`).join('')}<h3>Total ilustrativo: ${money(total())}</h3>`; // Monta comprovante.
+ cart=[];renderCart();$('cart').close();$('receipt').showModal(); // Conclui simulação local.
+};
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>$(b.dataset.close).close(); // Fecha modais.
+showSlide(0);renderMovies();renderCart(); // Inicializa a interface.
+
+</script>
+</body>
+</html>
