@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Configuração da página e adaptação a celulares. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prime Móveis: inspiração em móveis planejados e ambientes sob medida.">
+<title>Prime Móveis | Design sob medida</title>
+<style>
+/* Paleta e dimensões globais. */
+:root{--bg:#f8f5ee;--paper:#fffdf8;--ink:#282820;--muted:#625e54;--accent:#765b39;--line:#ded6c8;--dark:#303a30;--gold:#d9bb8b}
+/* Tema noturno com contraste adequado. */
+[data-theme=dark]{--bg:#1c201c;--paper:#282d27;--ink:#f5efe4;--muted:#d1c6b6;--accent:#dfbd88;--line:#50554a;--dark:#111710;--gold:#dfbd88}
+/* Normalização e tipografia. */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b88440;outline-offset:4px}img{width:100%;display:block;object-fit:cover}button{color:inherit}section{scroll-margin-top:85px}.wrap{width:min(1200px,90%);margin:auto}.eyebrow{font-size:11px;letter-spacing:.23em;text-transform:uppercase;font-weight:bold;color:var(--accent)}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--dark);color:#fff;border:1px solid var(--dark);padding:13px 23px;min-height:48px;font-weight:bold;font-size:14px}.btn.light{background:transparent;border-color:currentColor;color:inherit}.skip{position:absolute;left:10px;top:-100px;background:var(--paper);padding:12px;z-index:100}.skip:focus{top:10px}
+/* Cabeçalho editorial e navegação. */
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:82px}.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:.13em;line-height:1}.brand small{display:block;font:10px Arial;letter-spacing:.34em;margin-top:8px}nav{display:flex;gap:25px;font-size:13px}.tools{display:flex;gap:8px;align-items:center}.icon{border:1px solid var(--line);background:var(--paper);min-height:44px;min-width:44px}.menu{display:none}
+/* Capa dividida entre fotografia e texto. */
+.hero{display:grid;grid-template-columns:39% 61%;min-height:620px}.hero-copy{padding:85px max(5vw,25px);background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.hero-copy .eyebrow{color:var(--gold)}h1{font-size:clamp(42px,5.5vw,82px);margin:20px 0}.hero-copy p{color:#eee9df;max-width:430px}.hero-media{position:relative;min-height:430px;background:#c6b6a0}.hero-media img{height:100%;position:absolute;inset:0}.hero-control{position:absolute;bottom:24px;right:24px;display:flex;gap:6px;align-items:center;background:var(--paper);padding:8px}.hero-control span{padding:0 12px;font-size:13px}.hero-control button{border:0;background:var(--bg);min-width:44px;min-height:44px}.hero-copy .btn{background:#e3c99f;color:#252b24;border-color:#e3c99f}.strip{border-bottom:1px solid var(--line);padding:18px 0;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+/* Catálogo com filtros, cartões e galeria. */
+.section{padding:80px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.section-head h2,h2{font-size:clamp(34px,4vw,55px);margin:10px 0}.section-head p{max-width:370px;color:var(--muted);margin:0}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}.filter{background:transparent;border:1px solid var(--line);padding:10px 17px;min-height:44px}.filter[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.project{background:var(--paper);border:1px solid var(--line)}.project button{display:block;width:100%;padding:0;text-align:left;border:0;background:transparent}.project img{aspect-ratio:4/3;background:#c9bba7}.project-info{padding:19px}.project-info h3{font-size:25px;margin:7px 0}.project-info p{font-size:13px;color:var(--muted);margin-bottom:8px}.more{margin:30px auto 0;display:block}.count{color:var(--muted);font-size:13px}
+/* Seção institucional e etapas. */
+.about{background:var(--paper);border-block:1px solid var(--line)}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px}.split img{aspect-ratio:5/4;background:#c8b9a6}.split p{color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}.step{border-top:1px solid var(--line);padding:20px 0}.step strong{color:var(--accent);font:32px Georgia}.step h3{font-size:24px;margin:15px 0}.step p{color:var(--muted);font-size:14px}
+/* Formulário de briefing. */
+.quote{background:var(--dark);color:#fff}.quote .eyebrow{color:var(--gold)}.quote p{color:#e1ddd2}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:17px}label{display:block;font-size:13px;font-weight:bold}input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #a8a99b;background:#fff;color:#252525;border-radius:0;min-height:48px}textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}.quote .btn{background:#e3c99f;color:#222;border-color:#e3c99f;width:100%}.note{font-size:12px}.status{min-height:24px}.footer{padding:35px 0;color:var(--muted);font-size:13px}.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.float{position:fixed;bottom:18px;right:18px;z-index:8;background:#17683e;color:white;padding:12px 19px;border-radius:40px;font-weight:bold;box-shadow:0 3px 15px #0003}.demo{font-size:11px;letter-spacing:.07em}
+/* Janela de detalhes com controles acessíveis. */
+dialog{width:min(760px,94vw);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:0}dialog::backdrop{background:#0009}.dialog-body{padding:24px}dialog img{max-height:50vh;object-fit:cover}.close{position:absolute;right:12px;top:12px}.dialog-body h2{font-size:35px}.fallback{position:absolute;inset:0;display:grid;place-items:center;color:#493a27;font-family:Georgia;font-size:24px}.hero-media img{z-index:1}.hero-control{z-index:2}.photo-placeholder{display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(135deg,#d7c8b3,#a99b85);color:#433827;text-align:center;padding:20px}
+/* Ajustes para tablets e celulares. */
+@media(max-width:850px){.nav{min-height:68px}.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:45px 5vw}.hero-media{min-height:370px}.section{padding:50px 0}.gallery{grid-template-columns:repeat(2,1fr);gap:14px}.split{gap:25px}.steps{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column;gap:8px}.tools .desktop{display:none}}@media(max-width:500px){.brand{font-size:21px}.gallery,.split,.formgrid{grid-template-columns:1fr}.steps{gap:16px}.hero-media{min-height:300px}.project-info{padding:14px}.float{font-size:13px}.full{grid-column:auto}.hero-copy h1{font-size:48px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Link para navegação por teclado. -->
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="wrap nav">
+<a class="brand" href="#inicio" aria-label="Prime Móveis, início">PRIME<small>MÓVEIS PLANEJADOS</small></a>
+<nav id="nav" aria-label="Menu principal"><a href="#projetos">Ambientes</a><a href="#sobre">Conceito</a><a href="#processo">Como funciona</a><a href="#orcamento">Orçamento</a></nav>
+<div class="tools"><button class="icon" id="theme" aria-label="Alternar tema" aria-pressed="false">☾</button><button class="icon menu" id="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button><a class="btn desktop" href="#orcamento">Seu projeto</a></div>
+</div></header>
+<main id="conteudo">
+<!-- Capa com carrossel manual e sem movimento automático. -->
+<section class="hero" id="inicio"><div class="hero-copy"><span class="eyebrow">Interiores • Design sob medida</span><h1>Espaços que contam a sua história.</h1><p>Inspire-se em ambientes que unem beleza, funcionalidade e personalidade. Cada detalhe começa com você.</p><a class="btn" href="#projetos">Explore os ambientes →</a></div><div class="hero-media"><div class="fallback">Prime Móveis · Inspiração</div><img id="heroImg" alt="Ambiente residencial de inspiração" fetchpriority="high"><div class="hero-control"><button id="prev" aria-label="Foto anterior">←</button><span id="heroCount" aria-live="polite">01 / 03</span><button id="next" aria-label="Próxima foto">→</button></div></div></section>
+<div class="strip">Design autoral &nbsp; · &nbsp; Soluções sob medida &nbsp; · &nbsp; Materiais e acabamentos</div>
+<!-- Catálogo interativo. -->
+<section class="section wrap" id="projetos"><div class="section-head"><div><span class="eyebrow">01 / Coleção de inspirações</span><h2>O seu espaço, reinventado.</h2></div><p>Explore ideias para transformar todos os ambientes da casa. Selecione uma categoria para encontrar sua inspiração.</p></div><div class="filters" id="filters" aria-label="Filtrar ambientes"></div><p class="count" id="count" aria-live="polite"></p><div class="gallery" id="gallery"></div><button class="btn light more" id="more">Ver mais ambientes</button></section>
+<!-- Apresentação conceitual sem alegações comerciais fictícias. -->
+<section class="section about" id="sobre"><div class="wrap split"><img id="aboutImg" alt="Interior residencial com detalhes de mobiliário" loading="lazy"><div><span class="eyebrow">02 / Nossa proposta</span><h2>Menos excessos. Mais significado.</h2><p>A proposta Prime é criar interiores em que cada centímetro tem propósito. Madeira, texturas naturais e linhas equilibradas dão vida a espaços acolhedores.</p><p>Do primeiro esboço à escolha de acabamentos, o ponto de partida é a rotina de quem vai viver naquele ambiente.</p><a class="btn light" href="#orcamento">Conte sua ideia →</a></div></div></section>
+<!-- Etapas ilustrativas de contratação. -->
+<section class="section wrap" id="processo"><span class="eyebrow">03 / Do sonho ao projeto</span><h2>Um caminho feito de detalhes.</h2><div class="steps"><article class="step"><strong>01</strong><h3>Conversa inicial</h3><p>Conhecemos suas necessidades, preferências e medidas.</p></article><article class="step"><strong>02</strong><h3>Visita técnica</h3><p>Planejamento do espaço e levantamento das condições.</p></article><article class="step"><strong>03</strong><h3>Projeto</h3><p>Definição de layout, materiais e orçamento personalizado.</p></article><article class="step"><strong>04</strong><h3>Execução</h3><p>Etapas de produção e instalação definidas em contrato.</p></article></div></section>
+<!-- Envio do briefing pelo WhatsApp; nenhuma informação é armazenada em servidor. -->
+<section class="section quote" id="orcamento"><div class="wrap split"><div><span class="eyebrow">04 / Vamos conversar</span><h2>O próximo projeto pode ser o seu.</h2><p>Descreva o ambiente que deseja transformar e prepare um pedido de orçamento ou visita técnica.</p><p class="note">Esta é uma demonstração da MOSS Digital. O contato encaminha para a desenvolvedora do site, não para uma marcenaria real.</p></div><form id="form" class="formgrid"><label>Seu nome<input name="nome" autocomplete="name" required placeholder="Nome completo"></label><label>Seu telefone<input name="telefone" type="tel" autocomplete="tel" required placeholder="(11) 99999-9999"></label><label>Ambiente<select name="ambiente" required><option value="">Selecione</option><option>Cozinha</option><option>Dormitório</option><option>Sala</option><option>Banheiro</option><option>Escritório</option><option>Outros</option></select></label><label>Tipo de atendimento<select name="tipo"><option>Orçamento</option><option>Visita técnica</option></select></label><label class="full">Cidade e bairro<input name="cidade" required placeholder="Ex.: Osasco, Centro"></label><label class="full">Conte sobre seu projeto<textarea name="detalhes" placeholder="Medidas, acabamentos, ideias..."></textarea></label><button class="btn full" type="submit">Preparar mensagem no WhatsApp →</button><p class="note full status" id="status" role="status">Nenhum agendamento é confirmado automaticamente.</p></form></div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>PRIME MÓVEIS · Design sob medida</span><a href="https://mossdigital.com.br/">Desenvolvido por MOSS Digital</a><span class="demo">DEMONSTRAÇÃO COMERCIAL · Imagens de inspiração</span></div></footer>
+<a class="float" href="#orcamento">WhatsApp · Orçamento</a>
+<!-- Modal nativo com fechamento pelo botão ou tecla Escape. -->
+<dialog id="dialog" aria-labelledby="dialogTitle"><button class="icon close" id="close" aria-label="Fechar detalhes">✕</button><img id="dialogImg" alt=""><div class="dialog-body"><span class="eyebrow" id="dialogCat"></span><h2 id="dialogTitle"></h2><p id="dialogText"></p><a class="btn" id="dialogQuote" href="#orcamento">Quero um projeto semelhante</a></div></dialog>
+<script>
+// Fotografias externas de inspiração: IDs do Unsplash, sem download local nesta versão.
+const photos={Cozinha:['1600607687939-ce8a6c25118c','1556911220-bff31c812dba','1600585154340-be6161a56a0c'],Dormitório:['1616594039964-ae9021a400a0','1505693416388-ac5ce068fe85','1615874959474-d609969a20ed'],Sala:['1600210492486-724fe5c67fb0','1600607687920-4e2a09cf159d','1616486338812-3dadae4b4ace'],Banheiro:['1620626011761-996317b8d101','1584622650111-993a426fbf0a','1600566753086-00f18fb6b3ea'],Escritório:['1497366811353-6870744d04b2','1517502884422-41eaead166d4','1497366754035-f200968a6e72']};
+// Constrói URLs das fotos em tamanho adequado para cada componente.
+const photo=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=82`;
+// Dados de 50 ideias de ambientes, com fotos externas reutilizadas quando necessário.
+const names=['Essencial','Natural','Contemporâneo','Sereno','Horizonte','Aconchego','Ateliê','Clássico','Equilíbrio','Singular'];
+const descriptions={Cozinha:'Inspiração para uma cozinha funcional, com soluções de organização e acabamentos personalizados.',Dormitório:'Ideias de mobiliário e armazenamento para uma rotina confortável.',Sala:'Referências para integrar convivência, organização e identidade visual.',Banheiro:'Inspiração em soluções de armazenamento e aproveitamento do espaço.',Escritório:'Referências para um espaço de trabalho organizado e acolhedor.'};
+const projects=Object.entries(photos).flatMap(([cat,ids])=>names.map((name,i)=>({cat,title:`${cat} ${name}`,id:ids[i%ids.length],desc:descriptions[cat]})));
+// Alterna imagens da capa.
+const slides=[photos.Sala[0],photos.Cozinha[0],photos.Dormitório[0]];
+let slide=0;
+const hero=document.querySelector('#heroImg');
+function showSlide(){hero.hidden=false;hero.src=photo(slides[slide],1600);hero.alt=['Sala residencial de inspiração','Interior residencial de inspiração','Dormitório de inspiração'][slide];document.querySelector('#heroCount').textContent=`0${slide+1} / 0${slides.length}`;}
+hero.addEventListener('error',()=>{hero.hidden=true;});
+document.querySelector('#prev').onclick=()=>{slide=(slide+slides.length-1)%slides.length;showSlide();};
+document.querySelector('#next').onclick=()=>{slide=(slide+1)%slides.length;showSlide();};
+showSlide();
+// Foto institucional.
+const aboutImg=document.querySelector('#aboutImg');
+aboutImg.src=photo(photos.Sala[2]);
+aboutImg.onerror=()=>{aboutImg.replaceWith(Object.assign(document.createElement('div'),{className:'photo-placeholder',textContent:'Prime Móveis · Conceito'}));};
+// Filtros e paginação do catálogo.
+let category='Todos',limit=9;
+const filters=document.querySelector('#filters'),gallery=document.querySelector('#gallery'),more=document.querySelector('#more');
+const categories=['Todos',...Object.keys(photos)];
+// Cria um botão para cada categoria sem inserir conteúdo externo como HTML.
+categories.forEach(cat=>{const b=document.createElement('button');b.className='filter';b.textContent=cat;b.setAttribute('aria-pressed',String(cat===category));b.onclick=()=>{category=cat;limit=9;render();};filters.append(b);});
+// Cria um cartão acessível e uma alternativa em caso de falha da fotografia.
+function makeCard(p){const article=document.createElement('article');article.className='project';const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',`Ver detalhes: ${p.title}`);const img=document.createElement('img');img.loading='lazy';img.src=photo(p.id);img.alt=`Fotografia de referência: ${p.cat.toLowerCase()}`;img.onerror=()=>{const alt=document.createElement('div');alt.className='photo-placeholder';alt.textContent=`Imagem indisponível · ${p.cat}`;img.replaceWith(alt);};const info=document.createElement('div');info.className='project-info';const cat=document.createElement('span');cat.className='eyebrow';cat.textContent=p.cat;const title=document.createElement('h3');title.textContent=p.title;const desc=document.createElement('p');desc.textContent='Referência de inspiração · Ver detalhes →';info.append(cat,title,desc);button.append(img,info);button.onclick=()=>openProject(p);article.append(button);return article;}
+// Atualiza a lista e a contagem após cada interação.
+function render(){const filtered=category==='Todos'?names.flatMap((_,i)=>categories.slice(1).map(c=>projects.filter(p=>p.cat===c)[i])):projects.filter(p=>p.cat===category);gallery.replaceChildren(...filtered.slice(0,limit).map(makeCard));document.querySelector('#count').textContent=`${Math.min(limit,filtered.length)} de ${filtered.length} ideias`;more.hidden=limit>=filtered.length;more.style.display=more.hidden?'none':'block';[...filters.children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===category)));}
+more.onclick=()=>{limit+=9;render();};render();
+// Exibe detalhes do projeto em uma janela modal.
+const dialog=document.querySelector('#dialog');let chosen='';
+function openProject(p){chosen=p.cat;const im=document.querySelector('#dialogImg');im.hidden=false;im.src=photo(p.id,1300);im.alt=`Referência de ${p.cat.toLowerCase()}`;im.onerror=()=>{im.hidden=true;};document.querySelector('#dialogCat').textContent=p.cat;document.querySelector('#dialogTitle').textContent=p.title;document.querySelector('#dialogText').textContent=p.desc;dialog.showModal();}
+document.querySelector('#close').onclick=()=>dialog.close();
+document.querySelector('#dialogQuote').onclick=()=>{dialog.close();document.querySelector('[name=ambiente]').value=chosen;};
+// Menu móvel, fechado após seleção de um link.
+const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');
+function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
+// Preferência de tema armazenada apenas no navegador.
+const theme=document.querySelector('#theme');
+function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';theme.textContent=dark?'☀':'☾';theme.setAttribute('aria-pressed',String(dark));try{localStorage.setItem('prime-theme',dark?'dark':'light');}catch(e){}}
+let saved=null;try{saved=localStorage.getItem('prime-theme');}catch(e){}setTheme(saved?saved==='dark':false);
+theme.onclick=()=>setTheme(document.documentElement.dataset.theme!=='dark');
+// Prepara a mensagem de orçamento sem realizar envio automático.
+document.querySelector('#form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);const message=`Olá, MOSS Digital! Vi a demo Prime Móveis.\nNome: ${d.get('nome')}\nTelefone: ${d.get('telefone')}\nAmbiente: ${d.get('ambiente')}\nAtendimento: ${d.get('tipo')}\nLocal: ${d.get('cidade')}\nDetalhes: ${d.get('detalhes')||'Não informado'}`;document.querySelector('#status').textContent='Mensagem preparada. Confirme o envio no WhatsApp.';window.open('https://wa.me/5511942038103?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');};
+</script>
+</body>
+</html>
