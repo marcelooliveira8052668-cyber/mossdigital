@@ -6,6 +6,10 @@
     (function () {
       var params = new URLSearchParams(location.search);
       var id = params.get('preset');
+      if (id === 'lanchonete') {
+        location.replace('vitrine/lanchonete/');
+        return;
+      }
       if (id === 'mudancas') id = 'fretes';
       if (params.get('painel') !== '1' && ['tatuagem', 'assistencia', 'fretes', 'festas', 'bar', 'reciclo', 'junto', 'raizfeira', 'pontocomum', 'acessoaberto', 'entrelares', 'floricultura', 'casamento', 'contabilidade', 'otica'].includes(id)) {
         location.replace('demos/' + id + '/index.html' + location.search);
@@ -204,7 +208,7 @@
 
   <!-- Ordem importa: config -> presets -> troca -> data -> app -->
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/presets.js?v=fotos-20261027"></script>
+  <script src="assets/js/presets.js?v=vitrine-lanchonete"></script>
   <script src="assets/js/presets-2.js?v=fotos-20261027"></script>
   <script src="assets/js/presets-3.js?v=fotos-20261027"></script>
   <script src="assets/js/presets-4.js?v=tatuagem-20261101"></script>
@@ -227,7 +231,7 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
-  <script src="assets/js/demo.js"></script>
+  <script src="assets/js/demo.js?v=vitrine-lanchonete"></script>
 <!-- Cloudflare Web Analytics: estatísticas agregadas, sem cookies de rastreamento. -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "16a58ad1a11f49b4ab7095095c711850"}'></script>
 <!-- Fim do Cloudflare Web Analytics. -->

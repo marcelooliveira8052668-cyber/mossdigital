@@ -23,7 +23,7 @@
      ------------------------------------------------------------------ */
   const version = 'fotos-20261027';
   const MODELOS = [
-    { id: 'lanchonete',  emoji: '🍔', foto: 'assets/img/fotos/heroi-lanchonete.jpg', nome: 'Lanchonete',         desc: 'Cardápio com preço e pedido pelo WhatsApp' },
+    { id: 'lanchonete',  emoji: '🍔', foto: 'vitrine/lanchonete/capa.webp', nome: 'Lanchonete', desc: 'Apresentação em vídeo de cardápio e atendimento pelo WhatsApp', link: 'vitrine/lanchonete/' },
     { id: 'pizzaria',    emoji: '🍕', foto: 'assets/img/fotos/heroi-pizzaria.jpg', nome: 'Pizzaria',           desc: 'Forno a lenha, cardápio e reserva de mesa' },
     { id: 'padaria',     emoji: '🥐', foto: 'assets/img/fotos/heroi-padaria.jpg', nome: 'Padaria e café',     desc: 'Cardápio da manhã e encomenda para negócio' },
     { id: 'clinica',     emoji: '🦷', foto: 'assets/img/fotos/heroi-clinica.jpg', nome: 'Clínica',            desc: 'Tratamentos, avaliação e agenda online' },

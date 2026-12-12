@@ -58,7 +58,7 @@
     'preset-fretes': { nome: 'Fretes e Transportes', produto: 'site', area: 'servicos', demo: '../demo.html?preset=fretes' },
     'preset-hotel': { nome: 'Hotel e pousada', produto: 'site', area: 'geral', demo: '../demo.html?preset=hotel' },
     'preset-imobiliaria': { nome: 'Imobiliária', produto: 'site', area: 'servicos', demo: '../demo.html?preset=imobiliaria' },
-    'preset-lanchonete': { nome: 'Lanchonete', produto: 'site', area: 'restaurante', demo: '../demo.html?preset=lanchonete' },
+    'preset-lanchonete': { nome: 'Lanchonete', produto: 'site', area: 'restaurante', demo: '../vitrine/lanchonete/' },
     'preset-locadora': { nome: 'Locadora', produto: 'site', area: 'servicos', demo: '../demo.html?preset=locadora' },
     'preset-nutricionista': { nome: 'Nutricionista', produto: 'site', area: 'servicos', demo: '../demo.html?preset=nutricionista' },
     'preset-oficina': { nome: 'Oficina', produto: 'site', area: 'servicos', demo: '../demo.html?preset=oficina' },

@@ -105,10 +105,10 @@
       "url": "https://mossdigital.com.br/demo.html?preset=imobiliaria&fotos=fotos-20261027"
     },
     {
-      "key": "/demo.html?preset=lanchonete",
+      "key": "/vitrine/lanchonete/",
       "title": "🍔 Lanchonete",
-      "src": "assets/img/catalogo-fiel/lanchonete-ed5dbc9a82.webp",
-      "url": "https://mossdigital.com.br/demo.html?preset=lanchonete&fotos=fotos-20261027"
+      "src": "vitrine/lanchonete/capa.webp",
+      "url": "https://mossdigital.com.br/vitrine/lanchonete/"
     },
     {
       "key": "/demo.html?preset=locadora",

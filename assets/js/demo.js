@@ -28,7 +28,7 @@
     '   ========================================================================== */\n';
 
   const params  = new URLSearchParams(location.search);
-  const atual   = params.get('preset') || 'lanchonete';
+  const atual   = params.get('preset');
 
   /* ------------------------------------------------------------------
      MODO LIMPO
@@ -107,7 +107,7 @@
 
   /* Copiar configuracao do preset atual */
   copyB.addEventListener('click', function () {
-    const preset = presets[atual];
+    const preset = atual ? presets[atual] : window.SITE_CONFIG;
     if (!preset) return;
 
     // Mantém o provedor padrão ao copiar presets sem dataSource próprio.

@@ -18,7 +18,7 @@ Nota Lighthouse: **Acessibilidade 100 · Boas Práticas 100 · SEO 100**
 |---------|----------------|---------|
 | **index.html** | Seu site de divulgação. Mostra o que você faz, o preço e os 37 exemplos. É por aqui que o cliente entra | Cliente |
 | **portfolio.html** | Redireciona para o `index.html` (link antigo, mantido para não quebrar quem já tinha guardado) | Cliente |
-| demo.html?preset=lanchonete | O site de exemplo, já preenchido. É este link que você manda pro cliente | Cliente |
+| vitrine/lanchonete/ | Apresentação comercial da Lanchonete com capa, vídeo e solicitação de orçamento | Cliente |
 | demo.html?preset=X&painel=1 | O site de exemplo com o painel de troca | Só você |
 
 ---

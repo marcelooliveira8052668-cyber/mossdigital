@@ -982,10 +982,10 @@
   {
     "category": "Alimentação",
     "title": "Lanchonete",
-    "description": "Cardápio com preço e pedido pelo WhatsApp",
-    "image": "/assets/img/catalogo-fiel/lanchonete-ed5dbc9a82.webp",
-    "alt": "Captura da própria demonstração: 🍔 Lanchonete",
-    "demo": "/demo.html?preset=lanchonete&fotos=fotos-20261027",
+    "description": "Apresentação em vídeo de cardápio e atendimento pelo WhatsApp",
+    "image": "/vitrine/lanchonete/capa.webp",
+    "alt": "Brasa & Bão — modelo de cardápio digital da MOSS Digital",
+    "demo": "/vitrine/lanchonete/",
     "other": [
       {
         "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20Lanchonete%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20como%20este.",
