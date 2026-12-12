@@ -68,11 +68,18 @@
         <a class="cta" href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Vi%20o%20modelo%20Cinema%20Prime%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20como%20este.">Quero um site assim <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="video-frame">
-        <video controls playsinline preload="none" poster="video-poster.webp" width="1152" height="648" aria-label="Vídeo sem áudio: programação, seleção de poltronas e sacola da bilheteria demonstrativa">
+        <video controls playsinline preload="none" poster="video-poster.webp" width="1152" height="648" aria-label="Vídeo de apresentação: programação, seleção de poltronas e sacola da bilheteria demonstrativa">
           <source src="apresentacao.mp4" type="video/mp4">
           <a href="apresentacao.mp4">Abrir o vídeo em MP4</a>
         </video>
-        <figcaption><strong>Veja a bilheteria em ação</strong><span>Apresentação em vídeo · sem áudio</span></figcaption>
+        <!-- Trilha instrumental original, ativada somente junto ao vídeo. -->
+        <audio id="trilha-moss" src="trilha.wav" preload="none" loop></audio>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 4px;font-size:.85rem">
+          <button type="button" id="controle-trilha" aria-pressed="true" style="font:inherit;padding:7px 12px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer">Desativar música</button>
+          <span id="status-trilha" role="status">Trilha instrumental original · sem narração.</span>
+        </div>
+
+        <figcaption><strong>Veja a bilheteria em ação</strong><span>Apresentação em vídeo · trilha instrumental opcional</span></figcaption>
       </figure>
     </section>
     <section class="features" aria-labelledby="features">
@@ -104,5 +111,6 @@
     </details>
   </main>
   <footer><div class="wrap"><span>Cinema Prime · Apresentação da MOSS Digital</span><a class="back" href="/#modelos">Ver outros modelos</a></div></footer>
+  <script src="/vitrine/trilha-moss.js" defer></script>
 </body>
 </html>
