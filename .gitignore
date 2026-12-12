@@ -37,6 +37,7 @@ config-local.js
 
 # Ferramenta local do proprietário e pedidos pessoais: nunca publicar
 .moss-local/
+/MOSS Digital - Demos privadas/
 pedido-portfolio-*.json
 previa-*.pdf
 portfolio-final-*.pdf

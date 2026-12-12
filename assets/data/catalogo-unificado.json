@@ -72,13 +72,13 @@
   {
     "category": "Beleza e saúde",
     "title": "PULSE Academia",
-    "description": "Estrutura completa com piscina, lutas, galeria clicável, vídeo, professores, objetivos de treino, planos e horários. Interesse em matrícula e área do aluno demonstrativos, sem envio de dados ou cobranças.",
-    "image": "/academia-pulse/capa.webp",
-    "alt": "Captura da PULSE Academia com equipamentos de musculação",
-    "demo": "/academia-pulse/",
+    "description": "Veja em vídeo como um site de academia pode apresentar a estrutura, filtrar modalidades e organizar planos e horários. Marca e valores demonstrativos.",
+    "image": "/vitrine/academia-pulse/capa.webp",
+    "alt": "Captura do modelo PULSE Academia com equipamentos de musculação",
+    "demo": "/vitrine/academia-pulse/",
     "other": [
       {
-        "href": "https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20como%20a%20PULSE%20Academia.",
+        "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20PULSE%20Academia%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20como%20este.",
         "text": "Pedir orçamento"
       }
     ]

@@ -14,7 +14,6 @@ COPY=REPO.parent/'04 - Divulgacao'  # Cópia de fácil acesso pedida pelo propri
 
 # Cada demonstração tem cores, título e segmento próprios, extraídos do próprio projeto.
 DEMOS=[
-  {'slug':'academia-pulse','rota':'academia-pulse/','nome':'PULSE Academia','segmento':'ACADEMIA E BEM-ESTAR','fundo':'#16201b','acento':'#d5fa36','texto':'#f8f9f5','sub':'Estrutura completa, da musculação à piscina.','recursos':['FOTOS CLICÁVEIS','PISCINA E LUTAS','PLANOS E HORÁRIOS']},
   {'slug':'moss-vision-prime','rota':'demos/moss-vision-prime/','nome':'MOSS Vision Prime','segmento':'ÓTICA E ESTILO','fundo':'#101114','acento':'#d7b779','texto':'#f7f6f2','sub':'Ótica com curadoria e atendimento organizado.','recursos':['CATÁLOGO DE MARCAS','CONSULTAS','ÁREA DO CLIENTE']},
   {'slug':'moss-home-prime','rota':'demos/moss-home-prime/','nome':'MOSS Home Prime','segmento':'MÓVEIS E DECORAÇÃO','fundo':'#11120f','acento':'#c6a876','texto':'#f6f1e7','sub':'Catálogo de móveis com espaços por ambiente.','recursos':['CATÁLOGO','FILTROS E FAVORITOS','CARRINHO WHATSAPP']},
   {'slug':'moss-city','rota':'demos/moss-city/','nome':'MOSS City','segmento':'GESTÃO URBANA','fundo':'#071525','acento':'#00d4ff','texto':'#eaf7ff','sub':'Painel urbano com dados e indicadores de cidade.','recursos':['MAPA E DADOS','INDICADORES','OPERAÇÃO DEMONSTRATIVA']},

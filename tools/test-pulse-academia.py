@@ -9,15 +9,20 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / '.moss-local/pulse-academia'
+PRIVATE = Path.home() / 'Downloads/MOSS Digital - Demos privadas/PULSE Academia'
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
 def main():
+    if not (PRIVATE / 'index.html').is_file():
+        raise SystemExit(f'Modelo editável não encontrado em: {PRIVATE}')
     OUT.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
+    private_server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(PRIVATE)))
     Thread(target=server.serve_forever, daemon=True).start()
+    Thread(target=private_server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}'
     errors, writes = [], []
     with sync_playwright() as p:
@@ -28,7 +33,7 @@ def main():
         page = context.new_page()
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('request', lambda request: writes.append(request.url) if request.method not in ['GET', 'HEAD'] else None)
-        page.goto(base + '/academia-pulse/', wait_until='networkidle')
+        page.goto(f'http://127.0.0.1:{private_server.server_port}/', wait_until='networkidle')
         assert page.locator('h1').count() == 1
         assert page.locator('.modality-card:visible').count() == 6
         for category, count in [('agua', 2), ('lutas', 1), ('forca', 2), ('bem-estar', 1), ('all', 6)]:
@@ -108,14 +113,17 @@ def main():
         assert not errors, errors
         assert not writes, writes
         page.goto(base + '/', wait_until='domcontentloaded')
-        assert page.locator('a[href="academia-pulse/"]').count() == 1
-        page.goto(base + '/modelos.html', wait_until='domcontentloaded')
-        assert page.locator('a[href="academia-pulse/"]').count() == 1
-        card = page.locator('.card').filter(has=page.locator('a[href="academia-pulse/"]'))
+        presentation = '/vitrine/academia-pulse/'
+        card = page.locator('.demo-card').filter(has=page.locator(f'a[href="{presentation}"]'))
         assert 'PULSE Academia' in card.inner_text()
-        assert card.locator('img').get_attribute('src') == 'academia-pulse/capa.webp'
+        assert card.locator('img').get_attribute('src') == presentation + 'capa.webp'
+        assert card.get_by_role('link', name='Ver apresentação', exact=True).is_visible()
+        page.goto(base + '/academia-pulse/', wait_until='domcontentloaded')
+        page.wait_for_url(base + presentation)
+        assert page.locator('video').is_visible()
         browser.close()
     server.shutdown()
+    private_server.shutdown()
     print(json.dumps({'status': 'OK', 'viewports': [1440, 768, 390, 320], 'javascript_errors': errors, 'data_sent': writes, 'screenshots': str(OUT)}, ensure_ascii=False))
 
 if __name__ == '__main__':
