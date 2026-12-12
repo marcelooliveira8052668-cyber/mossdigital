@@ -7,9 +7,9 @@
 <title>CINEMA PRIME | Sua próxima grande história</title> <!-- Título da aba -->
 <style>
 /* Paleta cinematográfica: preto, dourado e vermelho. */
-:root{--bg:#101016;--panel:#1b1b24;--ink:#f7f3ed;--muted:#bcb9c4;--line:#3c3946;--gold:#f2ca79;--red:#ba3045;--shadow:0 18px 45px #0004;color-scheme:dark}
+ :root{--bg:#100e13;--panel:#1a161d;--ink:#fcf5ea;--muted:#c3b8be;--line:#40323d;--gold:#f3c87d;--shadow:0 18px 45px #0004;color-scheme:dark}
 /* Tema claro alternativo, preservando contraste. */
-[data-theme=light]{--bg:#f6f3ee;--panel:#fff;--ink:#221e26;--muted:#615966;--line:#d9d3d9;--gold:#9b651a;--red:#a5293d;--shadow:0 12px 32px #30201015;color-scheme:light}
+ [data-theme=light]{--bg:#f6f3ee;--panel:#fff;--ink:#221e26;--muted:#615966;--line:#d9d3d9;--gold:#815311;--shadow:0 12px 32px #30201015;color-scheme:light}
 *{box-sizing:border-box} /* Inclui bordas e margens internas na largura. */
 html{scroll-behavior:smooth} /* Navegação suave. */
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif} /* Base tipográfica. */
@@ -19,9 +19,9 @@ button{cursor:pointer} /* Indica interação. */
 button:disabled{cursor:not-allowed;opacity:.45} /* Estado indisponível. */
 :focus-visible{outline:3px solid #48aef3;outline-offset:4px} /* Foco visível para teclado. */
 .shell{max-width:1250px;margin:auto;padding:0 28px} /* Container responsivo. */
-.notice{background:#761f30;color:#fff;text-align:center;padding:7px;font-size:11px;letter-spacing:.09em} /* Aviso da demo. */
+ .notice{background:#5b192b;color:#fff1e7;text-align:center;padding:7px 12px;font-size:11px;letter-spacing:.12em}
 header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5} /* Menu fixo. */
-.header-inner{min-height:88px;display:flex;align-items:center;gap:20px} /* Alinhamento do cabeçalho. */
+ .header-inner{min-height:76px;display:flex;align-items:center;gap:20px}
 .logo{font-size:24px;font-weight:950;letter-spacing:-1.5px;line-height:1;white-space:nowrap} /* Marca. */
 .logo span{color:var(--gold);margin-left:4px} /* Destaque dourado. */
 .logo small{display:block;font-size:8px;letter-spacing:2px;margin-top:7px} /* Assinatura. */
@@ -31,54 +31,68 @@ nav a:hover{color:var(--gold)} /* Realce dos links. */
 .gold{background:#eac16c;color:#211707;border:1px solid #eac16c} /* Ação principal. */
 .gold:hover{background:#ffdc94} /* Efeito do botão. */
 .outline{background:transparent;color:var(--ink);border:1px solid var(--line)} /* Ação secundária. */
-.hero{background:radial-gradient(ellipse at 80% 45%,#682b39,#211723 55%,#0c0c13);color:#fff;overflow:hidden} /* Fundo dramático. */
-.hero-inner{min-height:450px;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;padding-top:38px;padding-bottom:38px} /* Banner dividido. */
+ .hero{position:relative;isolation:isolate;background:#100d17;color:#fff7ed;overflow:hidden;border-bottom:1px solid #614853}
+ .hero-art{position:absolute;inset:0 0 0 27%;z-index:-2;width:73%;height:100%;object-fit:cover;object-position:center 40%}
+ .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100d17 16%,#100d17f2 28%,#100d176b 62%,#100d170d),linear-gradient(0deg,#100d17 0%,transparent 40%)}
+ .hero-inner{min-height:505px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:85px;padding-bottom:26px}
+ .hero-copy{max-width:610px;padding-bottom:30px}
 .eyebrow{color:var(--gold);font-weight:850;letter-spacing:.17em;font-size:11px} /* Sobretítulos. */
 .hero .eyebrow{color:#f2ca79} /* Contraste no banner. */
 h1,h2,h3,p{margin-top:0} /* Espaçamento consistente. */
-h1{font-family:Georgia,serif;font-size:clamp(40px,6vw,78px);line-height:1.02;letter-spacing:-.045em;margin-bottom:22px} /* Título editorial. */
-h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,45px);line-height:1.1;margin-bottom:16px} /* Títulos. */
-.hero p:not(.eyebrow){color:#e5d9df;max-width:480px;font-size:18px} /* Texto do banner. */
-.hero-art{display:flex;justify-content:center;align-items:center;min-height:260px} /* Espaço de arte. */
-.hero-art .poster{width:min(320px,80%);aspect-ratio:3/4;transform:rotate(5deg);box-shadow:0 30px 70px #0008} /* Cartaz inclinado. */
-.dots{display:flex;gap:10px;margin-top:22px} /* Controles. */
-.dots button{border:1px solid #fff8;border-radius:50%;background:transparent;width:16px;height:16px;padding:0} /* Indicador. */
-.dots button[aria-pressed=true]{background:#f2ca79} /* Destaque ativo. */
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:22px;padding-bottom:22px} /* Faixa de vantagens. */
-.perks div{border-bottom:1px solid var(--line);padding:15px 0;color:var(--gold)} /* Divisórias. */
-.perks strong{color:var(--ink);margin-left:8px} /* Texto principal. */
-.perks small{display:block;color:var(--muted);margin-left:26px} /* Texto secundário. */
-.section{padding-top:45px;padding-bottom:45px;scroll-margin-top:95px} /* Seções. */
+ h1{font-family:Georgia,serif;font-size:clamp(42px,7.5vw,100px);line-height:.98;letter-spacing:-.055em;margin-bottom:18px}
+ h2{font-family:Georgia,serif;font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-.035em;margin-bottom:12px}
+ #hero-desc{color:#f0e4e8;max-width:425px;font-size:17px;margin-bottom:22px}
+ #hero-meta{color:#f4dfbd;font-size:13px;font-weight:650;margin-bottom:10px}
+ .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+ .hero-actions a{border-color:#b9aeb6;color:#fff7ed}
+ .hero-actions a:hover{background:#fff2}
+ .hero-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:690px}
+ .hero-picker button{min-height:48px;padding:9px 4px;text-align:left;border:0;border-top:1px solid #9b8294;background:#100d17ea;color:#e9dfe6;font-size:13px;font-weight:650}
+ .hero-picker button[aria-pressed=true]{border-top:3px solid #f3c87d;color:#fff7ed}
+ .hero-picker span{color:#f3c87d;margin-right:8px;font-size:11px}
+ .perks{display:grid;grid-template-columns:repeat(3,1fr);padding-top:20px;padding-bottom:20px}
+ .perks div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:12px 18px;border:1px dashed var(--line);border-right:0}
+ .perks div:last-child{border-right:1px dashed var(--line)}
+ .perks span{grid-row:span 2;color:var(--gold);align-self:center;font-family:Georgia,serif;font-size:23px}
+ .perks small{color:var(--muted)}
+ .section{padding-top:50px;padding-bottom:50px;scroll-margin-top:95px}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:15px} /* Título e contagem. */
 .muted,#results{color:var(--muted)} /* Informação secundária. */
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:22px 0} /* Filtros lado a lado. */
+ .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+ #filmes .filters{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .filters label{font-size:13px;color:var(--muted);font-weight:650} /* Rótulos. */
 input,select{display:block;width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:5px} /* Campos. */
 .movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px} /* Grade de filmes. */
 .movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)} /* Card. */
-.poster{aspect-ratio:2/3;position:relative;overflow:hidden;background:#24223b;display:flex;align-items:flex-end;padding:15px;color:#fff;isolation:isolate} /* Cartaz gráfico. */
-.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#090910dd);z-index:-1} /* Gradiente de legibilidade. */
-.poster svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2} /* Arte vetorial. */
-.poster strong{font-family:Georgia,serif;font-size:clamp(19px,2.3vw,29px);line-height:1.04;text-transform:uppercase;text-shadow:0 2px 12px #0008} /* Título do cartaz. */
+ .poster{aspect-ratio:2/2.65;position:relative;overflow:hidden;background:#24223b;display:flex;align-items:flex-end;padding:12px;color:#fff;isolation:isolate}
+ .poster:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#090910d9);z-index:-1}
+ .poster img,.poster svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+ .poster span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
 .movie-info{padding:13px;display:flex;flex-direction:column;flex:1} /* Informações. */
-.movie h3{font-size:16px;margin:7px 0;line-height:1.3} /* Título. */
+ .movie h3{font:700 20px/1.15 Georgia,serif;margin:8px 0;overflow-wrap:anywhere}
 .meta{font-size:12px;color:var(--muted);margin-bottom:12px} /* Gênero e duração. */
 .rating{display:inline-block;border:1px solid var(--line);padding:2px 7px;border-radius:4px;font-weight:750;font-size:12px;align-self:flex-start} /* Classificação. */
-.movie .gold{margin-top:auto;width:100%;padding:10px 5px;font-size:13px} /* Botão do card. */
+ .movie .outline{margin-top:auto;width:100%;min-height:42px;padding:8px 5px;font-size:13px;white-space:normal}
+ .movie .outline:hover,.snack .outline:hover{border-color:var(--gold);color:var(--gold)}
 .more{display:block;margin:24px auto 0} /* Paginação. */
-.snacks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px} /* Bomboniere. */
-.snack{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:12px} /* Card de alimento. */
-.snack .symbol{font-size:45px;display:block;background:#b389441c;text-align:center;border-radius:8px;padding:15px;margin-bottom:14px} /* Símbolo ilustrativo. */
-.snack strong{display:block;font-size:21px;margin-bottom:12px} /* Preço. */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line)} /* Apresentação. */
-.about p{color:var(--muted)} /* Texto institucional. */
+ .concessions{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(16px,4vw,50px);align-items:center}
+ .section-photo{position:relative;margin:0;overflow:hidden;border-radius:12px;background:#261820}
+ .section-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+ .section-photo figcaption{position:absolute;bottom:0;left:0;background:#120d12ed;color:#fff1e7;font-size:11px;padding:6px 10px;border-radius:0 8px 0 0}
+ .snack{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .snack h3,.snack p{margin:0}
+ .snack strong{color:var(--gold);font-size:15px;white-space:nowrap}
+ .snack button{grid-column:2;grid-row:1/span 2}
+ .about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(16px,4vw,50px);border-top:1px solid var(--line)}
+ .about .section-photo img{aspect-ratio:2/1}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)} /* Rodapé. */
-footer a{color:var(--gold)} /* Link institucional. */
+ footer a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+ .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
 dialog{width:min(760px,94vw);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:24px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)} /* Janelas. */
 dialog::backdrop{background:#000b} /* Fundo modal. */
 .dialog-head,.dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:15px} /* Cabeçalho e rodapé modal. */
 .dialog-head h2{font-size:29px;margin:0} /* Título modal. */
-.dialog-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:18px} /* Total. */
+ .dialog-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:18px;flex-wrap:wrap}
 .dialog-foot strong{font-size:24px} /* Valor. */
 .screen{border-top:5px solid #eac16c;border-radius:50%;text-align:center;padding:14px 0;color:var(--muted);letter-spacing:.3em;font-size:11px;margin:25px auto 12px;width:85%} /* Tela do cinema. */
 .seats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:550px;margin:auto} /* Mapa de 60 lugares. */
@@ -93,10 +107,58 @@ dialog::backdrop{background:#000b} /* Fundo modal. */
 .skip{position:absolute;left:-9999px} /* Atalho oculto. */
 .skip:focus{left:8px;top:8px;background:#fff;color:#000;z-index:100;padding:12px} /* Atalho em foco. */
 [hidden]{display:none!important} /* Respeita elementos ocultos. */
-@media(max-width:1000px){.movies{grid-template-columns:repeat(3,1fr)}.snacks{grid-template-columns:repeat(2,1fr)}nav{gap:12px}} /* Tablet. */
-@media(max-width:650px){.shell{padding-left:14px;padding-right:14px}.header-inner{flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:10px}.logo{font-size:19px;margin-right:auto}nav{order:3;width:100%;margin:0;justify-content:space-between;font-size:13px}.header-inner button{padding:8px;font-size:12px}.hero-inner{grid-template-columns:1fr;gap:12px;min-height:0;padding-top:32px;padding-bottom:32px}.hero-art{min-height:0}.hero-art .poster{width:170px}.perks{grid-template-columns:1fr;gap:0}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.movie-info{padding:10px}.snack{padding:12px}.about{grid-template-columns:1fr;gap:10px}.section{padding-top:30px;padding-bottom:30px;scroll-margin-top:130px}dialog{padding:14px}.seats{gap:3px}.seat{font-size:10px}.dialog-foot strong{font-size:19px}.dialog-foot button{font-size:12px}} /* Celular. */
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}} /* Preferência de movimento. */
-@media print{body>*{visibility:hidden}#receipt[open],#receipt[open] *{visibility:visible}#receipt[open]{position:absolute;inset:0;width:100%;max-height:none;background:white;color:black;border:0}#receipt button{display:none}} /* Imprime só o comprovante. */
+ @media(max-width:1000px){
+   .movies{grid-template-columns:repeat(3,minmax(0,1fr))}
+   nav{gap:12px}
+ }
+ @media(max-width:760px){
+   .header-inner{flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:6px}
+   .logo{font-size:19px;margin-right:auto}
+   nav{order:3;width:100%;margin:0;justify-content:space-between;font-size:13px}
+   nav a{padding:10px 0}
+   .header-inner button{padding:8px;font-size:12px;min-height:40px}
+   .section{scroll-margin-top:110px}
+ }
+ @media(max-width:650px){
+   .shell{padding-left:16px;padding-right:16px}
+   .hero-inner{min-height:0;padding-top:180px;padding-bottom:16px}
+   .hero-copy{padding-bottom:20px}
+   .hero-art{inset:0;width:100%;height:285px;object-position:center 36%}
+   .hero::after{background:linear-gradient(180deg,transparent 45px,#100d1744 105px,#100d17 280px)}
+   .hero-picker{gap:7px}
+   .hero-picker button{display:grid;align-content:start;gap:3px;font-size:11px;line-height:1.3}
+   .hero-picker span{margin:0}
+   .perks div{display:block;padding:9px 6px;text-align:center}
+   .perks span,.perks strong{display:block}
+   .perks strong{font-size:12px}
+   .perks small{display:none}
+   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+   .filters label:first-child{grid-column:1/-1}
+   .movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+   .movie-info{padding:10px}
+   .movie h3{font-size:17px}
+   .concessions,.about{grid-template-columns:minmax(0,1fr)}
+   .concessions .section-photo img{aspect-ratio:2/1}
+   .section{padding-top:32px;padding-bottom:32px}
+   dialog{padding:14px}
+   .seats{gap:3px}
+   .seat{font-size:10px;min-height:30px}
+   .dialog-foot strong{font-size:19px}
+ }
+ @media(max-width:390px){
+   .logo small{display:none}
+   .hero-actions{gap:8px}
+   .hero-actions .gold,.hero-actions .outline{padding-inline:11px;font-size:13px}
+ }
+ @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}} /* Preferência de movimento. */
+ @media print{
+   body{background:#fff;color:#000}
+   body>*:not(#receipt){display:none!important}
+   #receipt[open]{position:static;width:auto;max-width:none;max-height:none;margin:0;overflow:visible;background:#fff;color:#000;border:0;box-shadow:none}
+   #receipt::backdrop{display:none}
+   #receipt .muted{color:#333}
+   #receipt button{display:none}
+ }
 
 </style> <!-- Folha de estilos -->
  <!-- Executa depois de carregar o HTML -->
@@ -117,27 +179,33 @@ dialog::backdrop{background:#000b} /* Fundo modal. */
   </div>
 </header>
 <main id="inicio"> <!-- Conteúdo principal -->
-  <section class="hero" aria-label="Filmes em destaque"> <!-- Banner de cinema -->
+ <section class="hero" aria-label="Filmes em destaque"> <!-- Banner de cinema -->
+    <img id="hero-art" class="hero-art" src="imagens/orion_banner.webp" alt="" fetchpriority="high">
     <div class="shell hero-inner"> <!-- Conteúdo do banner -->
-      <div> <!-- Texto do destaque -->
-        <p class="eyebrow">CINEMA PRIME APRESENTA</p> <!-- Sobretítulo -->
-        <h1 id="hero-title">Sua próxima grande história.</h1> <!-- Título dinâmico -->
-        <p id="hero-desc">Escolha seu filme, encontre a melhor sessão e viva o cinema do seu jeito.</p> <!-- Descrição dinâmica -->
-        <button class="gold" id="hero-book">Escolher sessão</button> <!-- Inicia reserva -->
-        <div id="hero-dots" class="dots" aria-label="Selecionar destaque"></div> <!-- Controles de destaque -->
+      <div class="hero-copy">
+        <p class="eyebrow">EM DESTAQUE <span aria-hidden="true">/</span> CINEMA PRIME</p>
+        <div aria-live="polite">
+          <h1 id="hero-title">Além de Órion</h1>
+          <p id="hero-meta"></p>
+          <p id="hero-desc">Uma equipe encontra um sinal misterioso na fronteira do universo.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="gold" id="hero-book">Escolher sessão <span aria-hidden="true">↗</span></button>
+          <a class="outline" href="#filmes">Ver programação</a>
+        </div>
       </div>
-      <div id="hero-art" class="hero-art" aria-hidden="true"></div> <!-- Arte gráfica original -->
+      <div id="hero-picker" class="hero-picker" role="group" aria-label="Selecionar filme em destaque"></div>
     </div>
   </section>
-  <section class="shell perks" aria-label="Diferenciais"> <!-- Destaques do cinema fictício -->
-    <div>✦ <strong>Experiência premium</strong><small>Salas confortáveis</small></div> <!-- Benefício -->
-    <div>◉ <strong>Escolha seu lugar</strong><small>Mapa de poltronas</small></div> <!-- Benefício -->
-    <div>▣ <strong>Bilheteria digital</strong><small>Simulação de compra</small></div> <!-- Benefício -->
+  <section class="shell perks" aria-label="Como funciona a bilheteria">
+    <div><span aria-hidden="true">01</span><strong>Escolha o filme</strong><small>Busque por título ou gênero</small></div>
+    <div><span aria-hidden="true">02</span><strong>Marque a poltrona</strong><small>Veja o mapa da sessão</small></div>
+    <div><span aria-hidden="true">03</span><strong>Simule a compra</strong><small>Sem cobrança ou reserva real</small></div>
   </section>
-  <section id="filmes" class="shell section"> <!-- Catálogo -->
-    <p class="eyebrow">A TELONA ESPERA POR VOCÊ</p> <!-- Sobretítulo -->
+  <section id="filmes" class="shell section" tabindex="-1"> <!-- Catálogo -->
+    <p class="eyebrow">01 / PROGRAMAÇÃO</p>
     <div class="section-head"><h2>Em cartaz</h2><span id="results" aria-live="polite"></span></div> <!-- Contagem -->
-    <p class="muted">Programação e filmes fictícios, criados exclusivamente para esta demonstração.</p> <!-- Transparência -->
+    <p class="muted">Filmes e sessões fictícios. As fotografias ilustram os temas das histórias.</p>
     <div class="filters"> <!-- Ferramentas de busca -->
       <label>Buscar filme<input id="search" type="search" placeholder="Digite o título..."></label> <!-- Busca -->
       <label>Gênero<select id="genre"><option value="">Todos</option></select></label> <!-- Filtro -->
@@ -146,24 +214,38 @@ dialog::backdrop{background:#000b} /* Fundo modal. */
     <div id="movies" class="movies"></div> <!-- Cards gerados por JavaScript -->
     <button id="more" class="outline more">Ver mais filmes</button> <!-- Paginação -->
   </section>
-  <section id="bomboniere" class="shell section"> <!-- Produtos de alimentação -->
-    <p class="eyebrow">O SABOR DA SESSÃO</p> <!-- Sobretítulo -->
-    <h2>Bomboniere</h2> <!-- Título -->
-    <div id="snacks" class="snacks"></div> <!-- Combos dinâmicos -->
+  <section id="bomboniere" class="shell section concessions" aria-labelledby="snack-heading">
+    <figure class="section-photo">
+      <img src="imagens/pipoca.webp" alt="Balde de pipoca com luzes desfocadas ao fundo" loading="lazy" decoding="async">
+      <figcaption>Foto ilustrativa</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">02 / ANTES DA SESSÃO</p>
+      <h2 id="snack-heading">Bomboniere</h2>
+      <p class="muted">Escolha um combo para acompanhar a sua sessão. Produtos e preços são ilustrativos.</p>
+      <div id="snacks"></div>
+    </div>
   </section>
-  <section id="sobre" class="shell section about"> <!-- Apresentação -->
-    <div><p class="eyebrow">SOBRE O PROJETO</p><h2>Mais que um filme. Uma experiência.</h2></div> <!-- Mensagem institucional -->
-    <p>O Cinema Prime é uma demonstração independente desenvolvida pela MOSS Digital. Explore a jornada completa de uma bilheteria, da escolha do filme até o comprovante fictício. Não há reservas, cobranças ou sessões reais.</p> <!-- Limites do sistema -->
+  <section id="sobre" class="shell section about" aria-labelledby="about-heading">
+    <div>
+      <p class="eyebrow">03 / SOBRE O PROJETO</p>
+      <h2 id="about-heading">Da tela à poltrona.</h2>
+      <p class="muted">O Cinema Prime é uma demonstração da MOSS Digital. Explore a jornada de uma bilheteria, da escolha do filme até o comprovante fictício. Não há reservas, cobranças ou sessões reais.</p>
+    </div>
+    <figure class="section-photo">
+      <img src="imagens/cinema.webp" alt="Fileiras de poltronas vazias sob luz vermelha" loading="lazy" decoding="async">
+      <figcaption>Foto ilustrativa de uma sala de cinema</figcaption>
+    </figure>
   </section>
 </main>
-<footer><div class="shell">CINEMA PRIME • Projeto demonstrativo da <a href="https://mossdigital.com.br/">MOSS Digital</a></div></footer> <!-- Rodapé -->
+ <footer><div class="shell footer-inner"><span>CINEMA PRIME • Projeto demonstrativo da <a href="https://mossdigital.com.br/">MOSS Digital</a></span><a href="creditos.html">Créditos das imagens</a></div></footer>
 <dialog id="booking" aria-labelledby="booking-title"> <!-- Janela de reserva -->
   <div class="dialog-head"><h2 id="booking-title">Sua sessão</h2><button class="outline" data-close="booking" aria-label="Fechar reserva">✕</button></div> <!-- Cabeçalho -->
   <p id="booking-info" class="muted"></p> <!-- Sinopse e classificação -->
   <div class="filters"> <!-- Opções de sessão -->
     <label>Data<select id="date"></select></label> <!-- Data -->
     <label>Horário<select id="time"></select></label> <!-- Horário -->
-    <label>Ingresso<select id="ticket"><option value="32">Inteira — R$ 32,00</option><option value="16">Meia — R$ 16,00</option></select></label> <!-- Tipo -->
+    <label>Ingresso<select id="ticket"><option value="32" data-type="Inteira">Inteira — R$ 32,00</option><option value="16" data-type="Meia">Meia — R$ 16,00</option></select></label> <!-- Tipo -->
   </div>
   <div class="screen">TELA</div> <!-- Orientação espacial -->
   <div id="seats" class="seats" aria-label="Mapa de poltronas"></div> <!-- Mapa interativo -->
@@ -190,16 +272,16 @@ const $ = id => document.getElementById(id);
 const money = value => value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 // Catálogo fictício: título, gênero, duração, classificação e sinopse original.
 const entries = [
- ['Além de Órion','Ficção científica',128,'12','Uma equipe encontra um sinal misterioso na fronteira do universo.'],
- ['A Última Aurora','Aventura',112,'10','Dois exploradores atravessam montanhas em busca de uma cidade esquecida.'],
- ['O Código da Meia-Noite','Suspense',115,'14','Uma investigadora tenta decifrar uma mensagem que chega todas as noites.'],
- ['Pequenos Gigantes','Animação',92,'Livre','Amigos diminutos embarcam em uma aventura em um jardim gigantesco.'],
- ['Cartas para o Amanhã','Romance',104,'12','Duas pessoas descobrem uma conexão por meio de cartas antigas.'],
- ['Rota 77','Ação',119,'14','Um piloto precisa atravessar o deserto para entregar uma encomenda decisiva.'],
- ['O Jardim das Estrelas','Fantasia',108,'Livre','Uma menina encontra flores capazes de iluminar o céu.'],
- ['Cidade em Silêncio','Suspense',110,'16','Um repórter investiga o desaparecimento de sons em uma cidade.'],
- ['Um Verão Inesquecível','Comédia',95,'10','Uma família improvisa férias em uma pequena vila costeira.'],
- ['Marés de Esperança','Drama',120,'12','Uma comunidade pesqueira se une para reconstruir seu porto.'],
+ ['Além de Órion','Ficção científica',128,'12','Uma equipe encontra um sinal misterioso na fronteira do universo.','orion'],
+ ['A Última Aurora','Aventura',112,'10','Dois exploradores atravessam montanhas em busca de uma cidade esquecida.','aurora'],
+ ['O Código da Meia-Noite','Suspense',115,'14','Uma investigadora tenta decifrar uma mensagem que chega todas as noites.','meia_noite'],
+ ['Pequenos Gigantes','Animação',92,'Livre','Amigos diminutos embarcam em uma aventura em um jardim gigantesco.','gigantes'],
+ ['Cartas para o Amanhã','Romance',104,'12','Duas pessoas descobrem uma conexão por meio de cartas antigas.','cartas'],
+ ['Rota 77','Ação',119,'14','Um piloto precisa atravessar o deserto para entregar uma encomenda decisiva.','rota'],
+ ['O Jardim das Estrelas','Fantasia',108,'Livre','Uma menina encontra flores capazes de iluminar o céu.','estrelas'],
+ ['Cidade em Silêncio','Suspense',110,'16','Um repórter investiga o desaparecimento de sons em uma cidade.','cidade'],
+ ['Um Verão Inesquecível','Comédia',95,'10','Uma família improvisa férias em uma pequena vila costeira.','verao'],
+ ['Marés de Esperança','Drama',120,'12','Uma comunidade pesqueira se une para reconstruir seu porto.','mares'],
  ['Projeto Eclipse','Ficção científica',130,'14','Cientistas enfrentam um fenômeno que altera a passagem do tempo.'],
  ['A Floresta de Cristal','Fantasia',106,'10','Um guardião procura a origem de cristais que guardam memórias.'],
  ['O Grande Concerto','Drama',114,'Livre','Uma jovem musicista reúne uma orquestra de talentos improváveis.'],
@@ -221,16 +303,25 @@ const entries = [
  ['Memórias do Sol','Drama',117,'12','Uma fotógrafa revisita lugares marcantes de sua infância.'],
  ['Estação Infinita','Ficção científica',125,'14','Uma viajante chega a uma estação orbital que guarda futuros possíveis.']
 ];
-// Transforma as linhas do catálogo em objetos com identificadores exclusivos.
-const movies = entries.map(([name,genre,duration,rating,synopsis],id)=>({id,name,genre,duration,rating,synopsis}));
+ const movies = entries.map(([name,genre,duration,rating,synopsis,photo],id)=>({
+  id,name,genre,duration,rating,synopsis,photo
+ }));
+ const highlights = [
+  {movie:movies[0],photo:'orion_banner'},
+  {movie:movies[1],photo:'aurora_banner'},
+  {movie:movies[2],photo:'meia_noite_banner'}
+ ];
 // Define as cores e símbolos dos cartazes gráficos por gênero.
 const looks = {'Ficção científica':['#1b2356','#26c7d6','planet'],'Aventura':['#244739','#edb765','mountain'],'Suspense':['#24152a','#c54c64','door'],'Animação':['#305b8d','#f0a950','stars'],'Romance':['#74334f','#f6adad','heart'],'Ação':['#282e38','#ed703b','bolt'],'Fantasia':['#40245d','#c59df8','stars'],'Comédia':['#80501d','#ffdb70','sun'],'Drama':['#273d4b','#9dc8c6','mountain']};
-// Cria uma composição vetorial original, sem baixar cartazes de terceiros.
-function poster(m){
- const [bg,accent,kind]=looks[m.genre]; // Escolhe a identidade visual.
+ // Mantém a arte original para títulos que não têm fotografia.
+ function poster(m){
+  if(m.photo){
+   return `<div class="poster" aria-hidden="true"><img src="imagens/${m.photo}.webp" alt="" loading="lazy" decoding="async"><span>Foto ilustrativa</span></div>`;
+  }
+  const [bg,accent,kind]=looks[m.genre]; // Escolhe a identidade visual.
  const shapes={planet:`<circle cx="100" cy="108" r="65" fill="${accent}" opacity=".8"/><ellipse cx="100" cy="108" rx="97" ry="24" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-24 100 108)"/>`,mountain:`<path d="M0 240L72 65 118 155 158 95 200 240Z" fill="${accent}"/><path d="M0 240L58 135 100 195 145 130 200 240Z" fill="#17232d"/>`,door:`<rect x="58" y="55" width="84" height="177" fill="${accent}"/><rect x="70" y="68" width="60" height="155" fill="${bg}"/><circle cx="119" cy="145" r="4" fill="white"/>`,stars:`<path d="M100 35L119 91 177 110 119 129 100 185 81 129 23 110 81 91Z" fill="${accent}"/><circle cx="100" cy="110" r="70" fill="none" stroke="white" opacity=".5"/>`,heart:`<path d="M100 175L40 110C-5 54 72 32 100 83 128 32 205 54 160 110Z" fill="${accent}"/>`,bolt:`<path d="M116 25L35 145H88L74 225 169 101H112Z" fill="${accent}"/>`,sun:`<circle cx="100" cy="108" r="58" fill="${accent}"/><path d="M0 210Q100 120 200 210V300H0Z" fill="#a6603b"/>`}; // Formas temáticas.
  const dots=Array.from({length:18},(_,i)=>`<circle cx="${(i*47+m.id*13)%200}" cy="${(i*71+m.id*7)%240}" r="${i%3+1}" fill="white" opacity=".35"/>`).join(''); // Varia a textura por filme.
- return `<div class="poster"><svg viewBox="0 0 200 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="${bg}"/>${dots}${shapes[kind]}</svg><strong>${m.name}</strong></div>`; // Monta o cartaz.
+  return `<div class="poster" aria-hidden="true"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="${bg}"/>${dots}${shapes[kind]}</svg><span>Arte original</span></div>`;
 }
 // Armazena a posição do destaque, a paginação e as poltronas selecionadas.
 let slide=0, limit=10, activeMovie=null, selected=new Set(), cart=[];
@@ -241,21 +332,52 @@ $('theme').onclick=()=>{ // Alterna entre claro e escuro.
  document.documentElement.dataset.theme=next; // Atualiza CSS.
  try{localStorage.setItem('cinema-theme',next)}catch{} // Guarda preferência.
 };
-// Exibe um dos três filmes do carrossel, controlado manualmente.
-function showSlide(i){slide=i;const m=movies[i];$('hero-title').textContent=m.name;$('hero-desc').textContent=m.synopsis;$('hero-art').innerHTML=poster(m);$('hero-dots').innerHTML=[0,1,2].map(n=>`<button data-slide="${n}" aria-label="Destaque ${n+1}" aria-pressed="${n===i}"></button>`).join('')}
-$('hero-dots').onclick=e=>{const b=e.target.closest('[data-slide]');if(b)showSlide(Number(b.dataset.slide))}; // Escolhe destaque.
-$('hero-book').onclick=()=>openBooking(movies[slide]); // Abre reserva do destaque.
+ const heroPicker=$('hero-picker');
+ heroPicker.innerHTML=highlights.map(({movie},index)=>`
+  <button type="button" data-slide="${index}" aria-pressed="false">
+   <span aria-hidden="true">0${index+1}</span>${movie.name}
+  </button>`).join('');
+ function showSlide(index){
+  slide=index;
+  const {movie,photo}=highlights[index];
+  $('hero-title').textContent=movie.name;
+  $('hero-meta').textContent=`${movie.genre} · ${movie.duration} min · ${movie.rating==='Livre'?'Livre':`${movie.rating} anos`}`;
+  $('hero-desc').textContent=movie.synopsis;
+  $('hero-art').src=`imagens/${photo}.webp`;
+  for(const button of heroPicker.querySelectorAll('button')){
+   button.setAttribute('aria-pressed',String(Number(button.dataset.slide)===index));
+  }
+ }
+ heroPicker.onclick=e=>{
+  const button=e.target.closest('[data-slide]');
+  if(button)showSlide(Number(button.dataset.slide));
+ };
+ $('hero-book').onclick=()=>openBooking(highlights[slide].movie);
 $('genre').innerHTML+=[...new Set(movies.map(m=>m.genre))].sort().map(g=>`<option>${g}</option>`).join(''); // Preenche gêneros.
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); // Busca sem acentos.
 function renderMovies(){ // Atualiza catálogo de acordo com filtros.
  const q=normalize($('search').value.trim()),g=$('genre').value,r=$('rating').value; // Lê filtros.
  const list=movies.filter(m=>(!q||normalize(m.name).includes(q))&&(!g||m.genre===g)&&(!r||m.rating===r)); // Aplica filtros.
- $('results').textContent=`${list.length} filmes`; // Informa quantidade.
- $('movies').innerHTML=list.slice(0,limit).map(m=>`<article class="movie">${poster(m)}<div class="movie-info"><span class="rating" aria-label="Classificação indicativa ${m.rating}">${m.rating}</span><h3>${m.name}</h3><p class="meta">${m.genre} · ${m.duration} min</p><button class="gold" data-book="${m.id}">Escolher sessão</button></div></article>`).join('')||'<p>Nenhum filme encontrado.</p>'; // Gera cards.
+  $('results').textContent=`${list.length} ${list.length===1?'filme':'filmes'}`;
+  $('movies').innerHTML=list.slice(0,limit).map(m=>`
+   <article class="movie">
+    ${poster(m)}
+    <div class="movie-info">
+     <span class="rating" aria-label="Classificação indicativa ${m.rating}">${m.rating}</span>
+     <h3>${m.name}</h3>
+     <p class="meta">${m.genre} · ${m.duration} min</p>
+     <button class="outline" data-book="${m.id}" aria-label="Escolher sessão: ${m.name}">Ver sessões</button>
+    </div>
+   </article>`).join('')||'<p>Nenhum filme encontrado.</p>';
  $('more').hidden=list.length<=limit; // Oculta botão quando não há mais filmes.
 }
 for(const id of ['search','genre','rating'])$(id).addEventListener(id==='search'?'input':'change',()=>{limit=10;renderMovies()}); // Reage a filtros.
-$('more').onclick=()=>{limit+=10;renderMovies()}; // Carrega mais dez.
+ $('more').onclick=()=>{
+  const firstNew=limit;
+  limit+=10;
+  renderMovies();
+  $('movies').querySelectorAll('[data-book]')[firstNew]?.focus();
+ };
 $('movies').onclick=e=>{const b=e.target.closest('[data-book]');if(b)openBooking(movies[Number(b.dataset.book)])}; // Abre filme escolhido.
 // Calcula sete datas locais, sem conversão UTC que poderia mudar o dia.
 for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('date').add(new Option(d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}),key))}
@@ -282,14 +404,19 @@ let timer; // Controla duração da mensagem.
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2400)} // Mensagem temporária.
 $('book-add').onclick=()=>{ // Adiciona ingressos escolhidos.
  if(!selected.size)return; // Protege contra pedido vazio.
- const seats=[...selected],price=Number($('ticket').value); // Copia seleção atual.
- cart.push({name:activeMovie.name,detail:`${$('date').selectedOptions[0].text} • ${$('time').value} • ${price===16?'Meia':'Inteira'} • ${seats.map(seatLabel).join(', ')}`,qty:seats.length,price,session:sessionKey(),seats}); // Registra ingressos.
+  const seats=[...selected],ticket=$('ticket').selectedOptions[0],price=Number(ticket.value);
+  cart.push({name:activeMovie.name,detail:`${$('date').selectedOptions[0].text} • ${$('time').value} • ${ticket.dataset.type} • ${seats.map(seatLabel).join(', ')}`,qty:seats.length,price,session:sessionKey(),seats});
  $('booking').close();selected.clear();renderCart();toast('Ingressos adicionados à sacola!'); // Atualiza interface.
 };
 // Combos fictícios da bomboniere.
-const snacks=[['🍿','Pipoca clássica','Pipoca média salgada',18],['🥤','Combo individual','Pipoca média + refrigerante',29],['🍿','Combo duplo','Pipoca grande + 2 refrigerantes',49],['🍫','Kit doce','Chocolate + bebida',22]];
-$('snacks').innerHTML=snacks.map(([icon,name,desc,price],i)=>`<article class="snack"><span class="symbol" aria-hidden="true">${icon}</span><h3>${name}</h3><p class="muted">${desc}</p><strong>${money(price)}</strong><button class="gold" data-snack="${i}">Adicionar</button></article>`).join(''); // Gera combos.
-$('snacks').onclick=e=>{const b=e.target.closest('[data-snack]');if(!b)return;const [,name,detail,price]=snacks[Number(b.dataset.snack)];const existing=cart.find(x=>!x.session&&x.name===name);if(existing)existing.qty++;else cart.push({name,detail,price,qty:1});renderCart();toast('Combo adicionado!')}; // Adiciona ou aumenta quantidade.
+ const snacks=[['Pipoca clássica','Pipoca média salgada',18],['Combo individual','Pipoca média + refrigerante',29],['Combo duplo','Pipoca grande + 2 refrigerantes',49],['Kit doce','Chocolate + bebida',22]];
+ $('snacks').innerHTML=snacks.map(([name,desc,price],i)=>`
+  <article class="snack">
+   <h3>${name}</h3>
+   <p class="muted">${desc} · <strong>${money(price)}</strong></p>
+   <button class="outline" data-snack="${i}" aria-label="Adicionar: ${name}">Adicionar</button>
+  </article>`).join('');
+ $('snacks').onclick=e=>{const b=e.target.closest('[data-snack]');if(!b)return;const [name,detail,price]=snacks[Number(b.dataset.snack)];const existing=cart.find(x=>!x.session&&x.name===name);if(existing)existing.qty++;else cart.push({name,detail,price,qty:1});renderCart();toast('Item adicionado à sacola!')};
 const total=()=>cart.reduce((sum,item)=>sum+item.qty*item.price,0); // Soma a sacola.
 function renderCart(){ // Atualiza itens e total.
  $('count').textContent=cart.reduce((sum,item)=>sum+item.qty,0); // Contagem de unidades.
@@ -297,7 +424,16 @@ function renderCart(){ // Atualiza itens e total.
  $('cart-total').textContent=money(total());$('checkout').disabled=!cart.length; // Total e estado do botão.
 }
 $('cart-open').onclick=()=>{$('cart').showModal();renderCart()}; // Abre sacola.
-$('cart-items').onclick=e=>{const b=e.target.closest('[data-remove]');if(b){cart.splice(Number(b.dataset.remove),1);renderCart()}}; // Remove item inteiro e libera poltronas.
+ $('cart-items').onclick=e=>{
+  const button=e.target.closest('[data-remove]');
+  if(!button)return;
+  const index=Number(button.dataset.remove);
+  cart.splice(index,1);
+  renderCart();
+  const remaining=$('cart-items').querySelectorAll('[data-remove]');
+  const next=remaining[index]||remaining[index-1]||$('cart').querySelector('[data-close]');
+  next.focus();
+ };
 $('checkout').onclick=()=>{ // Emite somente comprovante demonstrativo.
  if(!cart.length)return; // Evita compra vazia.
  $('receipt-body').innerHTML=`<p>Simulação ${new Date().toLocaleString('pt-BR')}</p>${cart.map(i=>`<p>${i.qty} × ${i.name}<br><small>${i.detail}</small></p>`).join('')}<h3>Total ilustrativo: ${money(total())}</h3>`; // Monta comprovante.
