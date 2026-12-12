@@ -1,5 +1,19 @@
 [
   {
+    "category": "Educação",
+    "title": "Ágora — Fórum profissional de discussão",
+    "description": "Veja como encontrar uma conversa, publicar um tópico e marcar uma resposta como solução. O vídeo mostra um fórum demonstrativo com dados fictícios, sem publicação online entre usuários.",
+    "image": "/vitrine/agora/capa.webp",
+    "alt": "Tela do fórum Ágora, com comunidades e discussões fictícias",
+    "demo": "/vitrine/agora/",
+    "other": [
+      {
+        "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20%C3%81gora%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20f%C3%B3rum%20assim.",
+        "text": "Pedir orçamento"
+      }
+    ]
+  },
+  {
     "category": "Beleza e saúde",
     "title": "MOSS Academia — Fitness premium",
     "description": "Musculação, natação, lutas e funcional com 24 fotos, filme-conceito, planos e horários. Matrícula, reservas, visitas e área do aluno demonstrativas, sem pagamentos, autenticação ou banco conectado.",

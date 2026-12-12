@@ -34,6 +34,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mossdigital.com.br/vitrine/agora/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mossdigital.com.br/moss-burger-online/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
