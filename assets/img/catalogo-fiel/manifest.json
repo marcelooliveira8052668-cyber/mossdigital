@@ -33,10 +33,10 @@
       "url": "https://mossdigital.com.br/demo.html?preset=assistencia&v=assistencia-20261101"
     },
     {
-      "key": "/demo.html?preset=bar",
-      "title": "🍸 Bar e Coquetelaria",
-      "src": "assets/img/catalogo-fiel/bar-e-coquetelaria-5cf470ddd4.webp",
-      "url": "https://mossdigital.com.br/demo.html?preset=bar&v=bar-20261101"
+      "key": "/demos/bar/",
+      "title": "Bar Íris — Bar e Coquetelaria",
+      "src": "assets/img/catalogo-fiel/bar-iris-c3ed543acc.webp",
+      "url": "https://mossdigital.com.br/demos/bar/"
     },
     {
       "key": "/demo.html?preset=barbearia",
