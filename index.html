@@ -125,6 +125,8 @@
       #depoimentos .depoimentos-acoes .button { max-width:none; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/moss-experiencia.css?v=1">
+  <script src="/assets/js/moss-experiencia.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -150,7 +152,7 @@
           <h1 id="hero-title">Tenha um site para<br>o seu negócio <em>por R$ 499,90!</em></h1>
           <p class="vitrine-lead"><strong>Seu negócio merece ser encontrado! Escolha um modelo de site de uma página, com visual profissional, adaptado para celular e botão direto para o WhatsApp. Uma maneira simples de apresentar sua empresa na internet.</strong></p>
           <div class="vitrine-acoes">
-            <a class="vitrine-cta" href="#modelos">Ver todos os sites <span aria-hidden="true">↗</span></a>
+            <a class="vitrine-cta" href="#modelos">Explorar os modelos <span aria-hidden="true">↗</span></a>
             <a class="vitrine-link" href="#contato">Falar com a MOSS</a>
             <a class="vitrine-link" href="mapa-do-site/">Entenda as seções de um site</a>
           </div>
@@ -173,7 +175,10 @@
         <div class="field"><label for="busca-modelo">O que sua empresa faz?</label><div class="search-control"><input id="busca-modelo" type="search" placeholder="Restaurante, academia, loja, clínica…" autocomplete="off" aria-controls="cards" aria-describedby="count"><button type="button" class="clear" data-clear hidden aria-label="Limpar busca">Limpar</button></div></div>
         <div class="field"><label for="categoria-modelo">Tipo de negócio</label><select id="categoria-modelo" aria-controls="cards"><option value="Todos">Todas as categorias</option><option value="Alimentação">Alimentação</option><option value="Beleza">Beleza</option><option value="Beleza e saúde">Beleza e saúde</option><option value="Comércio">Comércio</option><option value="Educação">Educação</option><option value="Empreendedorismo">Empreendedorismo</option><option value="Eventos e fotografia">Eventos e fotografia</option><option value="Moda">Moda</option><option value="Serviços">Serviços</option><option value="Utilidade pública">Utilidade pública</option></select></div>
       </div>
-      <!-- MOSS MANUTENÇÃO: Contador inicial: atualizar após inclusão ou remoção de cards. O carrossel calcula o total filtrado. --><div class="catalog-meta"><p id="count" role="status">206 sites de exemplo disponíveis</p><span>Sites de exemplo para você conhecer nosso trabalho</span></div>
+      <!-- MOSS MANUTENÇÃO: Contador inicial: atualizar após inclusão ou remoção de cards. O carrossel calcula o total filtrado. --><!-- MOSS: atalhos de categoria, sem carregar as aplicações originais. -->
+      <div class="moss-quick" aria-label="Atalhos do catálogo"><div class="moss-quick-head"><strong>Encontre seu tipo de negócio</strong><span>Escolha uma categoria ou pesquise pelo nome.</span></div><div class="moss-quick-buttons" role="group" aria-label="Categorias rápidas"><button type="button" data-moss-category="Todos" aria-pressed="true">Todos <small>206</small></button><button type="button" data-moss-category="Eventos e fotografia" aria-pressed="false">Eventos e fotografia <small>8</small></button><button type="button" data-moss-category="Alimentação" aria-pressed="false">Alimentação <small>17</small></button><button type="button" data-moss-category="Serviços" aria-pressed="false">Serviços <small>73</small></button><button type="button" data-moss-category="Beleza e saúde" aria-pressed="false">Beleza e saúde <small>18</small></button><button type="button" data-moss-category="Comércio" aria-pressed="false">Comércio <small>61</small></button><button type="button" data-moss-category="Beleza" aria-pressed="false">Beleza <small>2</small></button><button type="button" data-moss-category="Moda" aria-pressed="false">Moda <small>3</small></button><button type="button" data-moss-category="Educação" aria-pressed="false">Educação <small>9</small></button><button type="button" data-moss-category="Empreendedorismo" aria-pressed="false">Empreendedorismo <small>9</small></button><button type="button" data-moss-category="Utilidade pública" aria-pressed="false">Utilidade pública <small>6</small></button></div></div>
+      <div class="moss-viewbar" hidden><div role="group" aria-label="Modo de visualização"><button type="button" data-moss-view="grid" aria-pressed="true">▦ Grade</button><button type="button" data-moss-view="carousel" aria-pressed="false">↔ Carrossel</button></div><span>Veja os modelos no seu ritmo.</span></div>
+      <div class="catalog-meta"><p id="count" role="status">206 sites de exemplo disponíveis</p><span>Sites de exemplo para você conhecer nosso trabalho</span></div>
       <!-- MOSS MANUTENÇÃO: Mensagem de busca sem resultados; o JavaScript controla o atributo hidden. --><div class="empty" data-empty hidden><p>Não encontramos um site com essa busca.</p><button type="button" data-reset>Limpar e ver todas</button></div>
       <!-- MOSS MANUTENÇÃO: Controles de navegação e lista de cards; preservar IDs e atributos data-prev/data-next. --><div class="carousel-tools" id="demo-carrossel"><div class="carousel-caption"><strong id="slide-position" aria-live="polite">Preparando sites…</strong><span class="desktop-carousel-hint">Veja mais sites usando as setas</span><span class="mobile-carousel-hint">Arraste para ver mais sites →</span></div><div class="carousel-arrows"><button type="button" data-prev aria-label="Ver modelos anteriores" aria-controls="cards">←</button><button type="button" data-next aria-label="Ver próximos modelos" aria-controls="cards">→</button></div></div><div id="cards" class="catalog-grid" role="region" aria-roledescription="carrossel" aria-label="Modelos de sites. Use as setas para navegar." tabindex="0"><!-- MOSS MANUTENÇÃO: Modelo de card: data-category define o filtro; href abre a demo; src aponta para a capa; h3 é o título; details explica a utilidade; o último link abre o orçamento no WhatsApp. Repetir a estrutura para novas demos. --><!-- MOSS: Demonstração de genealogia e preservação da memória familiar. -->
 <!-- MOSS: Cinema Prime — apresentação comercial -->
@@ -1388,7 +1393,7 @@
             <p><a href="https://marcelooliveira8052668-cyber.github.io/Elaine-Sandrinha/" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;color:#123753;font-weight:700;text-decoration:underline;text-underline-offset:3px;">Visitar site Sandra e Elaine ↗</a></p>
             <p class="depoimento-autorizado">Cliente MOSS Digital</p>
           </article>
-          </div>
+          </div><div class="moss-pagination" hidden><button type="button" data-moss-more>Mostrar mais modelos</button><p data-moss-page role="status"></p></div>
           <div class="depoimentos-controles" aria-label="Controles dos depoimentos">
             <button class="depoimentos-seta" type="button" id="depoimentos-anterior" aria-label="Depoimentos anteriores">‹</button>
             <button class="depoimentos-seta" type="button" id="depoimentos-proximo" aria-label="Próximos depoimentos">›</button>
