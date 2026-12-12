@@ -1094,13 +1094,13 @@
   {
     "category": "Serviços",
     "title": "MOSS Agenda Pro",
-    "description": "Modelo de agenda para organizar atendimentos, clientes e lembretes manuais. Demonstração local; sincronização depende de configuração.",
-    "image": "/assets/img/catalogo-fiel/moss-agenda-pro-ece456fe9f.webp",
-    "alt": "Captura da própria demonstração: MOSS Agenda Pro",
-    "demo": "/agenda-pro/?v=agenda-20261027",
+    "description": "Veja em vídeo como agendar, buscar e concluir um atendimento. A demonstração usa dados fictícios; login e sincronização dependem de configuração.",
+    "image": "/vitrine/agenda-pro/capa.webp",
+    "alt": "Painel da MOSS Agenda Pro com dados fictícios",
+    "demo": "/vitrine/agenda-pro/",
     "other": [
       {
-        "href": "https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20MOSS%20Agenda%20Pro.",
+        "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20MOSS%20Agenda%20Pro%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20uma%20agenda%20assim.",
         "text": "Pedir orçamento"
       }
     ]

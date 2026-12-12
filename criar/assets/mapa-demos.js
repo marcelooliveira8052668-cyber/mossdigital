@@ -72,7 +72,7 @@
     'preset-veterinario': { nome: 'Clínica veterinária', produto: 'site', area: 'servicos', demo: '../demo.html?preset=veterinario' },
 
     /* ---------- Projetos e demonstrações na raiz do site (20) ---------- */
-    'agenda-pro': { nome: 'MOSS Agenda Pro', produto: 'site', area: 'servicos', demo: '../agenda-pro/' },
+    'agenda-pro': { nome: 'MOSS Agenda Pro', produto: 'site', area: 'servicos', demo: '../vitrine/agenda-pro/' },
     'codigo-conhecimento': { nome: 'Código & Conhecimento — Livro de programação', produto: 'site', area: 'geral', demo: '../codigo-conhecimento/' },
     'comandas': { nome: 'Comanda Fácil — Comandas, cozinha e caixa', produto: 'site', area: 'servicos', demo: '../comandas/' },
     'devbook': { nome: 'DevBook — Curso Full Stack', produto: 'site', area: 'geral', demo: '../devbook/' },

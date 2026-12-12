@@ -3,10 +3,10 @@
   "notice": "Capturas das próprias demonstrações, sem dados reais de clientes.",
   "previews": [
     {
-      "key": "/agenda-pro/",
+      "key": "/vitrine/agenda-pro/",
       "title": "MOSS Agenda Pro",
-      "src": "assets/img/catalogo-fiel/moss-agenda-pro-ece456fe9f.webp",
-      "url": "https://mossdigital.com.br/agenda-pro/?v=agenda-20261027"
+      "src": "vitrine/agenda-pro/capa.webp",
+      "url": "https://mossdigital.com.br/vitrine/agenda-pro/"
     },
     {
       "key": "/demo.html?preset=academia",

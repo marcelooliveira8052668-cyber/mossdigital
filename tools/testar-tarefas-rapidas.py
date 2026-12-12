@@ -26,7 +26,7 @@ try:
     locs = [u.find('s:loc', ns).text for u in raiz.findall('s:url', ns)]
     checar(len(locs) == len(set(locs)), f'sem URLs duplicadas ({len(locs)} URLs)')
     checar(not any('moss-cardapio' in l for l in locs), 'moss-cardapio removido')
-    for extra in ['privacidade.html', 'site-de-turismo/', 'agenda-pro/', 'moss-burger-online/', 'fotos-amigos/']:
+    for extra in ['privacidade.html', 'site-de-turismo/', 'vitrine/agenda-pro/', 'moss-burger-online/', 'fotos-amigos/']:
         checar(any(extra in l for l in locs), f'contém {extra}')
     # todo URL local deve existir
     for l in locs:
