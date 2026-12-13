@@ -6,6 +6,19 @@
     (function () {
       var params = new URLSearchParams(location.search);
       var id = params.get('preset');
+      var apresentacoes = {
+        "oficina": "/vitrine/oficina/",
+        "dentista": "/vitrine/dentista/",
+        "imobiliaria": "/vitrine/imobiliaria/",
+        "barbearia": "/vitrine/barbearia/",
+        "petshop": "/vitrine/petshop/",
+        "advocacia": "/vitrine/advocacia/",
+        "estetica": "/vitrine/estetica/"
+      };
+      if (Object.hasOwn(apresentacoes, id)) {
+        location.replace(apresentacoes[id]);
+        return;
+      }
       if (id === 'lanchonete') {
         location.replace('vitrine/lanchonete/');
         return;
