@@ -1,5 +1,75 @@
 [
   {
+    "category": "Moda",
+    "title": "Ateliê Essência — Moda Íntima",
+    "description": "Vitrine de moda íntima com 14 referências, filtros, busca e seleção local em TXT. Marca e preços fictícios, sem venda ou pagamento.",
+    "image": "/vitrine/atelie-essencia/capa.webp",
+    "alt": "Captura do Ateliê Essência com fotografia de referência de sutiã floral",
+    "demo": "/vitrine/atelie-essencia/",
+    "other": [
+      {
+        "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20Ateli%C3%AA%20Ess%C3%AAncia%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20uma%20loja%20assim.",
+        "text": "Pedir orçamento"
+      }
+    ]
+  },
+  {
+    "category": "Serviços",
+    "title": "NextTech — Assistência Técnica",
+    "description": "Veja como apresentar serviços de assistência para notebooks e computadores e preparar uma ficha local de triagem em TXT.",
+    "image": "/vitrine/nexttech/capa.webp",
+    "alt": "Captura do site NextTech com foto de referência de um notebook aberto",
+    "demo": "/vitrine/nexttech/",
+    "other": [
+      {
+        "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20NextTech%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20assim.",
+        "text": "Pedir orçamento"
+      }
+    ]
+  },
+  {
+    "category": "Serviços",
+    "title": "Ponto Certo — Assistência Técnica de Celular",
+    "description": "Veja como apresentar os serviços da oficina e preparar uma mensagem de orçamento com revisão antes do WhatsApp. Marca e valores fictícios.",
+    "image": "/vitrine/ponto-certo/capa.webp",
+    "alt": "Captura do modelo Ponto Certo, com ilustração de celular e ferramenta",
+    "demo": "/vitrine/ponto-certo/",
+    "other": [
+      {
+        "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20Ponto%20Certo%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20assim.",
+        "text": "Pedir orçamento"
+      }
+    ]
+  },
+  {
+    "category": "Serviços",
+    "title": "Água Profunda — Poços artesianos e engenharia hídrica",
+    "description": "Apresentação em vídeo do simulador de consumo e do resumo em TXT. Marca fictícia; não transmite dados, dimensiona poços ou agenda visitas.",
+    "image": "/vitrine/agua-profunda/capa.webp",
+    "alt": "Captura do modelo Água Profunda com corte ilustrativo do subsolo",
+    "demo": "/vitrine/agua-profunda/",
+    "other": [
+      {
+        "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20%C3%81gua%20Profunda%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20assim.",
+        "text": "Pedir orçamento"
+      }
+    ]
+  },
+  {
+    "category": "Comércio",
+    "title": "AgroTerra — Loja agropecuária e produtos para o campo",
+    "description": "Veja em vídeo como explorar 50 referências, encontrar um produto e baixar uma cotação. Marca, preços e estoque fictícios, sem compra ou pagamento.",
+    "image": "/vitrine/agroterra/capa.webp",
+    "alt": "Captura da AgroTerra com paisagem rural ilustrada e departamentos do catálogo",
+    "demo": "/vitrine/agroterra/",
+    "other": [
+      {
+        "href": "https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20AgroTerra%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20uma%20loja%20assim.",
+        "text": "Pedir orçamento"
+      }
+    ]
+  },
+  {
     "category": "Educação",
     "title": "Ágora — Fórum profissional de discussão",
     "description": "Veja como encontrar uma conversa, publicar um tópico e marcar uma resposta como solução. O vídeo mostra um fórum demonstrativo com dados fictícios, sem publicação online entre usuários.",

@@ -125,8 +125,8 @@
       #depoimentos .depoimentos-acoes .button { max-width:none; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/css/moss-experiencia.css?v=2">
-  <script src="/assets/js/moss-experiencia.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/css/moss-experiencia.css?v=3">
+  <script src="/assets/js/moss-experiencia.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -176,9 +176,8 @@
         <div class="field"><label for="categoria-modelo">Tipo de negócio</label><select id="categoria-modelo" aria-controls="cards"><option value="Todos">Todas as categorias</option><option value="Alimentação">Alimentação</option><option value="Beleza">Beleza</option><option value="Beleza e saúde">Beleza e saúde</option><option value="Comércio">Comércio</option><option value="Educação">Educação</option><option value="Empreendedorismo">Empreendedorismo</option><option value="Eventos e fotografia">Eventos e fotografia</option><option value="Moda">Moda</option><option value="Serviços">Serviços</option><option value="Utilidade pública">Utilidade pública</option></select></div>
       </div>
       <!-- MOSS MANUTENÇÃO: Contador inicial: atualizar após inclusão ou remoção de cards. O carrossel calcula o total filtrado. --><!-- MOSS: atalhos de categoria, sem carregar as aplicações originais. -->
-      <div class="moss-quick" aria-label="Atalhos do catálogo"><div class="moss-quick-head"><strong>Encontre seu tipo de negócio</strong><span>Escolha uma categoria ou pesquise pelo nome.</span></div><div class="moss-quick-buttons" role="group" aria-label="Categorias rápidas"><button type="button" data-moss-category="Todos" aria-pressed="true">Todos <small>206</small></button><button type="button" data-moss-category="Eventos e fotografia" aria-pressed="false">Eventos e fotografia <small>8</small></button><button type="button" data-moss-category="Alimentação" aria-pressed="false">Alimentação <small>17</small></button><button type="button" data-moss-category="Serviços" aria-pressed="false">Serviços <small>73</small></button><button type="button" data-moss-category="Beleza e saúde" aria-pressed="false">Beleza e saúde <small>18</small></button><button type="button" data-moss-category="Comércio" aria-pressed="false">Comércio <small>61</small></button><button type="button" data-moss-category="Beleza" aria-pressed="false">Beleza <small>2</small></button><button type="button" data-moss-category="Moda" aria-pressed="false">Moda <small>3</small></button><button type="button" data-moss-category="Educação" aria-pressed="false">Educação <small>9</small></button><button type="button" data-moss-category="Empreendedorismo" aria-pressed="false">Empreendedorismo <small>9</small></button><button type="button" data-moss-category="Utilidade pública" aria-pressed="false">Utilidade pública <small>6</small></button></div></div>
-      <div class="moss-viewbar" hidden><div role="group" aria-label="Modo de visualização"><button type="button" data-moss-view="grid" aria-pressed="false">▦ Grade</button><button type="button" data-moss-view="carousel" aria-pressed="true">↔ Carrossel</button></div><span>Veja os modelos no seu ritmo.</span></div>
-      <div class="catalog-meta"><p id="count" role="status">206 sites de exemplo disponíveis</p><span>Sites de exemplo para você conhecer nosso trabalho</span></div>
+      <div class="moss-quick" aria-label="Atalhos do catálogo"><div class="moss-quick-head"><strong>Encontre seu tipo de negócio</strong><span>Escolha uma categoria ou pesquise pelo nome.</span></div><div class="moss-quick-buttons" role="group" aria-label="Categorias rápidas"><button type="button" data-moss-category="Todos" aria-pressed="true">Todos <small>207</small></button><button type="button" data-moss-category="Eventos e fotografia" aria-pressed="false">Eventos e fotografia <small>8</small></button><button type="button" data-moss-category="Alimentação" aria-pressed="false">Alimentação <small>17</small></button><button type="button" data-moss-category="Serviços" aria-pressed="false">Serviços <small>74</small></button><button type="button" data-moss-category="Beleza e saúde" aria-pressed="false">Beleza e saúde <small>18</small></button><button type="button" data-moss-category="Comércio" aria-pressed="false">Comércio <small>61</small></button><button type="button" data-moss-category="Beleza" aria-pressed="false">Beleza <small>2</small></button><button type="button" data-moss-category="Moda" aria-pressed="false">Moda <small>3</small></button><button type="button" data-moss-category="Educação" aria-pressed="false">Educação <small>9</small></button><button type="button" data-moss-category="Empreendedorismo" aria-pressed="false">Empreendedorismo <small>9</small></button><button type="button" data-moss-category="Utilidade pública" aria-pressed="false">Utilidade pública <small>6</small></button></div></div>
+      <div class="catalog-meta"><p id="count" role="status">207 sites de exemplo disponíveis</p><span>Sites de exemplo para você conhecer nosso trabalho</span></div>
       <!-- MOSS MANUTENÇÃO: Mensagem de busca sem resultados; o JavaScript controla o atributo hidden. --><div class="empty" data-empty hidden><p>Não encontramos um site com essa busca.</p><button type="button" data-reset>Limpar e ver todas</button></div>
       <!-- MOSS MANUTENÇÃO: Controles de navegação e lista de cards; preservar IDs e atributos data-prev/data-next. --><div class="carousel-tools" id="demo-carrossel"><div class="carousel-caption"><strong id="slide-position" aria-live="polite">Preparando sites…</strong><span class="desktop-carousel-hint">Veja mais sites usando as setas</span><span class="mobile-carousel-hint">Arraste para ver mais sites →</span></div><div class="carousel-arrows"><button type="button" data-prev aria-label="Ver modelos anteriores" aria-controls="cards">←</button><button type="button" data-next aria-label="Ver próximos modelos" aria-controls="cards">→</button></div></div><div id="cards" class="catalog-grid" role="region" aria-roledescription="carrossel" aria-label="Modelos de sites. Use as setas para navegar." tabindex="0"><!-- MOSS MANUTENÇÃO: Modelo de card: data-category define o filtro; href abre a demo; src aponta para a capa; h3 é o título; details explica a utilidade; o último link abre o orçamento no WhatsApp. Repetir a estrutura para novas demos. --><!-- MOSS: Demonstração de genealogia e preservação da memória familiar. -->
 <!-- MOSS: Cinema Prime — apresentação comercial -->
@@ -278,6 +277,11 @@
                   <div class="demo-body"><span class="demo-category">Serviços</span><h3>Assistência de Celular</h3>
                   <details class="demo-details"><summary>Sobre este modelo</summary><p>Reparos, preços e orçamento com foto no WhatsApp</p></details>
                   <div class="demo-actions"><a href="/vitrine/modelos/019/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20Assist%C3%AAncia%20de%20Celular%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20como%20este." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div></article>
+<article class="demo-card" data-category="Serviços">
+                  <a class="demo-cover" href="/vitrine/ponto-certo/" aria-label="Ver apresentação do Ponto Certo"><img src="/vitrine/ponto-certo/capa.webp" width="1200" height="750" alt="Captura do modelo Ponto Certo, com ilustração de celular e ferramenta" loading="lazy" decoding="async"></a>
+                  <div class="demo-body"><span class="demo-category">Serviços</span><h3>Ponto Certo — Assistência Técnica de Celular</h3>
+                  <details class="demo-details"><summary>Sobre este modelo</summary><p>Veja como apresentar os serviços da oficina e preparar uma mensagem de orçamento com revisão antes do WhatsApp. Marca e valores fictícios.</p></details>
+                  <div class="demo-actions"><a href="/vitrine/ponto-certo/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20Ponto%20Certo%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div></article>
 <article class="demo-card" data-category="Comércio">
                   <a class="demo-cover" href="/vitrine/modelos/020/" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação: Hotel e pousada"><img src="/assets/img/catalogo-fiel/hotel-e-pousada-c276320e94.webp" width="1200" height="750" alt="Imagem do site de exemplo: 🏨 Hotel e pousada" loading="lazy" decoding="async"></a>
                   <div class="demo-body"><span class="demo-category">Comércio</span><h3>Hotel e pousada</h3>
@@ -471,10 +475,10 @@
                   <details class="demo-details"><summary>Sobre este modelo</summary><p>21 produtos com fotos em seis necessidades, ficha com apresentação e cuidados, busca sem acento, lembrete e encomenda de exemplo salva apenas neste navegador. Sem venda, pagamento ou orientação médica; nomes e preços de exemplo.</p></details>
                   <div class="demo-actions"><a href="/vitrine/modelos/053/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Quero%20um%20site%20como%20a%20VidaFarma." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div></article>
 <article class="demo-card" data-category="Comércio">
-  <a class="demo-cover" href="/vitrine/modelos/054/" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação: AgroTerra — Loja agropecuária"><img src="/demos/agroterra/capa.svg" width="1200" height="750" alt="Capa ilustrativa da AgroTerra em verde e areia, com paisagem rural e catálogo" loading="lazy" decoding="async"></a>
+  <a class="demo-cover" href="/vitrine/agroterra/" aria-label="Ver apresentação da AgroTerra"><img src="/vitrine/agroterra/capa.webp" width="1200" height="750" alt="Captura da AgroTerra com paisagem rural ilustrada e departamentos do catálogo" loading="lazy" decoding="async"></a>
   <div class="demo-body"><span class="demo-category">Comércio</span><h3>AgroTerra — Loja agropecuária e produtos para o campo</h3>
-  <details class="demo-details"><summary>Sobre este modelo</summary><p>Modelo responsivo com 50 produtos demonstrativos em cinco departamentos, busca, filtros, carrinho de cotação, download TXT, contato pelo WhatsApp e controles de acessibilidade. Fotografias externas licenciadas com alternativas visuais e ilustrações de produtos. Valores e estoques fictícios; não realiza compras ou pagamentos reais. Sem auditoria integral de acessibilidade.</p></details>
-  <div class="demo-actions"><a href="/vitrine/modelos/054/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostei%20do%20modelo%20AgroTerra%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div>
+  <details class="demo-details"><summary>Sobre este modelo</summary><p>Veja em vídeo como explorar 50 referências, encontrar um produto e baixar uma cotação. Marca, preços e estoque fictícios, sem compra ou pagamento.</p></details>
+  <div class="demo-actions"><a href="/vitrine/agroterra/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20AgroTerra%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20uma%20loja%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div>
 </article>
 <article class="demo-card" data-category="Comércio">
                   <a class="demo-cover" href="/vitrine/modelos/055/" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação: Aqua World"><img src="/assets/img/catalogo-fiel/aqua-world-c3058e32c1.webp" width="1200" height="750" alt="Imagem do site de exemplo: Aqua World" loading="lazy" decoding="async"></a>
@@ -917,14 +921,17 @@
                   <details class="demo-details"><summary>Sobre este modelo</summary><p>Modelo ilustrativo Rota Viva para agências de turismo e experiências de viagem.</p></details>
                   <div class="demo-actions"><a href="/vitrine/modelos/132/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Rota%20Viva." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div></article>
 <article class="demo-card" data-category="Moda">
-  <a class="demo-cover" href="/vitrine/modelos/133/" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação: Ateliê Essência — Moda Íntima">
-    <img src="https://images.pexels.com/photos/6311395/pexels-photo-6311395.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" width="1200" height="750" alt="Foto de referência de peças de moda íntima do Ateliê Essência" loading="lazy" decoding="async">
+  <a class="demo-cover" href="/vitrine/atelie-essencia/" aria-label="Ver apresentação do Ateliê Essência">
+    <img src="/vitrine/atelie-essencia/capa.webp" width="1200" height="750" alt="Captura do Ateliê Essência com fotografia de referência de sutiã floral" loading="lazy" decoding="async">
   </a>
   <div class="demo-body">
     <span class="demo-category">Moda</span>
     <h3>Ateliê Essência — Moda Íntima</h3>
-    <details class="demo-details"><summary>Sobre este modelo</summary><p>Modelo demonstrativo de uma página com 14 peças, filtros por categoria, guia de tamanhos e carrinho de exemplo. Fotos externas de referência com imagens de reserva; sem vendas reais ou pagamentos.</p></details>
-    <div class="demo-actions"><a href="/vitrine/modelos/133/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Gostei%20do%20Ateli%C3%AA%20Ess%C3%AAncia%20e%20quero%20um%20site%20como%20esse." target="_blank" rel="noopener noreferrer">Quero um assim</a></div>
+    <details class="demo-details"><summary>Sobre este modelo</summary><p>Vitrine de moda íntima com 14 referências, filtros, busca e seleção local em TXT. Marca e preços fictícios, sem venda ou pagamento.</p></details>
+    <div class="demo-actions">
+      <a href="/vitrine/atelie-essencia/">Ver apresentação <span aria-hidden="true">↗</span></a>
+      <a href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20Ateli%C3%AA%20Ess%C3%AAncia%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20uma%20loja%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a>
+    </div>
   </div>
 </article>
 <article class="demo-card" data-category="Moda">
@@ -944,10 +951,10 @@
                   <details class="demo-details"><summary>Sobre este modelo</summary><p>Destinos, pacotes, galeria ampliável e formulário para preparar pedidos de orçamento. Preços e avaliações de exemplo.</p></details>
                   <div class="demo-actions"><a href="/vitrine/modelos/135/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20site%20para%20ag%C3%AAncia%20de%20viagens." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div></article>
 <article class="demo-card" data-category="Serviços">
-  <a class="demo-cover" href="/vitrine/modelos/136/" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação: Água Profunda — Engenharia hídrica"><img src="/demos/agua-profunda/capa.svg" width="1200" height="750" alt="Capa ilustrativa Água Profunda em azul e turquesa, com esquema de poço tubular" loading="lazy" decoding="async"></a>
+  <a class="demo-cover" href="/vitrine/agua-profunda/" aria-label="Ver apresentação da Água Profunda"><img src="/vitrine/agua-profunda/capa.webp" width="1200" height="750" alt="Captura do modelo Água Profunda com corte ilustrativo do subsolo" loading="lazy" decoding="async"></a>
   <div class="demo-body"><span class="demo-category">Serviços</span><h3>Água Profunda — Poços artesianos e engenharia hídrica</h3>
-  <details class="demo-details"><summary>Sobre este modelo</summary><p>Modelo responsivo com serviços de perfuração e manutenção, simulador de demanda de água, solicitação demonstrativa de visita técnica, download TXT e controles de acessibilidade. Fotografias externas licenciadas com alternativas visuais. Não dimensiona poços, não confirma viabilidade nem agenda visitas reais. Sem auditoria integral de acessibilidade.</p></details>
-  <div class="demo-actions"><a href="/vitrine/modelos/136/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostei%20do%20modelo%20%C3%81gua%20Profunda%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div>
+  <details class="demo-details"><summary>Sobre este modelo</summary><p>Apresentação em vídeo do simulador de consumo e do resumo em TXT. Marca fictícia; não transmite dados, dimensiona poços ou agenda visitas.</p></details>
+  <div class="demo-actions"><a href="/vitrine/agua-profunda/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20%C3%81gua%20Profunda%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div>
 </article>
 <article class="demo-card" data-category="Serviços">
                   <a class="demo-cover" href="/vitrine/modelos/137/" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação: AprovaLab"><img src="/assets/img/catalogo-fiel/aprovalab-2f1f75909a.webp" width="1200" height="750" alt="Imagem do site de exemplo: AprovaLab" loading="lazy" decoding="async"></a>
@@ -1178,17 +1185,20 @@
   <div class="demo-actions"><a href="/vitrine/modelos/178/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Gostei%20da%20intranet%20Nexora%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div>
 </article>
 <article class="demo-card" data-category="Serviços">
-  <a class="demo-cover" href="/vitrine/modelos/179/" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação: NextTech Assistência Técnica">
-    <img src="/assistencia-tecnica/images/macbook.jpg" width="1200" height="750" alt="Notebook apresentado no site NextTech Assistência Técnica" loading="lazy" decoding="async">
+  <a class="demo-cover" href="/vitrine/nexttech/" aria-label="Ver apresentação da NextTech">
+    <img src="/vitrine/nexttech/capa.webp" width="1200" height="750" alt="Captura do site NextTech com foto de referência de um notebook aberto" loading="lazy" decoding="async">
   </a>
   <div class="demo-body">
     <span class="demo-category">Serviços</span>
     <h3>NextTech — Assistência Técnica</h3>
     <details class="demo-details">
       <summary>Sobre este modelo</summary>
-      <p>Site de exemplo para quem conserta notebooks e computadores. Mostra os serviços oferecidos e facilita o contato com a empresa.</p>
+      <p>Veja como apresentar serviços de assistência para notebooks e computadores e preparar uma ficha local de triagem em TXT.</p>
     </details>
-    <div class="demo-actions"><a href="/vitrine/modelos/179/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Ol%C3%A1!%20Quero%20um%20site%20parecido%20com%20o%20NextTech." target="_blank" rel="noopener noreferrer">Quero um assim</a></div>
+    <div class="demo-actions">
+      <a href="/vitrine/nexttech/">Ver apresentação <span aria-hidden="true">↗</span></a>
+      <a href="https://wa.me/5511942038103?text=Ol%C3%A1%21%20Vi%20o%20modelo%20NextTech%20na%20MOSS%20Digital%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Quero um assim</a>
+    </div>
   </div>
 </article>
 <article class="demo-card" data-category="Serviços">
@@ -1328,7 +1338,7 @@
                   <div class="demo-body"><span class="demo-category">Utilidade pública</span><h3>ReCiclo — Reciclagem e Ecopontos</h3>
                   <details class="demo-details"><summary>Sobre este modelo</summary><p>Pontos de coleta e planejamento interativo. Dados de exemplo, sem confirmação automática.</p></details>
                   <div class="demo-actions"><a href="/vitrine/modelos/206/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Quero%20conhecer%20o%20modelo%20reciclo" target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div></article>
-</div><div class="moss-pagination" hidden><button type="button" data-moss-more>Mostrar mais modelos</button><p data-moss-page role="status"></p></div>
+</div>
       <p class="catalog-note">Os sites apresentados aqui são exemplos do que podemos criar para você. As imagens, nomes e preços são apenas ilustrativos. Seu site será personalizado de acordo com as necessidades do seu negócio, com tudo combinado antes da contratação.</p>
     </section>
     <!-- Depoimentos: o envio abre o WhatsApp e a publicação é manual, com autorização. -->

@@ -39,6 +39,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mossdigital.com.br/vitrine/agroterra/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mossdigital.com.br/vitrine/agua-profunda/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mossdigital.com.br/vitrine/ponto-certo/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mossdigital.com.br/vitrine/nexttech/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mossdigital.com.br/vitrine/atelie-essencia/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mossdigital.com.br/moss-burger-online/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
