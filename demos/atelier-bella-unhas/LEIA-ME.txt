@@ -1,0 +1,35 @@
+ATELIÊ BELLA UNHAS + JB NAIL STUDIO — PRÉVIA LOCAL (NÃO PUBLICADA)
+
+COMO ABRIR (prévia):
+  node tests/serve-local.js 8080
+  depois abra http://127.0.0.1:8080/ no navegador.
+(A instalação como aplicativo só funciona em localhost ou HTTPS — nunca abrindo o arquivo direto.)
+
+PARA A CLIENTE:
+  Menu simples (Serviços, Fotos, Horários e contato, Agendar), botões grandes e,
+  no celular, barra fixa Serviços / Agendar / WhatsApp. Cada serviço tem o botão
+  "Quero este", que já preenche o formulário. O envio monta uma mensagem de
+  WhatsApp para o número comercial configurado — é um PEDIDO de horário,
+  confirmado pela profissional (não é reserva automática). O WhatsApp vem vazio
+  nesta prévia e só deve ser preenchido com o número real do estabelecimento.
+
+PARA A PROFISSIONAL (rodapé -> "Área da profissional"):
+  Painel, Agenda (calendário, conflitos de horário bloqueados, lembrete por
+  WhatsApp), Clientes, Serviços, Financeiro (dia/semana/mês/ano, despesas,
+  resultado, CSV para Excel), Configurações (identidade, horários, cores,
+  logotipo, PIN opcional), Backup (baixar/importar JSON com validações) e Manual.
+  Use "Adicionar exemplos fictícios" em Configurações para testar sem dados reais.
+
+DADOS:
+  Ficam só neste navegador (localStorage, chave jb-agenda-simples-v1).
+  Não há sincronização automática entre aparelhos: transfira com o backup.
+  Faça backup toda semana e guarde o arquivo em local privado (ele contém
+  dados pessoais das clientes). Alterações de marca/preços valem neste
+  aparelho; para irem ao site público, exporte a configuração (Configurações)
+  e aplique-a na publicação.
+
+DETALHES: README.md (técnico) · MANUAL-DO-COMPRADOR.md (linguagem simples) ·
+PRIVACIDADE.md. A cópia da versão original está em _original_backup/ (excluir
+do deploy). Testes: node tests/core.test.js (32/32) + testes no navegador
+(IDC e offline inclusos). Pendente: instalação PWA em iPhone/iPad e Android
+reais, após publicar em HTTPS com autorização.

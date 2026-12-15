@@ -1,5 +1,651 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,follow"><title>Apresentações | MOSS Digital</title>
-<meta http-equiv="refresh" content="0;url=/vitrine/modelos/023/">
-<p><a href="/vitrine/modelos/023/">Continuar para a apresentação da MOSS Digital</a></p></html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados essenciais, PWA e identidade visual -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8a4b5e">
+  <meta name="description" content="Ateliê Bella Unhas — solicite seu horário pelo WhatsApp. Unhas bem cuidadas, com carinho e no seu estilo.">
+  <title>Ateliê Bella Unhas | Beleza em cada detalhe</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <!-- Ícone para iPhone/iPad ao adicionar à tela de início -->
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bella Agenda">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE PÚBLICO — pensado para a cliente navegar fácil no celular:
+       menu curto, botões grandes, 1 toque até o formulário.
+       ============================================================ -->
+  <div id="publicSite">
+    <header class="top">
+      <div class="wrap nav">
+        <a class="brand" href="#inicio" aria-label="Voltar ao início">
+          <span class="mark brand-initial" aria-hidden="true">B</span>
+          <img class="mark brand-logo" alt="Logotipo do estabelecimento" hidden>
+          <span><span data-brand>Ateliê Bella Unhas</span><small data-brand-sub>Nail studio · cuidado &amp; beleza</small></span>
+        </a>
+        <!-- Navegação principal sempre no topo (fixa ao rolar a página) -->
+        <div class="nav-actions">
+          <a class="btn header-cta" href="#agendar">Agendar horário</a>
+          <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainMenu" aria-label="Abrir menu">☰</button>
+        </div>
+        <nav class="main-menu" id="mainMenu" aria-label="Menu principal" hidden>
+          <a href="#servicos">Serviços</a>
+          <a href="#fotos">Fotos</a>
+          <a href="#horarios">Horários e contato</a>
+          <a class="menu-cta" href="#agendar">Agendar horário</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- Banner principal com foto e dois botões claros -->
+      <section class="hero" aria-label="Apresentação">
+        <div class="hero-copy">
+          <p class="eyebrow">Nail studio · cuidado &amp; beleza</p>
+          <h1>Beleza em<br>cada <em>detalhe.</em></h1>
+          <p>Um momento só seu. Unhas bem cuidadas, estilos que expressam sua personalidade e atendimento feito com carinho.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#agendar">Solicitar atendimento</a>
+            <a class="btn outline" href="#servicos">Ver serviços e preços</a>
+          </div>
+          <div class="hero-steps" aria-label="Como funciona">
+            <span>1 · Escolha o serviço</span><span>2 · Envie o pedido</span><span>3 · Receba a confirmação</span>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1300&q=82" alt="Foto ilustrativa de unhas bem cuidadas" fetchpriority="high">
+          <span class="photo-label">Seu estilo, sua beleza.</span>
+        </div>
+      </section>
+
+      <div class="strip"><div class="wrap">
+        <span><b>✧</b> Atendimento personalizado</span>
+        <span><b>✧</b> Horários combinados com você</span>
+        <span><b>✧</b> Cuidado em cada detalhe</span>
+      </div></div>
+
+      <!-- Apresentação curta do estabelecimento -->
+      <section class="section" id="sobre" style="padding-bottom:0">
+        <div class="wrap">
+          <p class="eyebrow">Bem-vinda</p>
+          <h2>Um cantinho feito para você relaxar</h2>
+          <p class="muted" style="max-width:680px;margin-top:12px" data-about>
+            No <span data-brand>Ateliê Bella Unhas</span>, cada atendimento é pensado para você sair daqui se sentindo bem:
+            unhas cuidadas, cores que combinam com o seu momento e aquele capricho nos detalhes.
+          </p>
+        </div>
+      </section>
+
+      <!-- Catálogo: cada serviço tem preço, duração e botão direto ao formulário -->
+      <section class="section" id="servicos">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Escolha seu momento</p>
+            <h2>Nossos serviços</h2>
+            <p>Toque em <strong>“Quero este”</strong> no serviço desejado: ele já vem preenchido no formulário de agendamento.</p>
+          </div>
+          <div class="cards" id="servicesGrid"></div>
+          <p class="muted" style="margin-top:14px">Valores e durações desta prévia são exemplos configuráveis pela profissional antes da entrega.</p>
+        </div>
+      </section>
+
+      <!-- Galeria de inspirações -->
+      <section class="section" id="fotos" style="padding-top:0">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Inspire-se</p>
+            <h2>Detalhes que encantam</h2>
+            <p>Referências para escolher seu próximo estilo. Mostre sua foto preferida na hora de agendar.</p>
+          </div>
+          <div class="gallery">
+            <figure><img loading="lazy" src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=80" alt="Inspiração de esmaltação elegante"><figcaption>Esmaltação</figcaption></figure>
+            <figure><img loading="lazy" src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=80" alt="Inspiração de nail design delicado"><figcaption>Nail design</figcaption></figure>
+            <figure><img loading="lazy" src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80" alt="Inspiração de manicure bem cuidada"><figcaption>Manicure</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horários e formas de contato, em cartões fáceis de ler -->
+      <section class="section" id="horarios" style="padding-top:0">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Organize sua visita</p>
+            <h2>Horários e contato</h2>
+          </div>
+          <div class="info-grid">
+            <div class="info-card">
+              <h3>Horário de funcionamento</h3>
+              <table class="hours-table" aria-label="Horários de funcionamento"><tbody id="publicHours"></tbody></table>
+            </div>
+            <div class="info-card">
+              <h3>Fale com a gente</h3>
+              <ul class="contact-list">
+                <li>📍 <span id="pubAddress">Endereço será informado pelo estabelecimento.</span></li>
+                <li>📞 <span id="pubPhone">Telefone será informado pelo estabelecimento.</span></li>
+                <li>📷 Instagram: <span id="pubInstagram">será informado</span></li>
+              </ul>
+              <div class="hero-actions" style="margin-top:18px">
+                <a class="btn" id="pubWhatsAppBtn" href="#agendar">Pedir horário pelo WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solicitação de agendamento: formulário curto, em linguagem simples.
+           Ao enviar, monta uma mensagem organizada para o WhatsApp do estabelecimento.
+           NÃO reserva automaticamente: a profissional confirma a disponibilidade. -->
+      <section class="section booking" id="agendar">
+        <div class="wrap booking-grid">
+          <div class="booking-copy">
+            <p class="eyebrow">Vamos combinar seu horário?</p>
+            <h2>Reserve um momento para você.</h2>
+            <p>Preencha abaixo e envie o pedido pelo WhatsApp. É rapidinho:</p>
+            <ol class="how-list">
+              <li>Escolha o serviço, a data e o horário que prefere;</li>
+              <li>Toque em “Enviar pedido pelo WhatsApp”;</li>
+              <li>Aguarde a confirmação da profissional.</li>
+            </ol>
+            <div class="note">Este formulário é um <strong>pedido de horário</strong>, sujeito à confirmação da profissional. Ele não reserva automaticamente — assim você nunca fica esperando um horário que foi ocupado.</div>
+          </div>
+
+          <form class="panel" id="requestForm" novalidate>
+            <label class="field">Seu nome
+              <input id="reqName" maxlength="80" autocomplete="name" placeholder="Como podemos chamar você?" required>
+            </label>
+            <label class="field">Seu telefone (WhatsApp)
+              <input id="reqPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(00) 00000-0000">
+              <small>Para a profissional confirmar com você, se precisar.</small>
+            </label>
+            <label class="field">Serviço desejado
+              <select id="reqService" required></select>
+            </label>
+            <div class="formrow">
+              <label class="field">Data que você prefere
+                <input id="reqDate" type="date" required>
+              </label>
+              <label class="field">Horário que você prefere
+                <input id="reqTime" type="time" value="09:00" required>
+                <small>Horário aproximado: a profissional confirma.</small>
+              </label>
+            </div>
+            <label class="field">Observações <span class="muted">(opcional)</span>
+              <textarea id="reqNotes" maxlength="300" placeholder="Ex.: quero uma cor clara, ou tenho uma foto de inspiração…"></textarea>
+            </label>
+            <div id="requestError" class="notice error" role="alert" hidden></div>
+            <button class="btn full" type="submit" style="min-height:58px;font-size:17px">Preparar meu pedido de agendamento</button>
+            <div id="requestResult" hidden>
+              <p id="requestText" class="notice" aria-live="polite"></p>
+              <div class="hero-actions" style="margin-top:10px">
+                <a id="sendRequest" class="btn" target="_blank" rel="noopener noreferrer" hidden>Enviar pelo WhatsApp</a>
+                <button class="btn outline small" type="button" id="copyRequest">Copiar pedido</button>
+              </div>
+              <p class="muted" id="requestStatus" style="margin-top:8px"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Privacidade em linguagem simples -->
+      <section class="section" id="privacidade" style="padding-top:0">
+        <div class="wrap">
+          <div class="info-card">
+            <h3>Sua privacidade</h3>
+            <p class="muted">
+              O pedido desta página só vira uma mensagem de WhatsApp para o número do estabelecimento — nenhum dado seu é
+              enviado a servidores deste site. Na agenda da profissional, os dados ficam apenas no aparelho dela (armazenamento
+              local do navegador), sem sincronização automática. Não compartilhe informações sensíveis no formulário.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contato">
+      <div class="wrap">
+        <div>
+          <div class="brand" style="color:#fff"><span class="mark brand-initial" aria-hidden="true">B</span><img class="mark brand-logo" alt="" hidden><span data-brand>Ateliê Bella Unhas</span></div>
+          <p>Prévia demonstrativa · Fotos e preços ilustrativos · MOSS Digital<br><span id="footerContact"></span></p>
+        </div>
+        <nav aria-label="Links do rodapé">
+          <a href="#servicos">Serviços</a><a href="#fotos">Fotos</a><a href="#agendar">Agendar</a>
+          <!-- Acesso discreto à gestão local da profissional -->
+          <button class="btn outline small admin-link" id="openAdmin" type="button">Área da profissional</button>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- WhatsApp flutuante (desktop); no celular ele fica no menu do topo -->
+    <a class="wa-float" id="waFloat" href="#agendar" aria-label="Conversar pelo WhatsApp" title="WhatsApp">💬</a>
+  </div>
+
+  <!-- ============================================================
+       ÁREA ADMINISTRATIVA — JB Nail Studio (uso da profissional,
+       neste aparelho). Não é autenticação de servidor: o PIN é um
+       bloqueio simples da tela, explicado na própria tela.
+       ============================================================ -->
+  <div id="adminSite" class="admin" hidden>
+    <header class="admin-top">
+      <div class="wrap">
+        <div class="brand"><span class="mark brand-initial" aria-hidden="true">B</span><img class="mark brand-logo" alt="" hidden><span data-brand>Ateliê Bella Unhas</span></div>
+        <button id="closeAdmin" class="btn outline small" type="button">← Voltar ao site</button>
+      </div>
+    </header>
+
+    <!-- Tela de bloqueio por PIN (aparece somente quando há PIN configurado) -->
+    <section id="pinGate" class="pin-gate" hidden>
+      <form class="panel pin-card" id="pinForm">
+        <h2 style="font-size:26px;margin-bottom:8px">Área da profissional</h2>
+        <p class="muted" style="margin-bottom:16px">Digite o PIN para abrir a agenda neste aparelho.</p>
+        <label class="field">PIN
+          <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="••••" required>
+        </label>
+        <div id="pinError" class="notice error" role="alert" hidden></div>
+        <button class="btn full" type="submit">Desbloquear agenda</button>
+        <p class="muted" style="margin-top:12px">Proteção básica da tela neste aparelho — não é senha de servidor nem criptografia dos dados. Guarde o PIN e faça backups.</p>
+      </form>
+    </section>
+
+    <main class="wrap admin-main" id="adminApp" hidden>
+      <div class="admin-title">
+        <div>
+          <span class="demo-tag">GESTÃO LOCAL · JB NAIL STUDIO</span>
+          <h1>Painel da profissional</h1>
+          <p>Agenda, clientes e financeiro neste aparelho · MOSS Digital</p>
+        </div>
+        <button class="btn" id="newTop" type="button">+ Novo agendamento</button>
+      </div>
+      <div class="note">Os dados ficam salvos <strong>neste navegador</strong> (localStorage) e não sincronizam entre aparelhos. Faça backup regularmente e guarde o arquivo em local privado.</div>
+      <div id="adminNotice" class="notice" role="status" hidden></div>
+
+      <!-- Navegação administrativa -->
+      <div class="tabs" role="tablist" aria-label="Seções da gestão">
+        <button class="tab active" type="button" data-tab="painel" role="tab">Painel</button>
+        <button class="tab" type="button" data-tab="agenda" role="tab">Agenda</button>
+        <button class="tab" type="button" data-tab="clientes" role="tab">Clientes</button>
+        <button class="tab" type="button" data-tab="servicos" role="tab">Serviços</button>
+        <button class="tab" type="button" data-tab="financeiro" role="tab">Financeiro</button>
+        <button class="tab" type="button" data-tab="config" role="tab">Configurações</button>
+        <button class="tab" type="button" data-tab="backup" role="tab">Backup</button>
+        <button class="tab" type="button" data-tab="manual" role="tab">Manual</button>
+      </div>
+
+      <!-- PAINEL INICIAL -->
+      <section id="tab-painel">
+        <div id="backupReminder" class="notice warn" role="alert" hidden></div>
+        <div class="stats" id="dashStats"></div>
+        <div class="panel">
+          <div class="headingrow"><div><h3>Próximos atendimentos</h3><p class="muted">A partir de hoje, em ordem de horário.</p></div>
+          <button class="btn soft small" type="button" data-goto="agenda">Abrir agenda</button></div>
+          <div id="upcomingList"></div>
+        </div>
+      </section>
+
+      <!-- AGENDA: calendário mensal + atendimentos do dia + histórico -->
+      <section id="tab-agenda" hidden>
+        <div class="agenda-grid">
+          <div class="panel">
+            <div class="monthbar">
+              <button id="monthPrev" class="btn soft small" type="button" aria-label="Mês anterior">‹</button>
+              <div class="month-selects">
+                <select id="monthSelect" aria-label="Mês"></select>
+                <select id="yearSelect" aria-label="Ano"></select>
+              </div>
+              <button id="monthNext" class="btn soft small" type="button" aria-label="Próximo mês">›</button>
+            </div>
+            <div id="calendar" class="calendar" aria-label="Calendário mensal"></div>
+            <button class="btn outline full" id="todayBtn" type="button" style="margin-top:14px">Ir para hoje</button>
+            <p class="muted" style="margin-top:10px">Números embaixo da data = atendimentos naquele dia.</p>
+          </div>
+          <div class="panel">
+            <div class="headingrow">
+              <div><h3 id="dayTitle"></h3><p class="muted" id="daySummary"></p></div>
+              <button id="newDay" class="btn small" type="button">+ Agendar</button>
+            </div>
+            <div id="bookings"></div>
+
+            <!-- Editor de atendimento (novo, edição e reagendamento no mesmo formulário) -->
+            <form class="panel editor" id="bookingForm" hidden>
+              <h3 id="editorTitle">Novo agendamento</h3>
+              <div class="formrow">
+                <label class="field">Cliente (cadastro existente)
+                  <select id="bkClientSelect"><option value="">— Nova cliente (preencher abaixo) —</option></select>
+                </label>
+                <label class="field">Telefone da cliente
+                  <input id="bkClientPhone" type="tel" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000">
+                </label>
+              </div>
+              <label class="field">Nome da cliente
+                <input id="bkClientName" required maxlength="80" placeholder="Nome completo">
+              </label>
+              <label class="field">Serviço
+                <select id="bkService" required></select>
+              </label>
+              <div class="formrow">
+                <label class="field">Data<input id="bkDate" type="date" required></label>
+                <label class="field">Hora de início<input id="bkTime" type="time" required></label>
+              </div>
+              <div class="formrow">
+                <label class="field">Duração (minutos)<input id="bkDuration" type="number" min="1" max="1440" step="1" required></label>
+                <label class="field">Intervalo após este atendimento (min)<input id="bkBuffer" type="number" min="0" max="240" step="1"></label>
+              </div>
+              <p class="muted" id="bkEndPreview" aria-live="polite"></p>
+              <div class="formrow">
+                <label class="field">Valor (R$)<input id="bkAmount" type="number" min="0" max="999999" step="0.01" required></label>
+                <label class="field">Situação
+                  <select id="bkStatus">
+                    <option value="agendado">Agendado</option>
+                    <option value="confirmado">Confirmado</option>
+                    <option value="concluido">Concluído</option>
+                    <option value="cancelado">Cancelado</option>
+                  </select>
+                </label>
+              </div>
+              <label class="checkline"><input id="bkPaid" type="checkbox"> Pagamento recebido</label>
+              <div class="formrow">
+                <label class="field">Forma de pagamento
+                  <select id="bkPaymentMethod">
+                    <option value="">Não informado</option><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="debito">Débito</option><option value="credito">Crédito</option>
+                  </select>
+                </label>
+                <label class="field">Data do pagamento<input id="bkPaymentDate" type="date"></label>
+              </div>
+              <label class="field">Observações<textarea id="bkNotes" maxlength="500" rows="2"></textarea></label>
+              <div id="bookingError" class="notice error" role="alert" hidden></div>
+              <div class="hero-actions">
+                <button class="btn" type="submit">Salvar atendimento</button>
+                <button class="btn outline" type="button" id="cancelEdit">Voltar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Histórico com filtros por período, situação e busca -->
+        <div class="panel" style="margin-top:16px">
+          <div class="headingrow"><div><h3>Histórico de atendimentos</h3><p class="muted">Pesquise por cliente ou filtre por período e situação.</p></div></div>
+          <div class="formrow">
+            <label class="field">De<input id="histFrom" type="date"></label>
+            <label class="field">Até<input id="histTo" type="date"></label>
+          </div>
+          <div class="formrow">
+            <label class="field">Buscar cliente<input id="histSearch" placeholder="Digite um nome"></label>
+            <label class="field">Situação
+              <select id="histStatus"><option value="">Todas</option><option value="agendado">Agendado</option><option value="confirmado">Confirmado</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option></select>
+            </label>
+          </div>
+          <div id="historyList"></div>
+        </div>
+      </section>
+
+      <!-- CLIENTES -->
+      <section id="tab-clientes" hidden>
+        <div class="panel">
+          <div class="headingrow"><div><h3>Minhas clientes</h3><p class="muted">Cadastro separado dos agendamentos; o nome continua no atendimento mesmo se o cadastro mudar.</p></div></div>
+          <form id="clientForm">
+            <input type="hidden" id="clId">
+            <div class="formrow">
+              <label class="field">Nome<input id="clName" required maxlength="80"></label>
+              <label class="field">Telefone / WhatsApp<input id="clPhone" type="tel" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000 — com DDI 55 para lembretes"></label>
+            </div>
+            <label class="field">Observações<textarea id="clNotes" maxlength="500" rows="2" placeholder="Alergias, preferências de cor, aniversário…"></textarea></label>
+            <div class="hero-actions">
+              <button class="btn" type="submit" id="clientSaveBtn">Cadastrar cliente</button>
+              <button class="btn outline" type="button" id="clientCancel" hidden>Cancelar edição</button>
+            </div>
+          </form>
+          <label class="field" style="margin-top:18px">Buscar cliente<input id="clientSearch" placeholder="Digite um nome ou telefone"></label>
+          <div id="clientsList"></div>
+        </div>
+      </section>
+
+      <!-- SERVIÇOS -->
+      <section id="tab-servicos" hidden>
+        <div class="panel">
+          <div class="headingrow"><div><h3>Serviços do ateliê</h3><p class="muted">Estes serviços aparecem na área pública deste aparelho e nos formulários de agendamento.</p></div></div>
+          <form id="serviceForm">
+            <input type="hidden" id="svId">
+            <label class="field">Nome do serviço<input id="svName" required maxlength="100"></label>
+            <label class="field">Descrição<textarea id="svDesc" maxlength="300" rows="2"></textarea></label>
+            <div class="formrow">
+              <label class="field">Preço (R$)<input id="svPrice" type="number" min="0" step="0.01" required></label>
+              <label class="field">Duração (min)<input id="svDuration" type="number" min="1" max="1440" step="1" required></label>
+            </div>
+            <div class="formrow">
+              <label class="field">Intervalo após (min)<input id="svBuffer" type="number" min="0" max="240" step="1"></label>
+              <label class="field">Foto (endereço https://…)<input id="svPhoto" type="url" maxlength="500" placeholder="https://…"></label>
+            </div>
+            <label class="checkline"><input id="svActive" type="checkbox" checked> Visível no site público</label>
+            <div class="hero-actions">
+              <button class="btn" type="submit" id="serviceSaveBtn">Salvar serviço</button>
+              <button class="btn outline" type="button" id="serviceCancel" hidden>Cancelar edição</button>
+            </div>
+          </form>
+          <div id="servicesAdminList" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+      <!-- FINANCEIRO -->
+      <section id="tab-financeiro" hidden>
+        <div class="panel" style="margin-bottom:16px">
+          <div class="headingrow">
+            <div><h3>Resumo do período</h3><p class="muted">Faturamento (vendido) é diferente de recebido (entrou no caixa) e de resultado (recebido − despesas).</p></div>
+            <button class="btn small" id="exportCsv" type="button">Exportar CSV (Excel)</button>
+          </div>
+          <div class="formrow">
+            <label class="field">Período
+              <select id="finPeriodType"><option value="dia">Diário</option><option value="semana">Semanal</option><option value="mes" selected>Mensal</option><option value="ano">Anual</option></select>
+            </label>
+            <label class="field">Referência<input id="finRef" type="date"></label>
+          </div>
+          <div class="stats" id="finStats" style="margin-bottom:6px"></div>
+          <h3 style="margin-top:16px">Últimos 6 meses</h3>
+          <div class="chart" id="finChart"></div>
+          <div class="legend"><span><i style="background:var(--brand)"></i>Faturamento</span><span><i style="background:#c9a24b"></i>Despesas</span></div>
+        </div>
+
+        <div class="panel" style="margin-bottom:16px">
+          <h3>Atendimentos do período</h3>
+          <div class="scroll"><table class="data"><thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Valor</th><th>Situação</th><th>Pagamento</th></tr></thead><tbody id="finRows"></tbody></table></div>
+        </div>
+
+        <div class="panel">
+          <div class="headingrow"><div><h3>Despesas</h3><p class="muted">Registro opcional (material, aluguel, transporte…). Sem despesa cadastrada, o resultado é apenas o recebido.</p></div></div>
+          <form id="expenseForm">
+            <input type="hidden" id="exId">
+            <div class="formrow">
+              <label class="field">Descrição<input id="exDesc" required maxlength="150" placeholder="Ex.: gel, esmaltes, aluguel"></label>
+              <label class="field">Data<input id="exDate" type="date" required></label>
+            </div>
+            <div class="formrow">
+              <label class="field">Valor (R$)<input id="exAmount" type="number" min="0" step="0.01" required></label>
+              <label class="field">Categoria<input id="exCategory" maxlength="60" placeholder="Material, fixo, transporte…"></label>
+            </div>
+            <label class="field">Forma de pagamento
+              <select id="exMethod"><option value="">Não informado</option><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="debito">Débito</option><option value="credito">Crédito</option></select>
+            </label>
+            <div class="hero-actions"><button class="btn" type="submit">Salvar despesa</button><button class="btn outline" type="button" id="expenseCancel" hidden>Cancelar edição</button></div>
+          </form>
+          <div class="scroll" style="margin-top:10px"><table class="data"><thead><tr><th>Data</th><th>Despesa</th><th>Categoria</th><th>Valor</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- CONFIGURAÇÕES E PERSONALIZAÇÃO -->
+      <section id="tab-config" hidden>
+        <div class="setting-grid">
+          <form class="panel" id="settingsForm">
+            <h3>Identidade do estabelecimento</h3>
+            <p class="muted">Vale neste navegador/aparelho. Para clientes de outros aparelhos, exporte a configuração comercial (abaixo) e aplique-a à versão pública na hospedagem — veja o Manual.</p>
+            <label class="field">Nome do estabelecimento<input id="cfgStudioName" maxlength="60" required></label>
+            <label class="field">Nome da profissional<input id="cfgProfessional" maxlength="60"></label>
+            <label class="field">Telefone<input id="cfgPhone" type="tel" inputmode="tel" maxlength="20"></label>
+            <label class="field">WhatsApp comercial (com DDI 55)<input id="cfgWhatsApp" type="tel" inputmode="tel" maxlength="20" placeholder="Ex.: 55 00 00000-0000"></label>
+            <label class="field">Instagram (@usuario ou endereço completo)<input id="cfgInstagram" maxlength="120" placeholder="@seu.atelie"></label>
+            <label class="field">Endereço<textarea id="cfgAddress" maxlength="300" rows="2"></textarea></label>
+            <label class="field">Intervalo padrão entre atendimentos (minutos)<input id="cfgInterval" type="number" min="0" max="120" step="1"></label>
+            <div class="field"><span>Logotipo</span>
+              <div class="color-row">
+                <img id="logoPreview" class="logo-preview" alt="Prévia do logotipo" hidden>
+                <label class="btn outline small" for="logoInput" style="cursor:pointer">Enviar imagem</label>
+                <input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                <button class="btn danger small" type="button" id="removeLogo">Remover</button>
+              </div>
+              <small>A imagem é redimensionada e salva somente neste aparelho.</small>
+            </div>
+            <div class="formrow">
+              <label class="field">Cor principal<input id="cfgPrimary" type="color"></label>
+              <label class="field">Cor de destaque<input id="cfgAccent" type="color"></label>
+            </div>
+            <button class="btn" type="submit">Salvar configurações</button>
+          </form>
+
+          <div class="panel">
+            <h3>Horários de funcionamento</h3>
+            <p class="muted">Usados na área pública e para avisar quando um agendamento cai fora do horário.</p>
+            <table class="hours-edit" aria-label="Editar horários de funcionamento"><tbody id="hoursEditBody"></tbody></table>
+            <div class="hero-actions" style="margin-top:14px"><button class="btn" type="button" id="saveHours">Salvar horários</button></div>
+            <h3 style="margin-top:26px">PIN da área administrativa</h3>
+            <p class="muted" id="pinStatus">Nenhum PIN configurado.</p>
+            <form id="pinSetupForm">
+              <label class="field">Novo PIN (4 a 12 dígitos)<input id="pinNew" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+              <label class="field">Confirmar PIN<input id="pinConfirm" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+              <div id="pinSetupError" class="notice error" role="alert" hidden></div>
+              <div class="hero-actions">
+                <button class="btn" type="submit">Salvar PIN</button>
+                <button class="btn danger" type="button" id="removePin" hidden>Remover PIN</button>
+              </div>
+            </form>
+            <p class="muted" style="margin-top:10px">O PIN é guardado como verificador com sal (nunca em texto puro). É um bloqueio básico da tela neste aparelho — não é autenticação de servidor nem criptografia do banco de dados.</p>
+            <h3 style="margin-top:26px">Levar ao site público</h3>
+            <p class="muted">Baixe a configuração comercial (sem dados de clientes) e entregue a quem hospeda o site; os valores são aplicados como padrão público e só então aparecem para outros visitantes.</p>
+            <div class="hero-actions"><button class="btn soft" type="button" id="exportPublicConfig">Exportar configuração do site</button></div>
+          </div>
+
+          <div class="panel">
+            <h3>Dados de demonstração</h3>
+            <p class="muted">Adicione atendimentos fictícios para testar calendário, conflitos e financeiro — sem usar dados reais.</p>
+            <div class="hero-actions">
+              <button class="btn soft" type="button" id="seedDemo">Adicionar exemplos fictícios</button>
+              <button class="btn danger" type="button" id="clearAll">Apagar dados locais</button>
+            </div>
+            <p class="muted" style="margin-top:10px">“Apagar” exige confirmação e não substitui um backup.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Privacidade e cuidados</h3>
+            <p class="muted">Os dados ficam no armazenamento local deste navegador (chave <strong>jb-agenda-simples-v1</strong>). Limpar o cache/dados do navegador, trocar de aparelho ou usar outro navegador pode removê-los — por isso o backup é essencial. Backups contêm dados pessoais: guarde em local privado e protegido, nunca compartilhe.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BACKUP E RECUPERAÇÃO -->
+      <section id="tab-backup" hidden>
+        <div class="setting-grid">
+          <div class="panel">
+            <h3>Baixar backup completo</h3>
+            <p class="muted">Gera um arquivo JSON com clientes, agendamentos, serviços, receitas, despesas e configurações desta versão (com número da versão). O lembrete semanal aparece no Painel quando o último backup passa de 7 dias.</p>
+            <p id="backupInfo" class="note"></p>
+            <div class="hero-actions"><button class="btn" type="button" id="downloadBackup">Baixar backup agora</button></div>
+            <p class="muted" style="margin-top:12px">Guarde em local privado (pendrive, pasta protegida, nuvem pessoal). Quem tiver o arquivo tem acesso aos dados das clientes.</p>
+          </div>
+          <div class="panel">
+            <h3>Restaurar / importar backup</h3>
+            <p class="muted">O arquivo é validado antes de qualquer mudança: formato, versão, registros inválidos, identificadores duplicados e horários conflitantes são avisados. Você escolhe <strong>substituir</strong> tudo ou <strong>mesclar</strong> sem duplicados e sem conflitos.</p>
+            <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+            <div class="hero-actions"><button class="btn outline" type="button" id="restoreTrigger">Escolher arquivo de backup</button></div>
+            <div id="restoreReport" class="notice" hidden style="margin-top:12px"></div>
+            <h3 style="margin-top:22px">Trocar de aparelho</h3>
+            <p class="muted">1) No aparelho atual, baixe o backup. 2) Abra a agenda no aparelho novo (em HTTPS/localhost para o PWA). 3) Importe o backup na opção acima. Não há sincronização automática: cada aparelho tem sua cópia.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANUAL DE UTILIZAÇÃO -->
+      <section id="tab-manual" hidden>
+        <div class="panel">
+          <h3 style="margin-bottom:14px">Manual rápido</h3>
+          <details class="manual-item" open>
+            <summary>Instalar como aplicativo (PWA)</summary>
+            <div class="manual-body">
+              <p>O aplicativo só instala quando o site está em <strong>HTTPS</strong> (ou <strong>localhost</strong> para testes). Abrindo o arquivo como <code>file://</code>, a instalação não é prometida.</p>
+              <p><strong>iPhone/iPad (Safari):</strong> abra a página → botão Compartilhar → “Adicionar à Tela de Início”.</p>
+              <p><strong>Android (Chrome):</strong> abra a página → menu ⋮ → “Instalar app” (ou toque no aviso de instalação, quando aparecer).</p>
+              <p><strong>Computador (Chrome/Edge, Windows ou macOS):</strong> ícone de instalação na barra de endereço ou menu → “Instalar Ateliê Bella Unhas”.</p>
+              <p>Depois de instalado e aberto uma vez com internet, o aplicativo funciona offline. Atualizações são avisadas na tela; ao atualizar, seus agendamentos são preservados (eles ficam no aparelho, não no cache do aplicativo).</p>
+            </div>
+          </details>
+          <details class="manual-item">
+            <summary>Como usar a agenda</summary>
+            <div class="manual-body">
+              <p><strong>Novo atendimento:</strong> toque em “+ Novo agendamento”, escolha ou cadastre a cliente, serviço, data e hora. O término é calculado automaticamente. Para remarcar, edite o atendimento e troque data/hora.</p>
+              <p><strong>Conflitos:</strong> o sistema impede horários sobrepostos considerando duração + intervalo após cada atendimento, inclusive ao editar.</p>
+              <p><strong>Receber:</strong> marque “Pagamento recebido”, a forma (Pix, dinheiro, débito ou crédito) e a data efetiva do pagamento.</p>
+              <p><strong>Lembrete:</strong> no atendimento, toque em “Lembrar pelo WhatsApp” para abrir a conversa com a mensagem pronta (manual, sem automação).</p>
+              <p><strong>Cancelar:</strong> cancelar mantém o registro no histórico com a situação “Cancelado” e libera o horário.</p>
+            </div>
+          </details>
+          <details class="manual-item">
+            <summary>Como usar o financeiro</summary>
+            <div class="manual-body">
+              <p>Escolha o período (dia, semana, mês ou ano) e a referência. <strong>Faturamento</strong> = atendimentos vendidos no período. <strong>Recebido</strong> = pagamentos com data efetiva no período. <strong>A receber</strong> = atendimentos do período ainda não pagos. <strong>Despesas</strong> = gastos cadastrados. <strong>Resultado</strong> = recebido − despesas (não confunda com faturamento).</p>
+              <p>Exporte o CSV para abrir no Excel. Não há pagamento real nem coleta de dados de cartão neste sistema.</p>
+            </div>
+          </details>
+          <details class="manual-item">
+            <summary>Onde os dados ficam e limites</summary>
+            <div class="manual-body">
+              <p>Dados locais do navegador (localStorage, chave <strong>jb-agenda-simples-v1</strong>). O limite varia por navegador (em geral alguns MB): com milhares de registros pode ser preciso fazer backup e arquivar/exportar períodos antigos. Apagar dados do navegador pode apagar a agenda local — backup é a proteção.</p>
+              <p>Não há conta, senha de servidor nem sincronização automática entre celular, computador e navegador.</p>
+            </div>
+          </details>
+          <details class="manual-item">
+            <summary>Personalizar e publicar as mudanças</summary>
+            <div class="manual-body">
+              <p>Em <strong>Configurações</strong>, altere nome, profissional, contatos, Instagram, endereço, horários, logotipo, cores, serviços, preços e durações. Isso vale <strong>somente neste aparelho/navegador</strong>: outros visitantes não veem a mudança automaticamente.</p>
+              <p>Para o site público, use “Exportar configuração do site” e entregue o arquivo a quem mantém a hospedagem; os valores viram os padrões públicos na próxima publicação.</p>
+            </div>
+          </details>
+          <details class="manual-item">
+            <summary>Problemas comuns</summary>
+            <div class="manual-body">
+              <p><strong>“Armazenamento indisponível”:</strong> o navegador bloqueou o localStorage (aba anônima ou restrição). Use uma janela comum e tente novamente — nada é gravado enquanto o erro persistir.</p>
+              <p><strong>App desatualizado:</strong> aceite “Atualizar agora” no aviso ou feche e reabra o aplicativo já instalado.</p>
+              <p><strong>Backup inválido:</strong> confirme que o arquivo é o JSON baixado por este sistema (versão igual ou anterior) e tente novamente; registros duplicados/conflitantes são avisados antes de importar.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Indicador de conexão (online/offline) -->
+  <div class="conn-pill" id="connPill" role="status">● Online</div>
+
+  <!-- Aviso de nova versão do aplicativo já instalado -->
+  <div class="update-bar" id="updateBar" hidden>
+    <span>Nova versão do aplicativo disponível.</span>
+    <button class="btn small" type="button" id="updateNow">Atualizar agora</button>
+    <button class="btn soft small" type="button" id="updateLater">Depois</button>
+  </div>
+
+  <!-- Modal reutilizável de confirmações (backup, exclusões) -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <p class="modal-text" id="modalText"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Núcleo de dados primeiro; interface em seguida -->
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
