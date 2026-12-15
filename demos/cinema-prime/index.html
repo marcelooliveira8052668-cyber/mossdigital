@@ -1,0 +1,374 @@
+<!DOCTYPE html> <!-- Documento HTML5 -->
+<html lang="pt-BR" data-theme="dark"> <!-- Idioma e tema inicial -->
+<head> <!-- Configurações da página -->
+<meta charset="UTF-8"> <!-- Acentuação portuguesa -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adaptação ao celular -->
+<meta name="description" content="Cinema Prime: demonstração de bilheteria digital da MOSS Digital."> <!-- Descrição -->
+<meta name="theme-color" content="#100e13">
+<meta property="og:title" content="Cinema Prime — Bilheteria demonstrativa">
+<meta property="og:description" content="Escolha o filme, a sessão e a poltrona. Simulação sem vendas reais.">
+<meta property="og:image" content="imagens/orion_banner.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="capa.svg" type="image/svg+xml">
+<title>CINEMA PRIME | Sua próxima grande história</title> <!-- Título da aba -->
+<style>
+/* Paleta cinematográfica: preto, dourado e vermelho. */
+ :root{--bg:#100e13;--panel:#1a161d;--ink:#fcf5ea;--muted:#c3b8be;--line:#40323d;--gold:#f3c87d;--shadow:0 18px 45px #0004;color-scheme:dark}
+/* Tema claro alternativo, preservando contraste. */
+ [data-theme=light]{--bg:#f6f3ee;--panel:#fff;--ink:#221e26;--muted:#615966;--line:#d9d3d9;--gold:#815311;--shadow:0 12px 32px #30201015;color-scheme:light}
+*{box-sizing:border-box} /* Inclui bordas e margens internas na largura. */
+html{scroll-behavior:smooth} /* Navegação suave. */
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif} /* Base tipográfica. */
+a{color:inherit;text-decoration:none} /* Links integrados ao visual. */
+button,input,select{font:inherit} /* Controles usam a mesma fonte. */
+button{cursor:pointer} /* Indica interação. */
+button:disabled{cursor:not-allowed;opacity:.45} /* Estado indisponível. */
+:focus-visible{outline:3px solid #48aef3;outline-offset:4px} /* Foco visível para teclado. */
+.shell{max-width:1250px;margin:auto;padding:0 28px} /* Container responsivo. */
+ .notice{background:#5b192b;color:#fff1e7;text-align:center;padding:7px 12px;font-size:11px;letter-spacing:.12em}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5} /* Menu fixo. */
+ .header-inner{min-height:76px;display:flex;align-items:center;gap:20px}
+.logo{font-size:24px;font-weight:950;letter-spacing:-1.5px;line-height:1;white-space:nowrap} /* Marca. */
+.logo span{color:var(--gold);margin-left:4px} /* Destaque dourado. */
+.logo small{display:block;font-size:8px;letter-spacing:2px;margin-top:7px} /* Assinatura. */
+nav{display:flex;gap:22px;margin-left:auto;font-weight:650} /* Menu horizontal. */
+nav a:hover{color:var(--gold)} /* Realce dos links. */
+.gold,.outline{border-radius:7px;padding:11px 16px;font-weight:750;white-space:nowrap} /* Botões. */
+.gold{background:#eac16c;color:#211707;border:1px solid #eac16c} /* Ação principal. */
+.gold:hover{background:#ffdc94} /* Efeito do botão. */
+.outline{background:transparent;color:var(--ink);border:1px solid var(--line)} /* Ação secundária. */
+ .hero{position:relative;isolation:isolate;background:#100d17;color:#fff7ed;overflow:hidden;border-bottom:1px solid #614853}
+ .hero-art{position:absolute;inset:0 0 0 27%;z-index:-2;width:73%;height:100%;object-fit:cover;object-position:center 40%}
+ .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100d17 16%,#100d17f2 28%,#100d176b 62%,#100d170d),linear-gradient(0deg,#100d17 0%,transparent 40%)}
+ .hero-inner{min-height:505px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:85px;padding-bottom:26px}
+ .hero-copy{max-width:610px;padding-bottom:30px}
+.eyebrow{color:var(--gold);font-weight:850;letter-spacing:.17em;font-size:11px} /* Sobretítulos. */
+.hero .eyebrow{color:#f2ca79} /* Contraste no banner. */
+h1,h2,h3,p{margin-top:0} /* Espaçamento consistente. */
+ h1{font-family:Georgia,serif;font-size:clamp(42px,7.5vw,100px);line-height:.98;letter-spacing:-.055em;margin-bottom:18px}
+ h2{font-family:Georgia,serif;font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-.035em;margin-bottom:12px}
+ #hero-desc{color:#f0e4e8;max-width:425px;font-size:17px;margin-bottom:22px}
+ #hero-meta{color:#f4dfbd;font-size:13px;font-weight:650;margin-bottom:10px}
+ .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+ .hero-actions a{border-color:#b9aeb6;color:#fff7ed}
+ .hero-actions a:hover{background:#fff2}
+ .hero-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:690px}
+ .hero-picker button{min-height:48px;padding:9px 4px;text-align:left;border:0;border-top:1px solid #9b8294;background:#100d17ea;color:#e9dfe6;font-size:13px;font-weight:650}
+ .hero-picker button[aria-pressed=true]{border-top:3px solid #f3c87d;color:#fff7ed}
+ .hero-picker span{color:#f3c87d;margin-right:8px;font-size:11px}
+ .perks{display:grid;grid-template-columns:repeat(3,1fr);padding-top:20px;padding-bottom:20px}
+ .perks div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:12px 18px;border:1px dashed var(--line);border-right:0}
+ .perks div:last-child{border-right:1px dashed var(--line)}
+ .perks span{grid-row:span 2;color:var(--gold);align-self:center;font-family:Georgia,serif;font-size:23px}
+ .perks small{color:var(--muted)}
+ .section{padding-top:50px;padding-bottom:50px;scroll-margin-top:95px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px} /* Título e contagem. */
+.muted,#results{color:var(--muted)} /* Informação secundária. */
+ .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+ #filmes .filters{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.filters label{font-size:13px;color:var(--muted);font-weight:650} /* Rótulos. */
+input,select{display:block;width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:5px} /* Campos. */
+.movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px} /* Grade de filmes. */
+.movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)} /* Card. */
+ .poster{aspect-ratio:2/2.65;position:relative;overflow:hidden;background:#24223b;display:flex;align-items:flex-end;padding:12px;color:#fff;isolation:isolate}
+ .poster:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#090910d9);z-index:-1}
+ .poster img,.poster svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+ .poster span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+.movie-info{padding:13px;display:flex;flex-direction:column;flex:1} /* Informações. */
+ .movie h3{font:700 20px/1.15 Georgia,serif;margin:8px 0;overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--muted);margin-bottom:12px} /* Gênero e duração. */
+.rating{display:inline-block;border:1px solid var(--line);padding:2px 7px;border-radius:4px;font-weight:750;font-size:12px;align-self:flex-start} /* Classificação. */
+ .movie .outline{margin-top:auto;width:100%;min-height:42px;padding:8px 5px;font-size:13px;white-space:normal}
+ .movie .outline:hover,.snack .outline:hover{border-color:var(--gold);color:var(--gold)}
+.more{display:block;margin:24px auto 0} /* Paginação. */
+ .concessions{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(16px,4vw,50px);align-items:center}
+ .section-photo{position:relative;margin:0;overflow:hidden;border-radius:12px;background:#261820}
+ .section-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+ .section-photo figcaption{position:absolute;bottom:0;left:0;background:#120d12ed;color:#fff1e7;font-size:11px;padding:6px 10px;border-radius:0 8px 0 0}
+ .snack{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .snack h3,.snack p{margin:0}
+ .snack strong{color:var(--gold);font-size:15px;white-space:nowrap}
+ .snack button{grid-column:2;grid-row:1/span 2}
+ .about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(16px,4vw,50px);border-top:1px solid var(--line)}
+ .about .section-photo img{aspect-ratio:2/1}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)} /* Rodapé. */
+ footer a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+ .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+dialog{width:min(760px,94vw);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:24px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)} /* Janelas. */
+dialog::backdrop{background:#000b} /* Fundo modal. */
+.dialog-head,.dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:15px} /* Cabeçalho e rodapé modal. */
+.dialog-head h2{font-size:29px;margin:0} /* Título modal. */
+ .dialog-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:18px;flex-wrap:wrap}
+.dialog-foot strong{font-size:24px} /* Valor. */
+.screen{border-top:5px solid #eac16c;border-radius:50%;text-align:center;padding:14px 0;color:var(--muted);letter-spacing:.3em;font-size:11px;margin:25px auto 12px;width:85%} /* Tela do cinema. */
+.seats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:550px;margin:auto} /* Mapa de 60 lugares. */
+.seat{border:1px solid var(--line);border-radius:8px 8px 3px 3px;background:var(--bg);color:var(--ink);padding:9px 0;font-size:12px} /* Poltrona livre. */
+.seat:nth-child(10n+5){margin-right:6px} /* Corredor central. */
+.seat[aria-pressed=true]{background:#eac16c;color:#211707;border-color:#eac16c} /* Poltrona escolhida. */
+.seat:disabled{background:#6663;text-decoration:line-through} /* Poltrona indisponível. */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:12px;color:var(--muted);margin-top:15px} /* Legenda. */
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:15px 0} /* Linha da sacola. */
+.cart-row small{display:block;color:var(--muted)} /* Detalhes. */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99;background:#eac16c;color:#221707;padding:12px 20px;border-radius:9px;font-weight:750;max-width:90vw} /* Mensagem flutuante. */
+.skip{position:absolute;left:-9999px} /* Atalho oculto. */
+.skip:focus{left:8px;top:8px;background:#fff;color:#000;z-index:100;padding:12px} /* Atalho em foco. */
+[hidden]{display:none!important} /* Respeita elementos ocultos. */
+ @media(max-width:1000px){
+   .movies{grid-template-columns:repeat(3,minmax(0,1fr))}
+   nav{gap:12px}
+ }
+ @media(max-width:760px){
+   .header-inner{flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:6px}
+   .logo{font-size:19px;margin-right:auto}
+   nav{order:3;width:100%;margin:0;justify-content:space-between;font-size:13px}
+   nav a{padding:10px 0}
+   .header-inner button{padding:8px;font-size:12px;min-height:40px}
+   .section{scroll-margin-top:110px}
+ }
+ @media(max-width:650px){
+   .shell{padding-left:16px;padding-right:16px}
+   .hero-inner{min-height:0;padding-top:180px;padding-bottom:16px}
+   .hero-copy{padding-bottom:20px}
+   .hero-art{inset:0;width:100%;height:285px;object-position:center 36%}
+   .hero::after{background:linear-gradient(180deg,transparent 45px,#100d1744 105px,#100d17 280px)}
+   .hero-picker{gap:7px}
+   .hero-picker button{display:grid;align-content:start;gap:3px;font-size:11px;line-height:1.3}
+   .hero-picker span{margin:0}
+   .perks div{display:block;padding:9px 6px;text-align:center}
+   .perks span,.perks strong{display:block}
+   .perks strong{font-size:12px}
+   .perks small{display:none}
+   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+   .filters label:first-child{grid-column:1/-1}
+   .movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+   .movie-info{padding:10px}
+   .movie h3{font-size:17px}
+   .concessions,.about{grid-template-columns:minmax(0,1fr)}
+   .concessions .section-photo img{aspect-ratio:2/1}
+   .section{padding-top:32px;padding-bottom:32px}
+   dialog{padding:14px}
+   .seats{gap:3px}
+   .seat{font-size:10px;min-height:30px}
+   .dialog-foot strong{font-size:19px}
+ }
+ @media(max-width:390px){
+   .logo small{display:none}
+   .hero-actions{gap:8px}
+   .hero-actions .gold,.hero-actions .outline{padding-inline:11px;font-size:13px}
+ }
+ @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}} /* Preferência de movimento. */
+ /* --- Evolução v2 --- */
+ .badge{display:inline-block;background:#5b192b;color:#ffe9d2;border-radius:20px;padding:1px 8px;font-size:10px;font-weight:800;letter-spacing:.08em;vertical-align:middle;margin-left:8px}
+ .hero-nav{display:flex;gap:8px;margin-top:14px;align-items:center}
+ .hero-nav button{width:40px;height:40px;border-radius:50%;border:1px solid #b9aeb6;background:#100d17cc;color:#fff7ed;font-size:18px}
+ .hero-progress{height:3px;background:#ffffff2b;width:180px;border-radius:3px;overflow:hidden}
+ .hero-progress i{display:block;height:100%;width:0;background:#f3c87d;transition:width .2s linear}
+ .filters{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto!important}
+ .fav-toggle{align-self:end;min-height:47px}
+ .fav-toggle[aria-pressed=true]{background:#eac16c;color:#211707;border-color:#eac16c}
+ .movie-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+ .fav-btn{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold);font-size:19px;line-height:1}
+ .fav-btn[aria-pressed=true]{background:#5b192b;color:#ffb9c9;border-color:#5b192b}
+ .score{color:var(--gold);font-weight:800;font-size:13px}
+ .synopsis{font-size:13px;color:var(--muted);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .next-session{font-size:12px;color:var(--muted);margin:0 0 12px}
+ .next-session strong{color:var(--ink)}
+ .club{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+ .club article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+ .club article strong{color:var(--gold)}
+ .club code{background:var(--bg);border:1px dashed var(--gold);padding:2px 8px;border-radius:6px;color:var(--gold);font-weight:800}
+ .faq details{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel);margin-top:10px}
+ .faq summary{cursor:pointer;font-weight:750}
+ .faq p{color:var(--muted);margin:10px 0 0}
+ .seat.pref{border-color:#48aef3;box-shadow:inset 0 0 0 1px #48aef3}
+ .qty{display:inline-flex;align-items:center;gap:8px}
+ .qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:17px;font-weight:800}
+ .qty output{min-width:22px;text-align:center;font-weight:800}
+ .snack-actions{display:flex;gap:8px;align-items:center;grid-column:2;grid-row:1/span 2;text-align:right}
+ .money-lines{width:100%;font-size:14px;margin-top:14px}
+ .money-lines div{display:flex;justify-content:space-between;gap:15px}
+ .money-lines .total-row{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-weight:850;font-size:16px}
+ .discount{color:#7dd79b}
+ .coupon{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+ .coupon input{flex:1;min-width:140px;margin-top:0;text-transform:uppercase}
+ .order-code{font-family:ui-monospace,Consolas,monospace;background:var(--bg);border:1px dashed var(--gold);border-radius:8px;padding:10px 12px;text-align:center;letter-spacing:.12em;font-weight:800}
+ /* Carrossel: banner principal com fade + faixa de cartazes rolando */
+ .hero-art{transition:opacity .55s ease}
+ .hero-picker button img.hero-thumb{width:34px;height:44px;object-fit:cover;border-radius:4px;margin-right:8px;vertical-align:middle;border:1px solid #9b8294}
+ .hero-picker button[aria-pressed=true] img.hero-thumb{border-color:#f3c87d}
+ .banner-strip{background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0}
+ .banner-strip:hover .banner-track,.banner-strip:focus-within .banner-track{animation-play-state:paused}
+ .banner-track{display:flex;gap:0;width:max-content;animation:banner-scroll 55s linear infinite}
+ @keyframes banner-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+ .banner-item{flex:none;width:150px;border:0;background:transparent;color:var(--ink);padding:0;text-align:left;cursor:pointer}
+ .banner-item .poster{border-radius:8px;border:1px solid var(--line)}
+ .banner-item span{display:block;font-size:12px;font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .banner-item:hover span,.banner-item:focus-visible span{color:var(--gold)}
+ @media(max-width:650px){.banner-item{width:112px}.banner-track{animation-duration:38s}.hero-picker button img.hero-thumb{display:none}}
+ @media(max-width:1000px){.filters{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto!important}}
+ @media(max-width:650px){
+   .filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+   .filters label:first-child{grid-column:1/-1}
+   .fav-toggle{align-self:stretch;grid-column:1/-1}
+   .club{grid-template-columns:1fr}
+   .snack-actions{flex-wrap:wrap;justify-content:flex-end}
+ }
+ @media print{
+   body{background:#fff;color:#000}
+   body>*:not(#receipt){display:none!important}
+   #receipt[open]{position:static;width:auto;max-width:none;max-height:none;margin:0;overflow:visible;background:#fff;color:#000;border:0;box-shadow:none}
+   #receipt::backdrop{display:none}
+   #receipt .muted{color:#333}
+   #receipt button{display:none}
+ }
+
+</style> <!-- Folha de estilos -->
+ <!-- Executa depois de carregar o HTML -->
+</head>
+<body> <!-- Conteúdo visível -->
+<a class="skip" href="#filmes">Pular para os filmes</a> <!-- Atalho acessível -->
+<div class="notice">MOSS DIGITAL • EXPERIÊNCIA DEMONSTRATIVA • SEM VENDAS REAIS</div> <!-- Aviso permanente -->
+<header> <!-- Cabeçalho principal -->
+  <div class="shell header-inner"> <!-- Limita largura -->
+    <a class="logo" href="#inicio">CINEMA<span>PRIME</span><small>UMA EXPERIÊNCIA ALÉM DA TELA</small></a> <!-- Marca -->
+    <nav aria-label="Menu principal"> <!-- Navegação -->
+      <a href="#filmes">Em cartaz</a> <!-- Catálogo -->
+      <a href="#bomboniere">Bomboniere</a> <!-- Alimentos -->
+      <a href="#clube">Clube Prime</a>
+      <a href="#sobre">Sobre</a> <!-- Informações -->
+    </nav>
+    <span id="db-status" class="badge" title="Fonte de dados configurada em config.js">DEMO LOCAL</span>
+    <button id="theme" class="outline" aria-label="Alternar tema">☀ Tema</button> <!-- Tema claro/escuro -->
+    <button id="cart-open" class="gold">Sacola <span id="count">0</span></button> <!-- Abre o carrinho -->
+  </div>
+</header>
+<main id="inicio"> <!-- Conteúdo principal -->
+ <section class="hero" aria-label="Filmes em destaque"> <!-- Banner de cinema -->
+    <img id="hero-art" class="hero-art" src="imagens/orion_banner.webp" alt="" fetchpriority="high">
+    <div class="shell hero-inner"> <!-- Conteúdo do banner -->
+      <div class="hero-copy">
+        <p class="eyebrow">EM DESTAQUE <span aria-hidden="true">/</span> CINEMA PRIME</p>
+        <div aria-live="polite">
+          <h1 id="hero-title">Além de Órion</h1>
+          <p id="hero-meta"></p>
+          <p id="hero-desc">Uma equipe encontra um sinal misterioso na fronteira do universo.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="gold" id="hero-book">Escolher sessão <span aria-hidden="true">↗</span></button>
+          <a class="outline" href="#filmes">Ver programação</a>
+        </div>
+        <div class="hero-nav">
+          <button type="button" id="hero-prev" aria-label="Destaque anterior">‹</button>
+          <div class="hero-progress" aria-hidden="true"><i id="hero-progress-bar"></i></div>
+          <button type="button" id="hero-next" aria-label="Próximo destaque">›</button>
+        </div>
+      </div>
+      <div id="hero-picker" class="hero-picker" role="group" aria-label="Selecionar filme em destaque"></div>
+    </div>
+  </section>
+  <section class="banner-strip" aria-label="Carrossel de filmes em cartaz">
+    <div id="banner-track" class="banner-track"></div>
+  </section>
+  <section class="shell perks" aria-label="Como funciona a bilheteria">
+    <div><span aria-hidden="true">01</span><strong>Escolha o filme</strong><small>Busque por título ou gênero</small></div>
+    <div><span aria-hidden="true">02</span><strong>Marque a poltrona</strong><small>Veja o mapa da sessão</small></div>
+    <div><span aria-hidden="true">03</span><strong>Simule a compra</strong><small>Sem cobrança ou reserva real</small></div>
+  </section>
+  <section id="filmes" class="shell section" tabindex="-1"> <!-- Catálogo -->
+    <p class="eyebrow">01 / PROGRAMAÇÃO</p>
+    <div class="section-head"><h2>Em cartaz</h2><span id="results" aria-live="polite"></span></div> <!-- Contagem -->
+    <p class="muted">Filmes e sessões fictícios. As fotografias ilustram os temas das histórias.</p>
+    <div class="filters"> <!-- Ferramentas de busca -->
+      <label>Buscar filme<input id="search" type="search" placeholder="Digite o título..."></label> <!-- Busca -->
+      <label>Gênero<select id="genre"><option value="">Todos</option></select></label> <!-- Filtro -->
+      <label>Classificação<select id="rating"><option value="">Todas</option><option>Livre</option><option>10</option><option>12</option><option>14</option><option>16</option></select></label> <!-- Filtro etário -->
+      <label>Ordenar por<select id="sort"><option value="catalog">Ordem da programação</option><option value="name">Título (A–Z)</option><option value="duration-asc">Mais curta primeiro</option><option value="duration-desc">Mais longa primeiro</option><option value="score">Melhor avaliação</option></select></label>
+      <button type="button" id="fav-toggle" class="outline fav-toggle" aria-pressed="false">♡ Só favoritos</button>
+    </div>
+    <div id="movies" class="movies" aria-busy="true"><p class="muted">Carregando programação…</p></div> <!-- Cards gerados por JavaScript -->
+    <button id="more" class="outline more">Ver mais filmes</button> <!-- Paginação -->
+  </section>
+  <section id="bomboniere" class="shell section concessions" aria-labelledby="snack-heading">
+    <figure class="section-photo">
+      <img src="imagens/pipoca.webp" alt="Balde de pipoca com luzes desfocadas ao fundo" loading="lazy" decoding="async">
+      <figcaption>Foto ilustrativa</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">02 / ANTES DA SESSÃO</p>
+      <h2 id="snack-heading">Bomboniere</h2>
+      <p class="muted">Escolha um combo para acompanhar a sua sessão. Produtos e preços são ilustrativos.</p>
+      <div id="snacks"></div>
+    </div>
+  </section>
+  <section id="clube" class="shell section" aria-labelledby="club-heading" style="scroll-margin-top:95px">
+    <p class="eyebrow">CLUBE PRIME <span class="badge">DEMONSTRATIVO</span></p>
+    <h2 id="club-heading">Vantagens para testar</h2>
+    <p class="muted">Valores fictícios para você experimentar o fluxo completo. Nenhum desconto é aplicado em cobrança real nesta demonstração.</p>
+    <div class="club">
+      <article><h3>Meia-entrada</h3><p class="muted">Tipo de ingresso com metade do preço da inteira, selecionável na hora de marcar a poltrona.</p><strong>R$ 16,00</strong></article>
+      <article><h3>Clube Prime</h3><p class="muted">Ingresso promocional com 20% de desconto sobre a inteira, com identificação no comprovante.</p><strong>R$ 25,60</strong></article>
+      <article><h3>Cupom da sacola</h3><p class="muted">Use <code>PRIME10</code> na sacola para simular 10% de desconto sobre o total.</p><button class="outline" id="copy-coupon" type="button" style="margin-top:10px">Copiar cupom</button></article>
+    </div>
+    <div class="faq" style="margin-top:28px">
+      <h2 style="font-size:28px">Perguntas frequentes</h2>
+      <details><summary>Este site vende ingressos de verdade?</summary><p>Não. É uma demonstração da MOSS Digital: não há cobrança, reserva real nem emissão de ingresso válido. O comprovante diz isso claramente.</p></details>
+      <details><summary>Como o cliente liga este site ao seu banco de dados?</summary><p>Basta editar <code>config.js</code> (modo <code>api</code> ou <code>supabase</code>) seguindo o <code>INTEGRACAO-BANCO.md</code>. O layout, os filtros e o mapa de poltronas continuam os mesmos — só a fonte dos dados muda. O SQL pronto está em <code>banco-de-dados.sql</code>.</p></details>
+      <details><summary>As poltronas ocupadas são reais?</summary><p>Na demonstração são simuladas por sessão. Com banco de dados ligado, a disponibilidade passa a ser consultada e validada no servidor a cada compra.</p></details>
+      <details><summary>Posso trocar filmes, preços e horários?</summary><p>Sim. No modo demonstração, em <code>api.js</code> (dados locais). Com banco ligado, direto nas tabelas — sem tocar no código da página.</p></details>
+    </div>
+  </section>
+  <section id="sobre" class="shell section about" aria-labelledby="about-heading">
+    <div>
+      <p class="eyebrow">03 / SOBRE O PROJETO</p>
+      <h2 id="about-heading">Da tela à poltrona.</h2>
+      <p class="muted">O Cinema Prime é uma demonstração da MOSS Digital. Explore a jornada de uma bilheteria, da escolha do filme até o comprovante fictício. Não há reservas, cobranças ou sessões reais.</p>
+    </div>
+    <figure class="section-photo">
+      <img src="imagens/cinema.webp" alt="Fileiras de poltronas vazias sob luz vermelha" loading="lazy" decoding="async">
+      <figcaption>Foto ilustrativa de uma sala de cinema</figcaption>
+    </figure>
+  </section>
+</main>
+ <footer><div class="shell footer-inner"><span>CINEMA PRIME • Projeto demonstrativo da <a href="https://mossdigital.com.br/">MOSS Digital</a></span><a href="creditos.html">Créditos das imagens</a></div></footer>
+<dialog id="booking" aria-labelledby="booking-title"> <!-- Janela de reserva -->
+  <div class="dialog-head"><h2 id="booking-title">Sua sessão</h2><button class="outline" data-close="booking" aria-label="Fechar reserva">✕</button></div> <!-- Cabeçalho -->
+  <p id="booking-info" class="muted"></p> <!-- Sinopse e classificação -->
+  <div class="filters"> <!-- Opções de sessão -->
+    <label>Data<select id="date"></select></label> <!-- Data -->
+    <label>Horário<select id="time"></select></label> <!-- Horário -->
+    <label>Ingresso<select id="ticket"><option value="32" data-type="Inteira">Inteira — R$ 32,00</option><option value="16" data-type="Meia">Meia — R$ 16,00</option><option value="25.6" data-type="Clube Prime">Clube Prime — R$ 25,60</option></select></label> <!-- Tipo -->
+  </div>
+  <p id="booking-session" class="muted" style="font-weight:650"></p>
+  <div class="screen">TELA</div> <!-- Orientação espacial -->
+  <div id="seats" class="seats" aria-label="Mapa de poltronas"></div> <!-- Mapa interativo -->
+  <p class="legend"><span>□ Livre</span><span style="color:#48aef3">▣ Preferencial</span><span>■ Selecionada</span><span>× Ocupada (simulação)</span></p> <!-- Legenda -->
+  <div class="dialog-foot"><strong id="seat-total" aria-live="polite">R$ 0,00</strong><button id="book-add" class="gold">Adicionar ingressos</button></div> <!-- Confirma seleção -->
+</dialog>
+<dialog id="cart" aria-labelledby="cart-title"> <!-- Sacola -->
+  <div class="dialog-head"><h2 id="cart-title">Sua sacola</h2><button class="outline" data-close="cart" aria-label="Fechar sacola">✕</button></div> <!-- Cabeçalho -->
+  <div id="cart-items"></div> <!-- Itens -->
+  <div class="coupon">
+    <input id="coupon-input" type="text" placeholder="Cupom (ex.: PRIME10)" autocomplete="off" aria-label="Cupom de desconto">
+    <button class="outline" id="coupon-apply" type="button">Aplicar</button>
+  </div>
+  <p id="coupon-msg" class="muted" aria-live="polite" style="margin-top:8px"></p>
+  <div class="money-lines" aria-live="polite">
+    <div><span>Subtotal</span><span id="cart-subtotal">R$ 0,00</span></div>
+    <div><span>Desconto <span id="cart-discount-label"></span></span><span id="cart-discount" class="discount">− R$ 0,00</span></div>
+    <div class="total-row"><span>Total ilustrativo</span><strong id="cart-total">R$ 0,00</strong></div>
+  </div>
+  <div class="dialog-foot"><button class="outline" id="copy-summary" type="button">Copiar resumo</button><button class="gold" id="checkout">Simular compra</button></div> <!-- Finalização -->
+  <p class="muted">Nenhum pagamento será solicitado. A sacola fica salva neste aparelho (localStorage).</p> <!-- Segurança -->
+</dialog>
+<dialog id="receipt" aria-labelledby="receipt-title"> <!-- Comprovante fictício -->
+  <div class="dialog-head"><h2 id="receipt-title">Comprovante demonstrativo</h2><button class="outline" data-close="receipt" aria-label="Fechar comprovante">✕</button></div> <!-- Cabeçalho -->
+  <div id="receipt-body"></div> <!-- Dados da simulação -->
+  <p class="muted">SEM VALIDADE COMERCIAL • NÃO É INGRESSO REAL</p> <!-- Aviso -->
+  <button class="gold" onclick="window.print()">Imprimir comprovante</button> <!-- Impressão -->
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div> <!-- Mensagens de interação -->
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

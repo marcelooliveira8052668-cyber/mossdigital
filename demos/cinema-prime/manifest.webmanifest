@@ -1,0 +1,14 @@
+{
+  "name": "Cinema Prime — Bilheteria demonstrativa",
+  "short_name": "Cinema Prime",
+  "description": "Escolha o filme, a sessão e a poltrona. Simulação sem vendas reais.",
+  "lang": "pt-BR",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#100e13",
+  "theme_color": "#100e13",
+  "icons": [
+    { "src": "capa.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

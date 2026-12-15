@@ -1,0 +1,387 @@
+{
+  "_nota": "Dados fictícios de exemplo do Cinema Prime (modo demo). Importe no banco do cliente (ver INTEGRACAO-BANCO.md) e substitua pelos filmes/preços reais.",
+  "movies": [
+    {
+      "title": "Além de Órion",
+      "genre": "Ficção científica",
+      "duration_min": 128,
+      "rating": "12",
+      "synopsis": "Uma equipe encontra um sinal misterioso na fronteira do universo.",
+      "photo_slug": "orion",
+      "score": 4,
+      "sort_order": 1,
+      "active": true
+    },
+    {
+      "title": "A Última Aurora",
+      "genre": "Aventura",
+      "duration_min": 112,
+      "rating": "10",
+      "synopsis": "Dois exploradores atravessam montanhas em busca de uma cidade esquecida.",
+      "photo_slug": "aurora",
+      "score": 4.7,
+      "sort_order": 2,
+      "active": true
+    },
+    {
+      "title": "O Código da Meia-Noite",
+      "genre": "Suspense",
+      "duration_min": 115,
+      "rating": "14",
+      "synopsis": "Uma investigadora tenta decifrar uma mensagem que chega todas as noites.",
+      "photo_slug": "meia_noite",
+      "score": 4.4,
+      "sort_order": 3,
+      "active": true
+    },
+    {
+      "title": "Pequenos Gigantes",
+      "genre": "Animação",
+      "duration_min": 92,
+      "rating": "Livre",
+      "synopsis": "Amigos diminutos embarcam em uma aventura em um jardim gigantesco.",
+      "photo_slug": "gigantes",
+      "score": 4.1,
+      "sort_order": 4,
+      "active": true
+    },
+    {
+      "title": "Cartas para o Amanhã",
+      "genre": "Romance",
+      "duration_min": 104,
+      "rating": "12",
+      "synopsis": "Duas pessoas descobrem uma conexão por meio de cartas antigas.",
+      "photo_slug": "cartas",
+      "score": 4.8,
+      "sort_order": 5,
+      "active": true
+    },
+    {
+      "title": "Rota 77",
+      "genre": "Ação",
+      "duration_min": 119,
+      "rating": "14",
+      "synopsis": "Um piloto precisa atravessar o deserto para entregar uma encomenda decisiva.",
+      "photo_slug": "rota",
+      "score": 4.5,
+      "sort_order": 6,
+      "active": true
+    },
+    {
+      "title": "O Jardim das Estrelas",
+      "genre": "Fantasia",
+      "duration_min": 108,
+      "rating": "Livre",
+      "synopsis": "Uma menina encontra flores capazes de iluminar o céu.",
+      "photo_slug": "estrelas",
+      "score": 4.2,
+      "sort_order": 7,
+      "active": true
+    },
+    {
+      "title": "Cidade em Silêncio",
+      "genre": "Suspense",
+      "duration_min": 110,
+      "rating": "16",
+      "synopsis": "Um repórter investiga o desaparecimento de sons em uma cidade.",
+      "photo_slug": "cidade",
+      "score": 4.9,
+      "sort_order": 8,
+      "active": true
+    },
+    {
+      "title": "Um Verão Inesquecível",
+      "genre": "Comédia",
+      "duration_min": 95,
+      "rating": "10",
+      "synopsis": "Uma família improvisa férias em uma pequena vila costeira.",
+      "photo_slug": "verao",
+      "score": 4.6,
+      "sort_order": 9,
+      "active": true
+    },
+    {
+      "title": "Marés de Esperança",
+      "genre": "Drama",
+      "duration_min": 120,
+      "rating": "12",
+      "synopsis": "Uma comunidade pesqueira se une para reconstruir seu porto.",
+      "photo_slug": "mares",
+      "score": 4.3,
+      "sort_order": 10,
+      "active": true
+    },
+    {
+      "title": "Projeto Eclipse",
+      "genre": "Ficção científica",
+      "duration_min": 130,
+      "rating": "14",
+      "synopsis": "Cientistas enfrentam um fenômeno que altera a passagem do tempo.",
+      "photo_slug": null,
+      "score": 4,
+      "sort_order": 11,
+      "active": true
+    },
+    {
+      "title": "A Floresta de Cristal",
+      "genre": "Fantasia",
+      "duration_min": 106,
+      "rating": "10",
+      "synopsis": "Um guardião procura a origem de cristais que guardam memórias.",
+      "photo_slug": null,
+      "score": 4.7,
+      "sort_order": 12,
+      "active": true
+    },
+    {
+      "title": "O Grande Concerto",
+      "genre": "Drama",
+      "duration_min": 114,
+      "rating": "Livre",
+      "synopsis": "Uma jovem musicista reúne uma orquestra de talentos improváveis.",
+      "photo_slug": null,
+      "score": 4.4,
+      "sort_order": 13,
+      "active": true
+    },
+    {
+      "title": "Missão Horizonte",
+      "genre": "Ação",
+      "duration_min": 122,
+      "rating": "14",
+      "synopsis": "Uma equipe de resgate enfrenta uma tempestade no alto mar.",
+      "photo_slug": null,
+      "score": 4.1,
+      "sort_order": 14,
+      "active": true
+    },
+    {
+      "title": "Pinguins em Férias",
+      "genre": "Animação",
+      "duration_min": 88,
+      "rating": "Livre",
+      "synopsis": "Um grupo de pinguins descobre um mundo muito diferente do gelo.",
+      "photo_slug": null,
+      "score": 4.8,
+      "sort_order": 15,
+      "active": true
+    },
+    {
+      "title": "Café com Destino",
+      "genre": "Romance",
+      "duration_min": 99,
+      "rating": "10",
+      "synopsis": "Uma cafeteria aproxima duas pessoas com sonhos opostos.",
+      "photo_slug": null,
+      "score": 4.5,
+      "sort_order": 16,
+      "active": true
+    },
+    {
+      "title": "A Casa das Sombras",
+      "genre": "Suspense",
+      "duration_min": 103,
+      "rating": "16",
+      "synopsis": "Uma restauradora descobre segredos atrás das paredes de uma mansão.",
+      "photo_slug": null,
+      "score": 4.2,
+      "sort_order": 17,
+      "active": true
+    },
+    {
+      "title": "O Mapa Perdido",
+      "genre": "Aventura",
+      "duration_min": 116,
+      "rating": "12",
+      "synopsis": "Irmãos seguem pistas deixadas por um antigo cartógrafo.",
+      "photo_slug": null,
+      "score": 4.9,
+      "sort_order": 18,
+      "active": true
+    },
+    {
+      "title": "Tudo Fora do Plano",
+      "genre": "Comédia",
+      "duration_min": 97,
+      "rating": "12",
+      "synopsis": "Uma festa cuidadosamente planejada vira uma sequência de surpresas.",
+      "photo_slug": null,
+      "score": 4.6,
+      "sort_order": 19,
+      "active": true
+    },
+    {
+      "title": "Planeta Azul 9",
+      "genre": "Ficção científica",
+      "duration_min": 124,
+      "rating": "12",
+      "synopsis": "Astronautas descobrem um oceano vivo em um planeta distante.",
+      "photo_slug": null,
+      "score": 4.3,
+      "sort_order": 20,
+      "active": true
+    },
+    {
+      "title": "Ventos do Norte",
+      "genre": "Drama",
+      "duration_min": 109,
+      "rating": "12",
+      "synopsis": "Uma família reencontra suas raízes em uma aldeia nas montanhas.",
+      "photo_slug": null,
+      "score": 4,
+      "sort_order": 21,
+      "active": true
+    },
+    {
+      "title": "A Chave de Âmbar",
+      "genre": "Fantasia",
+      "duration_min": 111,
+      "rating": "10",
+      "synopsis": "Um aprendiz precisa devolver uma chave ao reino das estações.",
+      "photo_slug": null,
+      "score": 4.7,
+      "sort_order": 22,
+      "active": true
+    },
+    {
+      "title": "Velocidade Máxima",
+      "genre": "Ação",
+      "duration_min": 118,
+      "rating": "14",
+      "synopsis": "Uma mecânica e sua equipe disputam uma corrida de resistência.",
+      "photo_slug": null,
+      "score": 4.4,
+      "sort_order": 23,
+      "active": true
+    },
+    {
+      "title": "O Pequeno Inventor",
+      "genre": "Animação",
+      "duration_min": 94,
+      "rating": "Livre",
+      "synopsis": "Um menino cria máquinas que ajudam os moradores de seu bairro.",
+      "photo_slug": null,
+      "score": 4.1,
+      "sort_order": 24,
+      "active": true
+    },
+    {
+      "title": "Dois Bilhetes",
+      "genre": "Romance",
+      "duration_min": 100,
+      "rating": "12",
+      "synopsis": "Uma viagem de trem muda os planos de dois desconhecidos.",
+      "photo_slug": null,
+      "score": 4.8,
+      "sort_order": 25,
+      "active": true
+    },
+    {
+      "title": "Sinal Vermelho",
+      "genre": "Suspense",
+      "duration_min": 107,
+      "rating": "16",
+      "synopsis": "Uma operadora de rádio percebe um padrão em transmissões interrompidas.",
+      "photo_slug": null,
+      "score": 4.5,
+      "sort_order": 26,
+      "active": true
+    },
+    {
+      "title": "Ilha dos Ventos",
+      "genre": "Aventura",
+      "duration_min": 113,
+      "rating": "10",
+      "synopsis": "Um grupo de amigos procura uma passagem escondida em uma ilha.",
+      "photo_slug": null,
+      "score": 4.2,
+      "sort_order": 27,
+      "active": true
+    },
+    {
+      "title": "O Vizinho Improvável",
+      "genre": "Comédia",
+      "duration_min": 96,
+      "rating": "10",
+      "synopsis": "Dois vizinhos rivais precisam organizar juntos uma feira comunitária.",
+      "photo_slug": null,
+      "score": 4.9,
+      "sort_order": 28,
+      "active": true
+    },
+    {
+      "title": "Memórias do Sol",
+      "genre": "Drama",
+      "duration_min": 117,
+      "rating": "12",
+      "synopsis": "Uma fotógrafa revisita lugares marcantes de sua infância.",
+      "photo_slug": null,
+      "score": 4.6,
+      "sort_order": 29,
+      "active": true
+    },
+    {
+      "title": "Estação Infinita",
+      "genre": "Ficção científica",
+      "duration_min": 125,
+      "rating": "14",
+      "synopsis": "Uma viajante chega a uma estação orbital que guarda futuros possíveis.",
+      "photo_slug": null,
+      "score": 4.3,
+      "sort_order": 30,
+      "active": true
+    }
+  ],
+  "snacks": [
+    {
+      "name": "Pipoca clássica",
+      "description": "Pipoca média salgada",
+      "price_cents": 1800,
+      "sort_order": 1,
+      "active": true
+    },
+    {
+      "name": "Combo individual",
+      "description": "Pipoca média + refrigerante",
+      "price_cents": 2900,
+      "sort_order": 2,
+      "active": true
+    },
+    {
+      "name": "Combo duplo",
+      "description": "Pipoca grande + 2 refrigerantes",
+      "price_cents": 4900,
+      "sort_order": 3,
+      "active": true
+    },
+    {
+      "name": "Kit doce",
+      "description": "Chocolate + bebida",
+      "price_cents": 2200,
+      "sort_order": 4,
+      "active": true
+    }
+  ],
+  "session_times": [
+    {
+      "time": "14:00",
+      "room": "Sala 2",
+      "format": "2D · Dublado"
+    },
+    {
+      "time": "16:30",
+      "room": "Sala 1",
+      "format": "2D · Legendado"
+    },
+    {
+      "time": "19:00",
+      "room": "Sala 1",
+      "format": "3D · Dublado"
+    },
+    {
+      "time": "21:30",
+      "room": "Sala 3",
+      "format": "2D · Legendado"
+    }
+  ]
+}
