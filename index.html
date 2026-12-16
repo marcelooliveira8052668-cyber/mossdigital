@@ -1341,6 +1341,19 @@
                   <details class="demo-details"><summary>Sobre este modelo</summary><p>Pontos de coleta e planejamento interativo. Dados de exemplo, sem confirmação automática.</p></details>
                   <div class="demo-actions"><a href="/vitrine/modelos/206/">Ver apresentação <span aria-hidden="true">↗</span></a><a href="https://wa.me/5511942038103?text=Quero%20conhecer%20o%20modelo%20reciclo" target="_blank" rel="noopener noreferrer">Quero um assim</a></div></div></article>
 </div>
+      <script>
+        // MOSS: Ordenação alfabética do catálogo pelo título, antes dos scripts de busca e paginação.
+        (() => {
+          const grade = document.getElementById('cards');
+          if (!grade) return;
+          const cartoes = [...grade.querySelectorAll(':scope > article')];
+          const ordem = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
+          const titulo = cartao => (cartao.querySelector('h3')?.textContent || '').trim();
+          cartoes.sort((a, b) => ordem.compare(titulo(a), titulo(b)));
+          // Move os cards existentes, preservando imagens, links, categorias e demais atributos.
+          grade.append(...cartoes);
+        })();
+      </script>
       <p class="catalog-note">Os sites apresentados aqui são exemplos do que podemos criar para você. As imagens, nomes e preços são apenas ilustrativos. Seu site será personalizado de acordo com as necessidades do seu negócio, com tudo combinado antes da contratação.</p>
     </section>
     <!-- Depoimentos: o envio abre o WhatsApp e a publicação é manual, com autorização. -->
