@@ -1,0 +1,137 @@
+/* Catálogo em grade estilo galeria de templates (grade vertical, capa + título).
+   Carrega depois de moss-carrossel.css/moss-estacoes.css: vence pelo seletor #modelos.
+   Sem JS, a grade continua visível e o seletor de categoria volta a aparecer. */
+
+/* Painel branco sobre o fundo escuro da MOSS, como a página da imagem de referência. */
+#modelos {
+  background: #fff;
+  color: #233c5b;
+  border: 1px solid #dfe6f2;
+  border-radius: 24px;
+  padding: 40px clamp(18px, 4vw, 44px) 44px;
+  margin-top: 8px;
+  margin-bottom: 48px;
+  box-shadow: 0 24px 60px rgba(4, 14, 42, .35);
+}
+#modelos .eyebrow { color: #1d49c8; }
+#modelos .section-head { margin-bottom: 8px; align-items: start; }
+#modelos .section-head h2 { color: #0b1f4d; font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: -.02em; }
+#modelos .section-head p { color: #55677f; }
+#modelos .noscript { background: #eef2f9; color: #233c5b; }
+
+/* Linha de categorias (equivalente ao menu do topo da imagem). Tudo escopado em #modelos. */
+#modelos .vitrine-categorias {
+  display: flex; flex-wrap: wrap; gap: 2px 4px;
+  padding: 12px 0 14px; margin-bottom: 18px;
+  border-top: 1px solid #e3e9f4; border-bottom: 1px solid #e3e9f4;
+}
+#modelos .vitrine-categorias:empty { display: none; }
+#modelos .vitrine-categorias button {
+  border: 0; background: transparent; cursor: pointer;
+  color: #34465e; font-size: .92rem; font-weight: 600;
+  padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+}
+#modelos .vitrine-categorias button:hover { background: #eef2f9; color: #0b1f4d; }
+#modelos .vitrine-categorias button[aria-pressed="true"] { background: #0b1f4d; color: #fff; }
+#modelos .vitrine-categorias button:focus-visible { outline: 3px solid #1d49c8; outline-offset: 2px; }
+#modelos .vitrine-categorias .vitrine-conta { font-size: .78em; font-weight: 700; opacity: .65; }
+
+/* Busca e seletor: rótulos só para leitores de tela quando os botões de categoria estão ativos;
+   sem JS, os rótulos e o <select> voltam a aparecer normalmente. */
+#modelos.grade-pills-ativa .vitrine-sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+#modelos .catalog-tools { grid-template-columns: 1fr; margin-bottom: 10px; }
+#modelos.grade-pills-ativa .field-categoria { display: none; }
+#modelos .field label { color: #34465e; }
+#modelos .field input, #modelos .field select {
+  border: 1px solid #c9d4e6; border-radius: 999px; background: #f6f8fc;
+  color: #13294d; font-weight: 600; box-shadow: none;
+}
+#modelos .field input:focus, #modelos .field select:focus { outline: 3px solid #1d49c8; outline-offset: 2px; }
+#modelos .field input::placeholder { color: #73839c; font-weight: 500; }
+#modelos .clear { background: #0b1f4d; color: #fff; border-radius: 999px; top: 6px; right: 8px; min-height: 40px; }
+
+/* Botões de categoria já existentes na versão publicada (.moss-quick, moss-experiencia.css):
+   mesmo visual dos demais, sem duplicar a linha de categorias. */
+#modelos .moss-quick { margin: 4px 0 14px; }
+#modelos .moss-quick-head strong { color: #0b1f4d; }
+#modelos .moss-quick-head span { color: #73839c; }
+#modelos .moss-quick-buttons button {
+  background: transparent; border-color: transparent; color: #34465e;
+  border-radius: 999px; font-weight: 600; font-size: .92rem; padding: 8px 12px;
+}
+#modelos .moss-quick-buttons button:hover { background: #eef2f9; color: #0b1f4d; }
+#modelos .moss-quick-buttons button[aria-pressed="true"] { background: #0b1f4d; color: #fff; border-color: transparent; }
+#modelos .moss-quick-buttons button:focus-visible { outline: 3px solid #1d49c8; outline-offset: 2px; }
+
+#modelos .catalog-meta p { color: #0b1f4d; }
+#modelos .catalog-meta span { color: #73839c; }
+#modelos .empty p { color: #233c5b; }
+#modelos .empty button { color: #1d49c8; }
+
+/* Grade vertical: 3 colunas, sem carrossel nem setas. */
+#modelos .carousel-tools { display: none !important; }
+#modelos.carousel-enabled #cards, #modelos #cards {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px 26px; overflow: visible; padding: 6px 2px 4px;
+  scroll-snap-type: none;
+}
+#modelos.carousel-enabled #cards > .demo-card {
+  flex: none; scroll-snap-align: none;
+}
+
+/* Card limpo estilo imagem: capa grande, título logo abaixo, sem caixa pesada. */
+#modelos .demo-card {
+  background: transparent; border: 0; border-radius: 0;
+  box-shadow: none; overflow: visible;
+}
+#modelos .demo-card:hover { transform: none; box-shadow: none; border-color: transparent; }
+#modelos .demo-cover {
+  display: block; overflow: hidden; background: #eef2f9;
+  border: 1px solid #e2e8f2; border-bottom: 1px solid #e2e8f2;
+  border-radius: 8px; box-shadow: 0 8px 22px rgba(11, 31, 77, .10);
+}
+#modelos .demo-card:hover .demo-cover { box-shadow: 0 14px 32px rgba(11, 31, 77, .18); border-color: #c9d4e6; }
+#modelos .demo-cover img { pointer-events: auto; aspect-ratio: 8 / 5; }
+#modelos .demo-body { padding: 12px 2px 0; gap: 5px; }
+#modelos .demo-category { color: #64748f; font-size: .68rem; }
+#modelos .demo-body h3 {
+  color: #13294d; font-size: 1.02rem; line-height: 1.35;
+  letter-spacing: 0; font-weight: 600;
+}
+#modelos .demo-details { margin-top: 2px; }
+#modelos .demo-details summary { color: #5b6b82; font-size: .82rem; min-height: 34px; padding: 5px 0; }
+#modelos .demo-details p { color: #43536b; font-size: .85rem; }
+#modelos .demo-actions { border-top: 1px solid #e6ebf4; padding-top: 10px; margin-top: 6px; }
+#modelos .demo-actions a { color: #13294d; font-size: .85rem; min-height: 40px; }
+#modelos .demo-actions a:last-child { color: #0f7a3d; }
+#modelos .demo-card a:focus-visible, #modelos .demo-details summary:focus-visible {
+  outline: 3px solid #1d49c8; outline-offset: 3px; border-radius: 6px;
+}
+
+/* Mostrar mais: a grade não vira uma página infinita com 200+ itens. */
+#modelos .vitrine-mais { text-align: center; margin-top: 38px; }
+#modelos .vitrine-mais-botao {
+  background: #ffd22f; color: #141109; border: 3px solid #141109;
+  border-radius: 14px; box-shadow: 6px 6px 0 #141109;
+  padding: 12px 26px; font-family: "Archivo Black", sans-serif;
+  font-size: .9rem; cursor: pointer;
+}
+#modelos .vitrine-mais-botao:hover { transform: translate(-1px, -2px); box-shadow: 8px 8px 0 #141109; }
+#modelos .vitrine-mais-botao:focus-visible { outline: 3px solid #1d49c8; outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  #modelos.carousel-enabled #cards, #modelos #cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  #modelos { border-radius: 18px; padding: 28px 18px 34px; margin-bottom: 32px; }
+  #modelos.carousel-enabled #cards, #modelos #cards { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  #modelos .vitrine-categorias { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 10px; }
+  #modelos .vitrine-categorias button { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #modelos .demo-cover img, #modelos .demo-card { transition: none; }
+  #modelos .vitrine-mais-botao:hover { transform: none; }
+}
