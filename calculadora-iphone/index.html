@@ -1,0 +1,191 @@
+﻿<!-- Desenvolvido por Prof. Marcelo Oliveira · Calculadora Científica -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Faça contas básicas e científicas, calcule descontos, use a regra de três e converta unidades com a MOSS-Calculadora.">
+    <meta name="author" content="Marcelo Oliveira">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="robots" content="noindex, follow">
+    <title>MOSS-Calculadora — Cálculos e conversões online</title>
+    <meta property="og:title" content="MOSS-Calculadora">
+    <meta property="og:description" content="Calculadora básica e científica, descontos, regra de três e conversão de unidades.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Crect x='10' y='8' width='44' height='48' rx='10' fill='%2317191f' stroke='%2333363f' stroke-width='2'/%3E%3Crect x='15' y='13' width='34' height='14' rx='4' fill='%23000'/%3E%3Ctext x='45' y='24' font-family='sans-serif' font-size='11' fill='%23ff9f0a' text-anchor='end'%3E=%3C/text%3E%3Cg fill='%233a3e48'%3E%3Crect x='15' y='31' width='7' height='7' rx='2'/%3E%3Crect x='25' y='31' width='7' height='7' rx='2'/%3E%3Crect x='35' y='31' width='7' height='7' rx='2'/%3E%3Crect x='15' y='41' width='7' height='7' rx='2'/%3E%3Crect x='25' y='41' width='7' height='7' rx='2'/%3E%3C/g%3E%3Crect x='35' y='41' width='14' height='7' rx='2' fill='%23ff9f0a'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<a class="pular" href="#calculadora">Ir para a calculadora</a>
+<header class="topo">
+    <a class="marca" href="#inicio"><span aria-hidden="true">M</span><strong data-marca>MOSS-Calculadora</strong></a>
+    <nav aria-label="Navegação principal"><a href="#calculadora">Calculadora</a><a href="#ferramentas">Ferramentas</a><a href="#ajuda">Ajuda</a></nav>
+</header>
+<main class="palco" id="inicio">
+    <header class="introducao">
+        <p class="rotulo">Ferramentas gratuitas · Demonstração MOSS Digital</p>
+        <h1>Faça a conta. <em>Siga o dia.</em></h1>
+        <p>Calcule descontos, converta medidas e resolva de contas rápidas a expressões científicas. Tudo no seu navegador.</p>
+    </header>
+    <noscript><p>Ative o JavaScript do navegador para usar a calculadora e as ferramentas.</p></noscript>
+    <div class="bancada">
+    <section class="calculadora" id="calculadora" tabindex="-1" aria-labelledby="titulo-calculadora">
+        <h2 id="titulo-calculadora">Calculadora</h2>
+        <div class="tela">
+
+            <!-- Barra de ferramentas -->
+            <div class="ferramentas">
+                <button type="button" class="pill pill--desligado" id="btnMemoria" disabled
+                        title="Indicador da memória — clique para recolocar o valor">M</button>
+                <button type="button" class="pill" id="btnHistorico" aria-expanded="false"
+                        aria-controls="historico" title="Abrir o histórico de cálculos">Histórico</button>
+                <button type="button" class="pill pill--apagar" data-acao="apagar"
+                        aria-label="Apagar o último caractere" title="Apagar (Backspace)">&#9003;</button>
+                <button type="button" class="pill" id="copiar-resultado" aria-label="Copiar resultado" disabled>Copiar</button>
+            </div>
+
+            <!-- Display -->
+            <div class="display">
+                <div class="display__linha">
+                    <span class="display__expressao" id="expressao"></span>
+                </div>
+                <output class="display__resultado" id="resultado" aria-live="polite">0</output>
+                <p class="retorno-copia" id="retorno-copia" role="status"></p>
+            </div>
+
+            <!-- Memória -->
+            <div class="faixa" role="group" aria-label="Memória da calculadora">
+                <button type="button" class="tecla tecla--faixa" data-acao="memoria-limpar" title="Limpar memória (MC)">MC</button>
+                <button type="button" class="tecla tecla--faixa" data-acao="memoria-recuperar" title="Recuperar memória (MR)">MR</button>
+                <button type="button" class="tecla tecla--faixa" data-acao="memoria-somar" title="Somar resultado à memória (M+)">M+</button>
+                <button type="button" class="tecla tecla--faixa" data-acao="memoria-subtrair" title="Subtrair resultado da memória (M−)">M−</button>
+                <button type="button" class="tecla tecla--faixa" data-acao="memoria-salvar" title="Guardar resultado na memória (MS)">MS</button>
+            </div>
+
+            <details class="painel-cientifico">
+            <summary>Modo científico</summary>
+            <button type="button" class="pill pill--ativo" id="btnModo" aria-pressed="false"
+                    title="Alterna entre graus (DEG) e radianos (RAD)">DEG</button>
+            <div class="cientifico" role="group" aria-label="Funções científicas">
+                <button type="button" class="tecla tecla--sci" data-ins="sin(">sin</button>
+                <button type="button" class="tecla tecla--sci" data-ins="cos(">cos</button>
+                <button type="button" class="tecla tecla--sci" data-ins="tan(">tan</button>
+                <button type="button" class="tecla tecla--sci" data-ins="ln(">ln</button>
+                <button type="button" class="tecla tecla--sci" data-ins="log(">log</button>
+
+                <button type="button" class="tecla tecla--sci" data-ins="&#8730;(" aria-label="Raiz quadrada">&#8730;</button>
+                <button type="button" class="tecla tecla--sci" data-ins="&#178;" aria-label="Ao quadrado">x&#178;</button>
+                <button type="button" class="tecla tecla--sci" data-ins="^" aria-label="Potência">x<sup>y</sup></button>
+                <button type="button" class="tecla tecla--sci" data-ins="&#960;" aria-label="Pi">&#960;</button>
+                <button type="button" class="tecla tecla--sci" data-ins="e" aria-label="Número de Euler">e</button>
+
+                <button type="button" class="tecla tecla--sci" data-ins="(" aria-label="Parêntese de abertura">(</button>
+                <button type="button" class="tecla tecla--sci" data-ins=")" aria-label="Parêntese de fechamento">)</button>
+                <button type="button" class="tecla tecla--sci" data-ins="&#8315;&#185;" aria-label="Inverso: um dividido por x">x<sup>-1</sup></button>
+                <button type="button" class="tecla tecla--sci" data-ins="!" aria-label="Fatorial">n!</button>
+                <button type="button" class="tecla tecla--sci" data-ins="10^" aria-label="Dez elevado a x">10<sup>x</sup></button>
+
+                <button type="button" class="tecla tecla--sci" data-ins="asin(">sin<sup>-1</sup></button>
+                <button type="button" class="tecla tecla--sci" data-ins="acos(">cos<sup>-1</sup></button>
+                <button type="button" class="tecla tecla--sci" data-ins="atan(">tan<sup>-1</sup></button>
+                <button type="button" class="tecla tecla--sci" data-ins="abs(" aria-label="Módulo: valor absoluto">|x|</button>
+                <button type="button" class="tecla tecla--sci" data-ins="exp(" aria-label="e elevado a x">e<sup>x</sup></button>
+            </div>
+            </details>
+
+            <!-- Teclado para as operações básicas -->
+            <div class="principal" role="group" aria-label="Teclado numérico">
+                <button type="button" class="tecla tecla--clara" data-acao="limpar" aria-label="Limpar cálculo">AC</button>
+                <button type="button" class="tecla tecla--clara" data-acao="negativo" aria-label="Inverter sinal">&#177;</button>
+                <button type="button" class="tecla tecla--clara" data-ins="%" aria-label="Porcentagem">%</button>
+                <button type="button" class="tecla tecla--operador" data-ins="/">&divide;</button>
+
+                <button type="button" class="tecla" data-ins="7">7</button>
+                <button type="button" class="tecla" data-ins="8">8</button>
+                <button type="button" class="tecla" data-ins="9">9</button>
+                <button type="button" class="tecla tecla--operador" data-ins="*">&times;</button>
+
+                <button type="button" class="tecla" data-ins="4">4</button>
+                <button type="button" class="tecla" data-ins="5">5</button>
+                <button type="button" class="tecla" data-ins="6">6</button>
+                <button type="button" class="tecla tecla--operador" data-ins="-">&minus;</button>
+
+                <button type="button" class="tecla" data-ins="1">1</button>
+                <button type="button" class="tecla" data-ins="2">2</button>
+                <button type="button" class="tecla" data-ins="3">3</button>
+                <button type="button" class="tecla tecla--operador" data-ins="+">+</button>
+
+                <button type="button" class="tecla tecla--zero" data-ins="0">0</button>
+                <button type="button" class="tecla" data-ins="." aria-label="Vírgula decimal">,</button>
+                <button type="button" class="tecla tecla--igual" data-acao="igual">=</button>
+            </div>
+
+            <!-- Histórico local -->
+            <section class="historico" id="historico" hidden aria-label="Histórico de cálculos">
+                <header class="historico__topo">
+                    <h2>Histórico</h2>
+                    <div>
+                        <button type="button" class="historico__limpar" id="btnLimparHistorico">Limpar</button>
+                        <button type="button" class="historico__fechar" id="btnFecharHistorico"
+                                aria-label="Fechar histórico">&times;</button>
+                    </div>
+                </header>
+                <ol class="historico__lista" id="listaHistorico"></ol>
+                <p class="historico__vazio" id="historicoVazio" hidden>Nenhum cálculo ainda.</p>
+            </section>
+
+        </div>
+
+    </section>
+    <section class="utilidades" id="ferramentas" aria-labelledby="titulo-ferramentas">
+        <h2 id="titulo-ferramentas">Ferramentas rápidas</h2>
+        <form id="percentual" class="utilidade" aria-labelledby="titulo-percentual">
+            <h3 id="titulo-percentual">Desconto ou acréscimo</h3>
+            <p>Exemplo: R$ 200 com 15% de desconto fica R$ 170.</p>
+            <div class="campos">
+                <label>Valor inicial (R$)<input name="valor" inputmode="decimal" maxlength="24" placeholder="200,00" required></label>
+                <label>Percentual (%)<input name="taxa" inputmode="decimal" maxlength="24" placeholder="15" required></label>
+                <label>Operação<select name="operacao"><option value="desconto">Desconto</option><option value="acrescimo">Acréscimo</option></select></label>
+            </div>
+            <div class="linha-resultado"><button disabled>Calcular preço</button><output aria-live="polite">—</output></div>
+        </form>
+        <form id="proporcao" class="utilidade" aria-labelledby="titulo-proporcao">
+            <h3 id="titulo-proporcao">Regra de três direta</h3>
+            <p>Se 2 itens custam R$ 30, então 5 itens custam R$ 75.</p>
+            <div class="campos">
+                <label>Quantidade inicial<input name="quantidade" inputmode="decimal" maxlength="24" placeholder="2" required></label>
+                <label>Valor correspondente<input name="valor" inputmode="decimal" maxlength="24" placeholder="30" required></label>
+                <label>Nova quantidade<input name="nova" inputmode="decimal" maxlength="24" placeholder="5" required></label>
+            </div>
+            <div class="linha-resultado"><button disabled>Calcular proporção</button><output aria-live="polite">—</output></div>
+        </form>
+        <form id="conversao" class="utilidade" aria-labelledby="titulo-conversao">
+            <h3 id="titulo-conversao">Conversor de unidades</h3>
+            <p>Converta comprimento, massa, volume ou temperatura. Exemplo: 2,5 km = 2.500 m.</p>
+            <label>Grandeza<select name="grandeza"><option value="comprimento">Comprimento</option><option value="massa">Massa</option><option value="volume">Volume</option><option value="temperatura">Temperatura</option></select></label>
+            <div class="campos">
+                <label>Valor<input name="valor" inputmode="decimal" maxlength="24" placeholder="2,5" required></label>
+                <label>De<select name="origem"></select></label>
+                <label>Para<select name="destino"></select></label>
+            </div>
+            <div class="linha-resultado"><button disabled>Converter</button><output aria-live="polite">—</output></div>
+        </form>
+    </section>
+    </div>
+    <section class="ajuda" id="ajuda" aria-labelledby="titulo-ajuda">
+        <h2 id="titulo-ajuda">Como usar</h2>
+        <details><summary>Atalhos e modo científico</summary><p>Use números e operadores no teclado. <kbd>Enter</kbd> calcula, <kbd>Backspace</kbd> apaga o último caractere e <kbd>Esc</kbd> limpa o cálculo ou fecha o histórico. No modo científico, DEG significa graus e RAD, radianos.</p></details>
+        <details><summary>O que fica salvo?</summary><p>A memória, o modo angular e o histórico ficam neste navegador. Para remover os cálculos, abra o Histórico e clique em Limpar. Para apagar a memória, use MC.</p></details>
+        <details><summary>Como funciona a porcentagem?</summary><p>20% isolado vale 0,20. Em uma soma ou subtração, o percentual é relativo ao primeiro valor: 200 + 20% = 240.</p></details>
+    </section>
+</main>
+<footer class="rodape"><p>Ferramenta demonstrativa da MOSS Digital · Desenvolvida por Prof. Marcelo Oliveira</p><a id="contato-whatsapp" hidden>Quero uma ferramenta assim no meu site</a></footer>
+
+<script src="script.js?v=3" defer></script>
+
+<!-- MOSS Digital: conexão final do cliente (config-cliente.js) -->
+<script src="config-cliente.js"></script>
+<script src="ferramentas.js" defer></script>
+</body>
+</html>
